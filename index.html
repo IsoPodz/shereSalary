@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="supported-color-schemes" content="light dark" />
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -91,20 +93,25 @@
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    html[data-theme="light"] {
+      color-scheme: light only;
+    }
+
     html[data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16), transparent 45%),
-                 radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 42%);
-      --surface: #131c31;
-      --surface-soft: rgba(25, 36, 61, 0.52);
-      --surface-card: rgba(15, 23, 42, 0.54);
-      --surface-glass: rgba(15, 23, 42, 0.44);
-      --surface-nav: rgba(11, 17, 32, 0.72);
+      color-scheme: dark only;
+      --bg: #0f172a;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.18), transparent 48%),
+                 radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.15), transparent 44%);
+      --surface: #18233c;
+      --surface-soft: rgba(30, 44, 74, 0.56);
+      --surface-card: rgba(20, 31, 56, 0.50);
+      --surface-glass: rgba(22, 34, 62, 0.42);
+      --surface-nav: rgba(15, 23, 42, 0.76);
       --text: #f1f5f9;
       --text-secondary: #cbd5e1;
       --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-strong: rgba(148, 163, 184, 0.25);
+      --border: rgba(148, 163, 184, 0.20);
+      --border-strong: rgba(148, 163, 184, 0.32);
       --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
       --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
       --shadow-hero: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -154,7 +161,7 @@
       font-size: 15px;
       background: var(--bg);
       color: var(--text);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     body {
@@ -164,7 +171,7 @@
       color: var(--text);
       transition: background-color 0.28s ease, color 0.28s ease;
       padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 12px) + 18px);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .tabular {
@@ -2265,10 +2272,15 @@
     /* Mobile-Proof Animated Aurora Background (Pure Radial Gradients — zero filter:blur GPU drop) */
     .aurora-bg {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      background: var(--bg);
       transform: translateZ(0);
     }
     .aurora-orb {
@@ -2283,34 +2295,42 @@
     .aurora-orb.orb-1 {
       top: -8%;
       left: -12%;
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.64) 0%, rgba(52, 211, 153, 0.30) 30%, rgba(16, 185, 129, 0.08) 54%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.82) 0%, rgba(52, 211, 153, 0.42) 30%, rgba(16, 185, 129, 0.12) 55%, transparent 74%);
       animation: auroraDrift1 5.5s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-2 {
       top: 22%;
       right: -18%;
-      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.62) 0%, rgba(56, 189, 248, 0.28) 30%, rgba(14, 165, 233, 0.08) 54%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.78) 0%, rgba(14, 165, 233, 0.38) 30%, rgba(56, 189, 248, 0.10) 55%, transparent 74%);
       animation: auroraDrift2 7s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-3 {
       bottom: -6%;
       left: 5%;
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.58) 0%, rgba(236, 72, 153, 0.26) 30%, rgba(168, 85, 247, 0.08) 54%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(192, 132, 252, 0.74) 0%, rgba(236, 72, 153, 0.34) 30%, rgba(168, 85, 247, 0.10) 55%, transparent 74%);
       animation: auroraDrift3 8.5s ease-in-out infinite alternate;
     }
-    html[data-theme="light"] .aurora-orb { opacity: 0.72; }
+    html[data-theme="light"] .aurora-orb {
+      opacity: 0.78;
+      mix-blend-mode: normal;
+    }
     html[data-theme="light"] .aurora-orb.orb-1 {
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.52) 0%, rgba(52, 211, 153, 0.24) 30%, rgba(16, 185, 129, 0.06) 54%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.56) 0%, rgba(52, 211, 153, 0.28) 30%, rgba(16, 185, 129, 0.08) 55%, transparent 74%);
     }
     html[data-theme="light"] .aurora-orb.orb-2 {
-      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.48) 0%, rgba(56, 189, 248, 0.22) 30%, rgba(14, 165, 233, 0.06) 54%, transparent 72%);
+      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.54) 0%, rgba(14, 165, 233, 0.25) 30%, rgba(56, 189, 248, 0.07) 55%, transparent 74%);
     }
     html[data-theme="light"] .aurora-orb.orb-3 {
-      opacity: 0.58;
-      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.44) 0%, rgba(236, 72, 153, 0.18) 30%, rgba(168, 85, 247, 0.05) 54%, transparent 72%);
+      opacity: 0.66;
+      background: radial-gradient(circle at center, rgba(192, 132, 252, 0.50) 0%, rgba(236, 72, 153, 0.22) 30%, rgba(168, 85, 247, 0.06) 55%, transparent 74%);
     }
-    html[data-theme="dark"] .aurora-orb { opacity: 0.92; }
-    html[data-theme="dark"] .aurora-orb.orb-3 { opacity: 0.78; }
+    html[data-theme="dark"] .aurora-orb {
+      opacity: 0.96;
+      mix-blend-mode: screen;
+    }
+    html[data-theme="dark"] .aurora-orb.orb-3 {
+      opacity: 0.86;
+    }
 
     @keyframes auroraDrift1 {
       0%   { transform: translate3d(-4vw, -2vh, 0) scale(1); }
@@ -2562,7 +2582,8 @@
       width: 78%;
       min-height: 8px;
       border-radius: 7px 7px 3px 3px;
-      opacity: 0.90;
+      opacity: 0.96;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.18);
       transform-origin: bottom;
       transition: transform 0.55s var(--ease-out), opacity 0.2s ease, box-shadow 0.2s ease;
     }
@@ -2677,6 +2698,10 @@
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+      }
+      .aurora-orb {
+        animation: none !important;
+        transform: none !important;
       }
     }
   </style>
@@ -3716,6 +3741,8 @@
     function applyTheme(theme) {
       state.theme = theme === 'dark' ? 'dark' : 'light';
       document.documentElement.setAttribute('data-theme', state.theme);
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#f1f5f9');
       const icon = document.getElementById('themeIcon');
       if (state.theme === 'dark') {
         icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
