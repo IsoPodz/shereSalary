@@ -26,10 +26,10 @@
       --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 46%),
                  radial-gradient(circle at 92% 4%, rgba(59, 130, 246, 0.10), transparent 42%);
       --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --surface-card: rgba(255, 255, 255, 0.86);
-      --surface-glass: rgba(255, 255, 255, 0.78);
-      --surface-nav: rgba(255, 255, 255, 0.90);
+      --surface-soft: rgba(255, 255, 255, 0.58);
+      --surface-card: rgba(255, 255, 255, 0.62);
+      --surface-glass: rgba(255, 255, 255, 0.50);
+      --surface-nav: rgba(255, 255, 255, 0.72);
       --text: #0f172a;
       --text-secondary: #475569;
       --muted: #64748b;
@@ -96,10 +96,10 @@
       --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16), transparent 45%),
                  radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 42%);
       --surface: #131c31;
-      --surface-soft: #19243d;
-      --surface-card: rgba(19, 28, 49, 0.80);
-      --surface-glass: rgba(19, 28, 49, 0.78);
-      --surface-nav: rgba(15, 23, 42, 0.88);
+      --surface-soft: rgba(25, 36, 61, 0.52);
+      --surface-card: rgba(15, 23, 42, 0.54);
+      --surface-glass: rgba(15, 23, 42, 0.44);
+      --surface-nav: rgba(11, 17, 32, 0.72);
       --text: #f1f5f9;
       --text-secondary: #cbd5e1;
       --muted: #94a3b8;
@@ -160,9 +160,7 @@
     body {
       margin: 0;
       min-height: 100dvh;
-      background-color: var(--bg);
-      background-image: var(--bg-grad);
-      background-attachment: fixed;
+      background: transparent;
       color: var(--text);
       transition: background-color 0.28s ease, color 0.28s ease;
       padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 12px) + 18px);
@@ -421,11 +419,11 @@
       display: flex;
       align-items: baseline;
       gap: 6px;
-      margin: 2px 0 10px;
+      margin: 2px 0 6px;
     }
 
     .hero-amount {
-      font-size: 2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.08;
@@ -1633,11 +1631,17 @@
       color: var(--accent);
     }
 
-    /* Monthly list rows */
+    /* Monthly compact 3-column box grid */
     .month-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+    }
+    @media (max-width: 340px) {
+      .month-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 920px) {
+      .month-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     }
 
     .month-row-card {
@@ -1648,7 +1652,9 @@
       gap: 10px;
       padding: 11px 13px;
       border-radius: var(--radius-md);
-      background: var(--surface);
+      background: var(--surface-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
       text-align: left;
@@ -2256,64 +2262,412 @@
     }
 
 
-    /* Animated Aurora Ambient Glow Background */
+    /* Mobile-Proof Animated Aurora Background (Pure Radial Gradients — zero filter:blur GPU drop) */
     .aurora-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
+      transform: translateZ(0);
     }
     .aurora-orb {
       position: absolute;
+      width: clamp(320px, 95vw, 560px);
+      height: clamp(320px, 95vw, 560px);
       border-radius: 50%;
-      filter: blur(44px);
+      pointer-events: none;
       will-change: transform;
       transition: opacity 0.35s ease;
     }
     .aurora-orb.orb-1 {
-      width: 340px;
-      height: 280px;
-      top: -70px;
-      left: -60px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.55) 0%, rgba(52, 211, 153, 0.18) 52%, transparent 72%);
-      animation: auroraDrift1 6.5s ease-in-out infinite alternate;
+      top: -8%;
+      left: -12%;
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.64) 0%, rgba(52, 211, 153, 0.30) 30%, rgba(16, 185, 129, 0.08) 54%, transparent 72%);
+      animation: auroraDrift1 5.5s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-2 {
-      width: 320px;
-      height: 300px;
-      top: 14%;
-      right: -80px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.52) 0%, rgba(14, 165, 233, 0.16) 52%, transparent 72%);
-      animation: auroraDrift2 8s ease-in-out infinite alternate;
+      top: 22%;
+      right: -18%;
+      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.62) 0%, rgba(56, 189, 248, 0.28) 30%, rgba(14, 165, 233, 0.08) 54%, transparent 72%);
+      animation: auroraDrift2 7s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-3 {
-      width: 360px;
-      height: 280px;
-      bottom: 4%;
-      left: 10%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.45) 0%, rgba(232, 121, 249, 0.14) 52%, transparent 72%);
-      animation: auroraDrift3 9.5s ease-in-out infinite alternate;
+      bottom: -6%;
+      left: 5%;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.58) 0%, rgba(236, 72, 153, 0.26) 30%, rgba(168, 85, 247, 0.08) 54%, transparent 72%);
+      animation: auroraDrift3 8.5s ease-in-out infinite alternate;
     }
-    html[data-theme="light"] .aurora-orb { opacity: 0.42; }
-    html[data-theme="light"] .aurora-orb.orb-3 { opacity: 0.30; }
-    html[data-theme="dark"] .aurora-orb { opacity: 0.68; }
-    html[data-theme="dark"] .aurora-orb.orb-3 { opacity: 0.54; }
+    html[data-theme="light"] .aurora-orb { opacity: 0.72; }
+    html[data-theme="light"] .aurora-orb.orb-1 {
+      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.52) 0%, rgba(52, 211, 153, 0.24) 30%, rgba(16, 185, 129, 0.06) 54%, transparent 72%);
+    }
+    html[data-theme="light"] .aurora-orb.orb-2 {
+      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.48) 0%, rgba(56, 189, 248, 0.22) 30%, rgba(14, 165, 233, 0.06) 54%, transparent 72%);
+    }
+    html[data-theme="light"] .aurora-orb.orb-3 {
+      opacity: 0.58;
+      background: radial-gradient(circle at center, rgba(168, 85, 247, 0.44) 0%, rgba(236, 72, 153, 0.18) 30%, rgba(168, 85, 247, 0.05) 54%, transparent 72%);
+    }
+    html[data-theme="dark"] .aurora-orb { opacity: 0.92; }
+    html[data-theme="dark"] .aurora-orb.orb-3 { opacity: 0.78; }
 
     @keyframes auroraDrift1 {
-      0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      50%  { transform: translate3d(96px, 84px, 0) scale(1.22) rotate(12deg); }
-      100% { transform: translate3d(38px, 145px, 0) scale(0.92) rotate(-10deg); }
+      0%   { transform: translate3d(-4vw, -2vh, 0) scale(1); }
+      50%  { transform: translate3d(26vw, 18vh, 0) scale(1.16); }
+      100% { transform: translate3d(12vw, 34vh, 0) scale(0.94); }
     }
     @keyframes auroraDrift2 {
-      0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      50%  { transform: translate3d(-108px, 98px, 0) scale(1.20) rotate(-12deg); }
-      100% { transform: translate3d(-46px, -74px, 0) scale(1.08) rotate(8deg); }
+      0%   { transform: translate3d(4vw, 0, 0) scale(1); }
+      50%  { transform: translate3d(-32vw, 16vh, 0) scale(1.18); }
+      100% { transform: translate3d(-18vw, -14vh, 0) scale(0.96); }
     }
     @keyframes auroraDrift3 {
-      0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
-      50%  { transform: translate3d(110px, -96px, 0) scale(1.22) rotate(14deg); }
-      100% { transform: translate3d(-68px, -52px, 0) scale(0.92) rotate(-10deg); }
+      0%   { transform: translate3d(-6vw, 2vh, 0) scale(1); }
+      50%  { transform: translate3d(24vw, -24vh, 0) scale(1.18); }
+      100% { transform: translate3d(-14vw, -12vh, 0) scale(0.94); }
+    }
+
+
+    /* Task 1: Hero OT Spotlight & Slip Shift Row */
+    .hero-ot-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 2px 0 9px;
+      padding: 8px 12px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+    }
+    .hero-ot-left {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+    .hero-ot-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .hero-ot-money {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+    .hero-ot-hrs {
+      font-size: 1.04rem;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+    .slip-shift-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* Task 2A: Stacked 4-Color Bar Chart */
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin-bottom: 6px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .cl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .cl-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .bar-stack {
+      width: 78%;
+      min-height: 8px;
+      border-radius: 6px 6px 3px 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+      opacity: 0.86;
+      transform-origin: bottom;
+      transition: transform 0.55s var(--ease-out), opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bar-col.selected .bar-stack {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--text), 0 0 14px var(--accent-glow);
+    }
+    .bar-chart.animate .bar-stack {
+      animation: barGrow 0.56s var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * 32ms);
+    }
+    .bar-seg {
+      width: 100%;
+      min-height: 2px;
+    }
+    .seg-base  { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+    .seg-allow { background: linear-gradient(180deg, #c084fc, #9333ea); }
+    .seg-ot    { background: linear-gradient(180deg, #34d399, #059669); }
+    .seg-bonus { background: linear-gradient(180deg, #fde047, #f59e0b); }
+
+    .chart-detail-line {
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.4;
+    }
+
+    /* Task 2B: Compact 12-Month Box Grid */
+    .month-box {
+      width: 100%;
+      padding: 9px 8px;
+      border-radius: 13px;
+      background: var(--surface-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: left;
+      transition: transform 0.16s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .month-box:active {
+      transform: scale(0.95);
+    }
+    .month-box.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1.5px var(--accent-glow), var(--shadow-sm);
+    }
+    .mb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .mb-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .mb-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .mb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+    }
+    .mb-net {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mb-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .mb-pill {
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      white-space: nowrap;
+    }
+    .mb-pill.ot {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .mb-pill.bonus {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .mb-pill.leave-ok {
+      background: rgba(2, 132, 199, 0.14);
+      color: var(--lv-annual);
+    }
+    .mb-pill.leave-loss {
+      background: var(--danger-soft);
+      color: var(--lv-sick);
+    }
+
+
+    /* Task 3: Compact leave pills inside Slip */
+    .slip-shift-row .stat-pill {
+      padding: 3px 8px;
+      font-size: 0.72rem;
+    }
+    .stat-pill.lv-pill-annual {
+      background: rgba(2, 132, 199, 0.14);
+      border-color: rgba(2, 132, 199, 0.42);
+      color: var(--lv-annual);
+    }
+    .stat-pill.lv-pill-sick {
+      background: rgba(225, 29, 72, 0.14);
+      border-color: rgba(225, 29, 72, 0.42);
+      color: var(--lv-sick);
+    }
+    .stat-pill.lv-pill-personal {
+      background: rgba(234, 88, 12, 0.14);
+      border-color: rgba(234, 88, 12, 0.42);
+      color: var(--lv-personal);
+    }
+    .stat-pill.lv-pill-ordination {
+      background: rgba(202, 138, 4, 0.16);
+      border-color: rgba(202, 138, 4, 0.46);
+      color: var(--lv-ordination);
+    }
+    .stat-pill.lv-pill-maternity {
+      background: rgba(147, 51, 234, 0.15);
+      border-color: rgba(147, 51, 234, 0.44);
+      color: var(--lv-maternity);
+    }
+    .bar-blend {
+      width: 78%;
+      min-height: 8px;
+      border-radius: 7px 7px 3px 3px;
+      opacity: 0.90;
+      transform-origin: bottom;
+      transition: transform 0.55s var(--ease-out), opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bar-col.selected .bar-blend {
+      opacity: 1;
+      box-shadow: 0 0 0 2px var(--text), 0 0 14px var(--accent-glow);
+    }
+    .bar-chart.animate .bar-blend {
+      animation: barGrow 0.56s var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * 32ms);
+    }
+
+
+    /* Asymmetric 2-Box Hero: Net Salary (#1 dominant) + OT Hours (#2 softer) */
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+      align-items: stretch;
+    }
+    .hero-box-net {
+      padding: 11px 13px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.09));
+      border: 1.5px solid rgba(5, 150, 105, 0.48);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+    html[data-theme="dark"] .hero-box-net {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(4, 120, 87, 0.16));
+      border-color: rgba(52, 211, 153, 0.62);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .hero-box-net .hb-lbl {
+      font-size: 0.70rem;
+      font-weight: 800;
+      color: #047857;
+    }
+    html[data-theme="dark"] .hero-box-net .hb-lbl {
+      color: #6ee7b7;
+    }
+    .hero-box-net .hero-amount-row {
+      margin: 0;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .hero-box-net .hero-amount {
+      font-size: clamp(1.42rem, 5.8vw, 2.02rem);
+      color: #064e3b;
+      line-height: 1.08;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .hero-box-net .hero-amount {
+      color: #ffffff;
+    }
+    .hero-box-net .hero-unit {
+      font-size: 0.94rem;
+      color: #059669;
+    }
+    html[data-theme="dark"] .hero-box-net .hero-unit {
+      color: #34d399;
+    }
+    .hero-box-ot {
+      padding: 10px 11px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 249, 196, 0.92), rgba(255, 249, 196, 0.58));
+      border: 1.5px solid rgba(202, 138, 4, 0.38);
+      opacity: 0.95;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 3px;
+      min-width: 0;
+    }
+    html[data-theme="dark"] .hero-box-ot {
+      background: linear-gradient(135deg, rgba(255, 249, 196, 0.16), rgba(255, 249, 196, 0.06));
+      border-color: rgba(255, 249, 196, 0.42);
+      opacity: 0.94;
+    }
+    .hero-box-ot .hb-lbl {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #854d0e;
+    }
+    html[data-theme="dark"] .hero-box-ot .hb-lbl {
+      color: rgba(255, 249, 196, 0.78);
+    }
+    .hero-box-ot .hero-ot-val {
+      font-size: clamp(1.00rem, 4.1vw, 1.24rem);
+      font-weight: 800;
+      color: #713f12;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    html[data-theme="dark"] .hero-box-ot .hero-ot-val {
+      color: #ffffff;
+    }
+    #view-calendar .hero-badges .stat-pill {
+      margin-top: 7px;
     }
 
     /* Reduced motion */
@@ -2368,15 +2722,20 @@
           <span class="hero-label">รายรับสุทธิ (หลังหักภาษี + ปกส. + PVD)</span>
           <span class="cutoff-chip tabular" id="heroCutoff">-</span>
         </div>
-        <div class="hero-amount-row">
-          <span class="hero-amount tabular" id="heroNet">0</span>
-          <span class="hero-unit">฿</span>
+        <div class="hero-split-grid">
+          <div class="hero-box-net">
+            <span class="hb-lbl">ยอดรับสุทธิ</span>
+            <div class="hero-amount-row">
+              <span class="hero-amount tabular" id="heroNet">0</span>
+              <span class="hero-unit">฿</span>
+            </div>
+          </div>
+          <div class="hero-box-ot">
+            <span class="hb-lbl">รวม OT</span>
+            <span class="hero-ot-val tabular" id="heroOtHrs">0 ชม.</span>
+          </div>
         </div>
         <div class="hero-badges">
-          <span class="stat-pill ot tabular" id="heroOtHrs">OT 0 ชม.</span>
-          <span class="stat-pill day tabular" id="heroDayCount">กะเช้า 0 วัน</span>
-          <span class="stat-pill night tabular" id="heroNightCount">กะดึก 0 วัน</span>
-          <span class="stat-pill tabular" id="heroLeaveBadge" style="display:none;"></span>
           <span class="stat-pill warn" id="heroUnconfigTag" style="display:none;">รอใส่ฐานเงินเดือน</span>
           <span class="stat-pill warn tabular" id="heroNextYearTag" style="display:none;">ข้ามปี (ไม่รวมยอด 2027)</span>
         </div>
@@ -2451,6 +2810,7 @@
             <div class="slip-line"><span class="lbl">รายรับรวม (รวมฐานเต็ม + สวัสดิการ)</span><span class="val" id="prevIncome">0 ฿</span></div>
             <div class="slip-line accent"><span class="lbl">รวมเงิน OT</span><span class="val" id="prevOt">0 ฿</span></div>
             <div class="slip-line deduct"><span class="lbl">รายการหัก (รวม ปกส. 875 🔒)</span><span class="val" id="prevDeduct">-0 ฿</span></div>
+            <div class="slip-shift-row" id="slipMetaChips"></div>
           </div>
 
           <div class="accordion-body">
@@ -2648,10 +3008,17 @@
         <!-- Staggered Bar Chart -->
         <section class="card chart-card">
           <div class="chart-header">
-            <span class="cal-title">กราฟรายได้สุทธิ 12 เดือน</span>
+            <span class="cal-title">สัดส่วนรายได้ 12 เดือน</span>
             <span class="chart-tooltip tabular" id="chartTooltip">แตะแท่งเพื่อดูยอด</span>
           </div>
+          <div class="chart-legend">
+            <span class="cl-item"><span class="cl-dot seg-base"></span>ฐานเงินเดือน</span>
+            <span class="cl-item"><span class="cl-dot seg-allow"></span>สวัสดิการ/กะ/ขยัน</span>
+            <span class="cl-item"><span class="cl-dot seg-ot"></span>OT</span>
+            <span class="cl-item"><span class="cl-dot seg-bonus"></span>โบนัส</span>
+          </div>
           <div class="bar-chart" id="barChart"></div>
+          <div class="chart-detail-line" id="chartDetailLine">แตะแท่งเดือนเพื่อดูยอดแยกตามสี</div>
         </section>
 
         <!-- 12 Monthly Rows -->
@@ -3284,8 +3651,7 @@
     }
 
     function fmtSmartMoney(n) {
-      const rounded = Math.round((Number(n) || 0) * 100) / 100;
-      return Number.isInteger(rounded) ? fmtMoney(rounded, 0) : fmtMoney(rounded, 2);
+      return fmtMoney(Math.round(Number(n) || 0), 0);
     }
 
     function fmtHours(h) {
@@ -3422,24 +3788,7 @@
       const uc = document.getElementById('heroUnconfigTag');
       if (uc) uc.style.display = sum.isUnconfigured ? 'inline-flex' : 'none';
       animateRollingNumber(document.getElementById('heroNet'), sum.displayNet, pulse);
-      document.getElementById('heroOtHrs').textContent = `OT ${fmtHours(sum.totalOtHours)} ชม.`;
-      document.getElementById('heroDayCount').textContent = `กะเช้า ${sum.dayShiftDays} วัน`;
-      document.getElementById('heroNightCount').textContent = `กะดึก ${sum.nightShiftDays} วัน`;
-      const hlb = document.getElementById('heroLeaveBadge');
-      if (hlb) {
-        if (sum.totalLeaveDays > 0) {
-          hlb.style.display = 'inline-flex';
-          if (sum.lostDiligence) {
-            hlb.className = 'stat-pill tabular leave-loss';
-            hlb.textContent = `ลา ${sum.totalLeaveDays} วัน • เสียเบี้ยขยัน`;
-          } else {
-            hlb.className = 'stat-pill tabular leave-ok';
-            hlb.textContent = `พักร้อน ${sum.leaveCounts.annual} วัน • ไม่เสียเบี้ยขยัน`;
-          }
-        } else {
-          hlb.style.display = 'none';
-        }
-      }
+      document.getElementById('heroOtHrs').textContent = `${fmtHours(sum.totalOtHours)} ชม.`;
       document.getElementById('heroNextYearTag').style.display = cycle.isNextYear ? 'inline-flex' : 'none';
 
       const heroBonusLine = document.getElementById('heroBonusLine');
@@ -3672,7 +4021,7 @@
       const cycle = CYCLES[activeCycleIdx];
       const sum = computeCycleSummary(state, cycle);
       animateRollingNumber(document.getElementById('heroNet'), sum.displayNet, true);
-      document.getElementById('heroOtHrs').textContent = `OT ${fmtHours(sum.totalOtHours)} ชม.`;
+      document.getElementById('heroOtHrs').textContent = `${fmtHours(sum.totalOtHours)} ชม.`;
       const heroBonusLine = document.getElementById('heroBonusLine');
       if (sum.midYearBonus > 0) {
         heroBonusLine.style.display = 'flex';
@@ -3689,6 +4038,21 @@
       document.getElementById('prevIncome').textContent = `${fmtSmartMoney(sum.totalIncome)} ฿`;
       document.getElementById('prevOt').textContent = `+${fmtSmartMoney(sum.totalOtMoney)} ฿`;
       document.getElementById('prevDeduct').textContent = `-${fmtSmartMoney(sum.totalDeduct)} ฿`;
+      const hh = document.getElementById('heroOtHrs');
+      if (hh) hh.textContent = `${fmtHours(sum.totalOtHours)} ชม.`;
+      const smc = document.getElementById('slipMetaChips');
+      if (smc) {
+        const chips = [
+          `<span class="stat-pill day tabular">เช้า ${sum.dayShiftDays}</span>`,
+          `<span class="stat-pill night tabular">ดึก ${sum.nightShiftDays}</span>`
+        ];
+        LEAVE_TYPES.forEach(lv => {
+          const cnt = sum.leaveCounts[lv.id];
+          if (cnt > 0) chips.push(`<span class="stat-pill lv-pill-${lv.id} tabular">${lv.short} ${cnt}</span>`);
+        });
+        if (sum.lostDiligence) chips.push(`<span class="stat-pill leave-loss">เสียเบี้ยขยัน</span>`);
+        smc.innerHTML = chips.join('');
+      }
 
       document.getElementById('slipDailyRate').textContent = `รายวัน ${fmtSmartMoney(sum.dailyRate)} ฿`;
       document.getElementById('tileOt1Money').textContent = `${fmtSmartMoney(sum.ot1Money)} ฿`;
@@ -3779,6 +4143,43 @@
       }
     }
 
+    function buildBlendedBarGradient(p) {
+      const slices = [];
+      if (p.basePart > 0)  slices.push({ val: p.basePart,  c1: '#0284c7', c2: '#38bdf8' });
+      if (p.allowPart > 0) slices.push({ val: p.allowPart, c1: '#9333ea', c2: '#c084fc' });
+      if (p.otPart > 0)    slices.push({ val: p.otPart,    c1: '#059669', c2: '#34d399' });
+      if (p.bonusPart > 0) slices.push({ val: p.bonusPart, c1: '#f59e0b', c2: '#fde047' });
+      if (slices.length === 0) {
+        return 'linear-gradient(to top, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.42))';
+      }
+      if (slices.length === 1) {
+        return `linear-gradient(to top, ${slices[0].c1} 0%, ${slices[0].c2} 100%)`;
+      }
+      const total = slices.reduce((a, x) => a + x.val, 0);
+      const stops = [];
+      let acc = 0;
+      slices.forEach((sl, i) => {
+        const a = (acc / total) * 100;
+        const b = ((acc + sl.val) / total) * 100;
+        const span = b - a;
+        const pad = Math.min(9, span * 0.34);
+        if (i === 0) {
+          stops.push(`${sl.c1} 0%`);
+          stops.push(`${sl.c2} ${Math.max(4, b - pad).toFixed(1)}%`);
+        } else if (i === slices.length - 1) {
+          stops.push(`${sl.c1} ${Math.min(96, a + pad).toFixed(1)}%`);
+          stops.push(`${sl.c2} 100%`);
+        } else if (span < 14) {
+          stops.push(`${sl.c2} ${((a + b) / 2).toFixed(1)}%`);
+        } else {
+          stops.push(`${sl.c1} ${(a + pad).toFixed(1)}%`);
+          stops.push(`${sl.c2} ${(b - pad).toFixed(1)}%`);
+        }
+        acc += sl.val;
+      });
+      return `linear-gradient(to top, ${stops.join(', ')})`;
+    }
+
     function renderAnnualView(animateBars = false) {
       const coreCycles = CYCLES.slice(0, 12);
       const summaries = coreCycles.map(c => computeCycleSummary(state, c));
@@ -3861,13 +4262,32 @@
           </div>`).join('');
       }
 
-      // Bar Chart
+      // 4-Color Stacked Bar Chart (Base / Allow+Shift+Diligence / OT / Bonus)
       const chart = document.getElementById('barChart');
       const tooltip = document.getElementById('chartTooltip');
-      const totals = summaries.map(s => s.totalWithBonus);
-      const maxVal = Math.max(...totals, 1);
-      const peakIdx = totals.indexOf(maxVal);
-      if (lastSelectedBarIdx < 0) lastSelectedBarIdx = peakIdx;
+      const detailLine = document.getElementById('chartDetailLine');
+      const partsList = summaries.map(s => {
+        const basePart = Math.max(0, s.cfg.baseSalary);
+        const allowPart = Math.max(0, s.cfg.positionAllow + s.cfg.housingAllow + s.cfg.foodAllow + s.cfg.shiftAllow + s.effectiveDiligence);
+        const otPart = Math.max(0, s.totalOtMoney);
+        const bonusPart = Math.max(0, s.midYearBonus + s.yearEndBonus);
+        return { basePart, allowPart, otPart, bonusPart, gross: basePart + allowPart + otPart + bonusPart };
+      });
+      const maxGross = Math.max(...partsList.map(p => p.gross), 1);
+      const peakIdx = partsList.reduce((best, p, i) => (p.gross > partsList[best].gross ? i : best), 0);
+      if (lastSelectedBarIdx < 0 || lastSelectedBarIdx >= summaries.length) lastSelectedBarIdx = peakIdx;
+
+      function updateChartReadout(idx) {
+        const ss = summaries[idx] || summaries[peakIdx];
+        const pp = partsList[idx] || partsList[peakIdx];
+        tooltip.textContent = `${ss.cycle.label}: สุทธิ ${fmtSmartMoney(ss.totalWithBonus)} ฿`;
+        if (detailLine) {
+          detailLine.textContent = `${ss.cycle.label} • ฐาน ${fmtMoney(Math.round(pp.basePart))} • สวัสดิการ/กะ/ขยัน ${fmtMoney(Math.round(pp.allowPart))} • OT ${fmtMoney(Math.round(pp.otPart))}${pp.bonusPart > 0 ? ' • โบนัส ' + fmtMoney(Math.round(pp.bonusPart)) : ''}`;
+        }
+        document.querySelectorAll('#annualMonthList .month-box').forEach((bx, bi) => {
+          bx.classList.toggle('selected', bi === idx);
+        });
+      }
 
       chart.innerHTML = '';
       if (animateBars) {
@@ -3877,55 +4297,54 @@
       }
 
       summaries.forEach((s, idx) => {
+        const p = partsList[idx];
         const col = document.createElement('div');
         col.className = 'bar-col' + (idx === lastSelectedBarIdx ? ' selected' : '');
-        const pct = Math.max(8, Math.round((s.totalWithBonus / maxVal) * 100));
-        const hasBonus = s.midYearBonus > 0 || s.yearEndBonus > 0;
+        const pct = p.gross > 0 ? Math.max(10, Math.round((p.gross / maxGross) * 100)) : 8;
+        const gradBg = buildBlendedBarGradient(p);
         col.innerHTML = `
           <div class="bar-track">
-            <div class="bar-fill ${idx === peakIdx ? 'peak' : ''} ${hasBonus ? 'has-bonus' : ''}" style="height:${pct}%; --i:${idx};"></div>
+            <div class="bar-blend" style="height:${pct}%; --i:${idx}; background:${gradBg};"></div>
           </div>
           <span class="bar-lbl">${s.cycle.label}</span>`;
         col.addEventListener('click', () => {
           lastSelectedBarIdx = idx;
           chart.querySelectorAll('.bar-col').forEach((el, i) => el.classList.toggle('selected', i === idx));
-          tooltip.textContent = `${s.cycle.label}: ${fmtSmartMoney(s.totalWithBonus)} ฿`;
+          updateChartReadout(idx);
         });
         chart.appendChild(col);
       });
-      const sel = summaries[lastSelectedBarIdx] || summaries[peakIdx];
-      tooltip.textContent = `${sel.cycle.label}: ${fmtSmartMoney(sel.totalWithBonus)} ฿`;
 
-      // 12-Month Row Cards
+      // 12-Month Compact Box Grid (3×4 on mobile, 4×3 on desktop)
       const list = document.getElementById('annualMonthList');
       list.innerHTML = '';
       summaries.forEach((s, idx) => {
-        const row = document.createElement('button');
-        row.type = 'button';
-        row.className = 'month-row-card';
-        const bonusTag = s.midYearBonus > 0
-          ? `<span class="mr-tag bonus">+โบนัสกลางปี</span>`
-          : (s.yearEndBonus > 0 ? `<span class="mr-tag bonus">+โบนัสปลายปี (${g.grade})</span>` : '');
-        const leaveTag = s.totalLeaveDays > 0
-          ? `<span class="mr-tag ${s.lostDiligence ? 'leave-loss' : 'leave-ok'}">ลา ${s.totalLeaveDays} วัน${s.lostDiligence ? ' (เสียเบี้ยขยัน)' : ''}</span>`
+        const box = document.createElement('button');
+        box.type = 'button';
+        box.className = 'month-box' + (idx === lastSelectedBarIdx ? ' selected' : '');
+        const dots = [];
+        if (s.midYearBonus > 0 || s.yearEndBonus > 0) dots.push('<span class="mb-dot" style="background:#f59e0b;" title="มีโบนัส"></span>');
+        if (s.totalLeaveDays > 0) dots.push(`<span class="mb-dot" style="background:${s.lostDiligence ? 'var(--lv-sick)' : 'var(--lv-annual)'};" title="มีวันลา"></span>`);
+        const bonusPill = s.midYearBonus > 0
+          ? '<span class="mb-pill bonus">+กลางปี</span>'
+          : (s.yearEndBonus > 0 ? `<span class="mb-pill bonus">+เกรด${g.grade}</span>` : '');
+        const lvPill = s.totalLeaveDays > 0
+          ? `<span class="mb-pill ${s.lostDiligence ? 'leave-loss' : 'leave-ok'}">ลา ${s.totalLeaveDays}</span>`
           : '';
-        row.innerHTML = `
-          <div class="mr-left">
-            <div class="mr-name">${s.cycle.fullLabel}</div>
-            <div class="mr-tags">
-              <span class="mr-tag">ค่ากะ ${fmtSmartMoney(s.cfg.shiftAllow)}</span>
-              <span class="mr-tag ot">OT ${fmtHours(s.totalOtHours)} ชม.</span>
-              ${leaveTag}
-              ${bonusTag}
-            </div>
+        box.innerHTML = `
+          <div class="mb-head">
+            <span class="mb-name">${s.cycle.label}</span>
+            <span class="mb-dots">${dots.join('')}</span>
           </div>
-          <div class="mr-right">
-            <div class="mr-net">${fmtSmartMoney(s.totalWithBonus)} ฿</div>
-            <div class="mr-sub">สุทธิปกติ ${fmtSmartMoney(s.netSalary)}</div>
+          <div class="mb-net">${fmtMoney(Math.round(s.totalWithBonus))} ฿</div>
+          <div class="mb-meta">
+            <span class="mb-pill ot">OT ${fmtHours(s.totalOtHours)}</span>
+            ${lvPill}${bonusPill}
           </div>`;
-        row.addEventListener('click', () => selectCycle(idx));
-        list.appendChild(row);
+        box.addEventListener('click', () => selectCycle(idx));
+        list.appendChild(box);
       });
+      updateChartReadout(lastSelectedBarIdx);
     }
 
     function renderSettingsView() {
@@ -4233,7 +4652,7 @@
       const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
   <numFmts count="2">
-    <numFmt numFmtId="164" formatCode="#,##0.00"/>
+    <numFmt numFmtId="164" formatCode="#,##0"/>
     <numFmt numFmtId="165" formatCode="0.00"/>
   </numFmts>
   <fonts count="4">
@@ -4302,7 +4721,7 @@
       TRAD_HOLIDAYS, COMP_HOLIDAYS, EXTRA_HOLIDAYS, LOCKED_DAYS,
       getDayMeta, getCycleDays, computeBonusGrade, computeCycleSummary, buildXlsxBytes,
       createInitialState,
-      LEAVE_TYPES, setDayLeave, openLeaveSheet,
+      LEAVE_TYPES, setDayLeave, openLeaveSheet, buildBlendedBarGradient,
       getActiveCycleId: () => CYCLES[activeCycleIdx].id,
       resolveSwipeDelta: (dx, dy, dtMs) => resolveSwipeDelta(dx, dy, dtMs),
       simulateSwipe: (dx, dy, dtMs) => {
