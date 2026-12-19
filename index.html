@@ -6,7 +6,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <meta name="supported-color-schemes" content="light dark" />
+  <meta name="darkreader-lock" />
   <meta name="theme-color" content="#0f172a" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(location.search);
+        var t = params.get('theme');
+        if (t !== 'dark' && t !== 'light') {
+          var raw = localStorage.getItem('salary_2027_share_v1');
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && (p.theme === 'dark' || p.theme === 'light')) t = p.theme;
+          }
+        }
+        if (t !== 'dark' && t !== 'light') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        var cs = document.querySelector('meta[name="color-scheme"]');
+        if (cs) cs.setAttribute('content', t === 'dark' ? 'dark' : 'only light');
+        var tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', t === 'dark' ? '#0f172a' : '#f1f5f9');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -21,6 +43,8 @@
        DESIGN TOKENS — LIGHT & DARK THEMES
        ============================================================ */
     :root {
+      color-scheme: light dark;
+      forced-color-adjust: none;
       --font-sans: 'Sarabun', 'Noto Sans Thai', 'Sukhumvit Set', 'Leelawadee UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
 
       /* Light Surface Palette */
@@ -94,11 +118,17 @@
     }
 
     html[data-theme="light"] {
-      color-scheme: light only;
+      color-scheme: only light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+      }
     }
 
     html[data-theme="dark"] {
-      color-scheme: dark only;
+      color-scheme: dark;
       --bg: #0f172a;
       --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.18), transparent 48%),
                  radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.15), transparent 44%);
@@ -1567,6 +1597,7 @@
       border-radius: 999px;
       box-shadow: 0 4px 12px var(--accent-glow);
       font-variant-numeric: tabular-nums;
+      forced-color-adjust: none;
     }
 
     .bar-chart {
@@ -2280,8 +2311,9 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: var(--bg);
-      transform: translateZ(0);
+      background: var(--bg-grad), var(--bg);
+      isolation: isolate;
+      forced-color-adjust: none;
     }
     .aurora-orb {
       position: absolute;
@@ -2325,11 +2357,11 @@
       background: radial-gradient(circle at center, rgba(192, 132, 252, 0.50) 0%, rgba(236, 72, 153, 0.22) 30%, rgba(168, 85, 247, 0.06) 55%, transparent 74%);
     }
     html[data-theme="dark"] .aurora-orb {
-      opacity: 0.96;
-      mix-blend-mode: screen;
+      opacity: 0.94;
+      mix-blend-mode: normal;
     }
     html[data-theme="dark"] .aurora-orb.orb-3 {
-      opacity: 0.86;
+      opacity: 0.84;
     }
 
     @keyframes auroraDrift1 {
@@ -2420,6 +2452,7 @@
       height: 8px;
       border-radius: 3px;
       flex-shrink: 0;
+      forced-color-adjust: none;
     }
     .bar-stack {
       width: 78%;
@@ -2586,6 +2619,7 @@
       box-shadow: 0 0 10px rgba(56, 189, 248, 0.18);
       transform-origin: bottom;
       transition: transform 0.55s var(--ease-out), opacity 0.2s ease, box-shadow 0.2s ease;
+      forced-color-adjust: none;
     }
     .bar-col.selected .bar-blend {
       opacity: 1;
@@ -3160,6 +3194,9 @@
           <button class="btn btn-danger-soft" id="resetAllBtn" type="button" style="width:100%; margin-top:10px;">
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
+          <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
+            Salary Planner 2027 • v14
+          </div>
         </section>
       </div>
     </main>
@@ -3743,6 +3780,8 @@
       document.documentElement.setAttribute('data-theme', state.theme);
       const themeMeta = document.querySelector('meta[name="theme-color"]');
       if (themeMeta) themeMeta.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#f1f5f9');
+      const csMeta = document.querySelector('meta[name="color-scheme"]');
+      if (csMeta) csMeta.setAttribute('content', state.theme === 'dark' ? 'dark' : 'only light');
       const icon = document.getElementById('themeIcon');
       if (state.theme === 'dark') {
         icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
@@ -5173,9 +5212,17 @@
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       const hadController = !!navigator.serviceWorker.controller;
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (hadController && !swReloaded) {
+          swReloaded = true;
+          window.location.reload();
+        }
+      });
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js', { scope: './' })
+        navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
           .then((reg) => {
+            reg.update().catch(() => {});
             if (!hadController) {
               reg.addEventListener('updatefound', () => {
                 const nw = reg.installing;

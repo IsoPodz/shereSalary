@@ -1,7 +1,7 @@
 /* github-pages-share/sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'salary-2027-pwa-v13';
+const CACHE_NAME = 'salary-2027-pwa-v14';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -13,7 +13,7 @@ const CORE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) => cache.addAll(CORE_ASSETS.map((u) => new Request(u, { cache: 'no-cache' }))))
       .then(() => self.skipWaiting())
   );
 });
@@ -35,8 +35,16 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const fetchFresh = () => {
+    try {
+      return fetch(new Request(req, { cache: 'no-cache' })).catch(() => fetch(req));
+    } catch (e) {
+      return fetch(req);
+    }
+  };
+
   event.respondWith(
-    fetch(req)
+    fetchFresh()
       .then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const clone = res.clone();
