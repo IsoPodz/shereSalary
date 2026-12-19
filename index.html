@@ -1,0 +1,3861 @@
+<!DOCTYPE html>
+<!-- github-pages-share/index.html | HTML5/CSS3/ES6 | Offline PWA for GitHub Pages | Asahi Bearing 2027 -->
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Salary 2027" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>2027 Salary Planner • Asahi Bearing</title>
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — LIGHT & DARK THEMES
+       ============================================================ */
+    :root {
+      --font-sans: 'Sarabun', 'Noto Sans Thai', 'Sukhumvit Set', 'Leelawadee UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+
+      /* Light Surface Palette */
+      --bg: #f1f5f9;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 46%),
+                 radial-gradient(circle at 92% 4%, rgba(59, 130, 246, 0.10), transparent 42%);
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-nav: rgba(255, 255, 255, 0.90);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 26px rgba(15, 23, 42, 0.08);
+      --shadow-hero: 0 12px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      /* Brand & Status Accents */
+      --accent: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-glow: rgba(16, 185, 129, 0.36);
+      --amber: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --amber-glow: rgba(245, 158, 11, 0.45);
+      --blue: #2563eb;
+      --blue-soft: rgba(37, 99, 235, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.11);
+
+      /* Authentic Company Calendar Colors (2027 calenda.jpg) */
+      --cal-sunday-text: #c93b3b;
+      --cal-extra-bg: #d6d04f;
+      --cal-extra-text: #1f2414;
+      --cal-trad-bg: #9e3b38;
+      --cal-trad-text: #ffffff;
+      --cal-comp-bg: #6985b8;
+      --cal-comp-text: #ffffff;
+      --cal-combine-bg: #4c5c45;
+      --cal-combine-text: #ffffff;
+      --cal-activity-bg: #244d82;
+      --cal-activity-text: #ffffff;
+
+      /* Shift Badges (Shift A perspective) */
+      --shift-a-bg: #dbeafe;
+      --shift-a-text: #1d4ed8;
+      --shift-b-bg: #e0e7ff;
+      --shift-b-text: #3730a3;
+
+      /* Grade Colors */
+      --grade-a: #059669;
+      --grade-a-bg: linear-gradient(135deg, #10b981, #eab308);
+      --grade-b: #0284c7;
+      --grade-b-bg: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --grade-c: #d97706;
+      --grade-c-bg: linear-gradient(135deg, #f59e0b, #ea580c);
+      --grade-d: #dc2626;
+      --grade-d-bg: linear-gradient(135deg, #ef4444, #be123c);
+
+      /* Layout */
+      --nav-h: 68px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16), transparent 45%),
+                 radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.12), transparent 42%);
+      --surface: #131c31;
+      --surface-soft: #19243d;
+      --surface-glass: rgba(19, 28, 49, 0.78);
+      --surface-nav: rgba(15, 23, 42, 0.88);
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.25);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+      --shadow-hero: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-glow: rgba(16, 185, 129, 0.48);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.20);
+      --amber-glow: rgba(251, 191, 36, 0.55);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.18);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+
+      /* Original holiday colors kept faithful with readable dark contrast */
+      --cal-sunday-text: #f87171;
+      --cal-extra-bg: #d6d04f;
+      --cal-extra-text: #1b2010;
+      --cal-trad-bg: #9e3b38;
+      --cal-trad-text: #ffffff;
+      --cal-comp-bg: #6985b8;
+      --cal-comp-text: #ffffff;
+      --cal-combine-bg: #4c5c45;
+      --cal-combine-text: #ffffff;
+      --cal-activity-bg: #244d82;
+      --cal-activity-text: #ffffff;
+
+      --shift-a-bg: rgba(56, 189, 248, 0.20);
+      --shift-a-text: #7dd3fc;
+      --shift-b-bg: rgba(129, 140, 248, 0.22);
+      --shift-b-text: #c7d2fe;
+    }
+
+    /* ============================================================
+       BASE & RESET
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 12px) + 18px);
+      overflow-x: hidden;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    /* ============================================================
+       APP SHELL
+       ============================================================ */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 920px) {
+      .app-shell {
+        max-width: 1040px;
+        padding: 0 24px;
+      }
+    }
+
+    /* ============================================================
+       STICKY HEADER & MONTH PILLS
+       ============================================================ */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin: 0 -12px 12px;
+      padding: calc(env(safe-area-inset-top, 0px) + 10px) 12px 10px;
+      background: var(--surface-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    @media (min-width: 920px) {
+      .top-header {
+        margin: 0 -24px 16px;
+        padding: 14px 24px 12px;
+      }
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), #34d399);
+      box-shadow: 0 0 12px var(--accent-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--shift-a-bg);
+      color: var(--shift-a-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+      transition: transform 0.2s var(--ease-spring), background-color 0.25s ease, border-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .theme-btn:active {
+      transform: scale(0.88) rotate(18deg);
+    }
+
+    .theme-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .month-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 2px 4px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .month-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .month-pill {
+      position: relative;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, transform 0.2s var(--ease-spring), box-shadow 0.22s ease;
+    }
+
+    .month-pill:active {
+      transform: scale(0.93);
+    }
+
+    .month-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    .month-pill.is-next-year {
+      border-style: dashed;
+    }
+
+    .month-pill.has-bonus::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: #f59e0b;
+    }
+
+    .month-pill.active.has-bonus::after {
+      background: #fde68a;
+    }
+
+    /* ============================================================
+       CARDS & GLASSMORPHIC HERO
+       ============================================================ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-hero);
+      margin-bottom: 12px;
+      transition: background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .hero-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .cutoff-chip {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero-amount-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin: 2px 0 10px;
+    }
+
+    .hero-amount {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+      color: var(--text);
+      transition: color 0.25s ease;
+    }
+
+    .hero-unit {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .hero-pulse {
+      animation: heroPulse 0.34s var(--ease-out);
+    }
+
+    @keyframes heroPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.03); color: var(--accent); }
+      100% { transform: scale(1); }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .stat-pill.ot {
+      background: var(--accent-soft);
+      border-color: rgba(16, 185, 129, 0.28);
+      color: var(--accent);
+    }
+
+    .stat-pill.day {
+      background: var(--shift-a-bg);
+      border-color: transparent;
+      color: var(--shift-a-text);
+    }
+
+    .stat-pill.night {
+      background: var(--shift-b-bg);
+      border-color: transparent;
+      color: var(--shift-b-text);
+    }
+
+    .stat-pill.warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.32);
+      color: var(--amber);
+    }
+
+    .hero-bonus-line {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    /* ============================================================
+       TAB VIEWS & TRANSITIONS
+       ============================================================ */
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+      animation: fadeSlideUp 0.28s var(--ease-out);
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .calendar-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 920px) {
+      .calendar-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        align-items: start;
+        gap: 16px;
+      }
+    }
+
+    /* ============================================================
+       CALENDAR GRID (7 DAYS + RIGHT SHIFT COLUMN)
+       ============================================================ */
+    .cal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .cal-nav-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .icon-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--text-secondary);
+      transition: transform 0.18s var(--ease-spring), background-color 0.2s ease;
+    }
+
+    .icon-circle:active {
+      transform: scale(0.88);
+    }
+
+    .icon-circle:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .icon-circle svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .cal-viewport {
+      overflow: hidden;
+    }
+
+    .cal-grid-wrap.slide-right {
+      animation: calSlideRight 0.26s var(--ease-out);
+    }
+
+    .cal-grid-wrap.slide-left {
+      animation: calSlideLeft 0.26s var(--ease-out);
+    }
+
+    @keyframes calSlideRight {
+      from { opacity: 0; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes calSlideLeft {
+      from { opacity: 0; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .cal-weekdays,
+    .cal-week-row {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr)) 32px;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .cal-weekdays {
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .cal-weekdays .sun {
+      color: var(--cal-sunday-text);
+    }
+
+    .cal-weekdays .shift-hd {
+      color: var(--text-secondary);
+    }
+
+    .cal-weeks {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .day-cell {
+      position: relative;
+      height: 46px;
+      touch-action: manipulation;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      user-select: none;
+      overflow: hidden;
+      transition: transform 0.2s var(--ease-spring), box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .day-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      pointer-events: none;
+    }
+
+    .day-cell.type-sunday {
+      color: var(--cal-sunday-text);
+      border-color: rgba(201, 59, 59, 0.22);
+    }
+
+    .day-cell.type-extra {
+      background: var(--cal-extra-bg);
+      color: var(--cal-extra-text);
+      border-color: rgba(120, 115, 25, 0.35);
+    }
+
+    .day-cell.type-trad {
+      background: var(--cal-trad-bg);
+      color: var(--cal-trad-text);
+      border-color: rgba(100, 28, 25, 0.45);
+    }
+
+    .day-cell.type-comp {
+      background: var(--cal-comp-bg);
+      color: var(--cal-comp-text);
+      border-color: rgba(65, 88, 130, 0.45);
+    }
+
+    .day-cell.type-combine {
+      background: var(--cal-combine-bg);
+      color: var(--cal-combine-text);
+      border-color: rgba(45, 58, 40, 0.55);
+    }
+
+    .day-cell.type-activity {
+      background: var(--cal-activity-bg);
+      color: var(--cal-activity-text);
+      border-color: rgba(20, 48, 86, 0.55);
+    }
+
+    .day-cell.type-free {
+      border-style: dashed;
+      border-color: var(--border-strong);
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    /* OT selection rings — preserve underlying holiday color */
+    .day-cell.ot-15 {
+      box-shadow: 0 0 0 2.5px var(--accent), 0 0 12px var(--accent-glow);
+      border-color: var(--accent);
+      z-index: 2;
+    }
+
+    .day-cell.ot-hol {
+      box-shadow: 0 0 0 2.5px var(--amber), 0 0 14px var(--amber-glow);
+      border-color: var(--amber);
+      z-index: 2;
+    }
+
+    .day-num {
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 2;
+    }
+
+    .day-sub {
+      font-size: 0.56rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 1.5px 4px;
+      border-radius: 999px;
+      position: relative;
+      z-index: 2;
+      letter-spacing: -0.01em;
+    }
+
+    .day-sub.badge-15 {
+      background: var(--accent);
+      color: #ffffff;
+      animation: badgePop 0.24s var(--ease-spring);
+    }
+
+    .day-sub.badge-hol {
+      background: var(--amber);
+      color: #111827;
+      animation: badgePop 0.24s var(--ease-spring);
+    }
+
+    .day-sub.badge-lock {
+      display: inline-flex;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .day-sub.badge-month {
+      font-size: 0.50rem;
+      font-weight: 700;
+      opacity: 0.72;
+    }
+
+    .day-cell.pop {
+      animation: tapPop 0.3s var(--ease-spring);
+    }
+
+    .day-cell.shake {
+      animation: lockShake 0.28s ease-in-out;
+    }
+
+    @keyframes tapPop {
+      0% { transform: scale(1); }
+      38% { transform: scale(0.89); }
+      72% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes badgePop {
+      0% { opacity: 0; transform: scale(0.5) translateY(3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes lockShake {
+      0%, 100% { transform: translateX(0); }
+      22% { transform: translateX(-4px); }
+      52% { transform: translateX(4px); }
+      78% { transform: translateX(-2px); }
+    }
+
+    .ripple {
+      position: absolute;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 0.45s ease-out forwards;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    html[data-theme="light"] .day-cell:not(.type-trad):not(.type-comp):not(.type-combine):not(.type-activity) .ripple {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(2.8);
+        opacity: 0;
+      }
+    }
+
+    /* Right-hand Shift column */
+    .shift-badge {
+      height: 36px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .shift-badge.A {
+      background: var(--shift-a-bg);
+      color: var(--shift-a-text);
+    }
+
+    .shift-badge.B {
+      background: var(--shift-b-bg);
+      color: var(--shift-b-text);
+    }
+
+    /* Legend strip */
+    .legend-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px 10px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.sun {
+      background: transparent;
+      border: 2px solid var(--cal-sunday-text);
+    }
+
+    /* Quick action buttons */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: transform 0.18s var(--ease-spring), filter 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .btn-emerald {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 5px 16px var(--accent-glow);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 0.75rem;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Notes list under calendar */
+    .notes-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .note-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.38;
+    }
+
+    .note-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       COLLAPSIBLE SLIP ACCORDION (CSS GRID ANIMATION)
+       ============================================================ */
+    .accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 0;
+      text-align: left;
+    }
+
+    .acc-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .acc-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .acc-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .acc-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      transition: transform 0.28s var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .accordion.open .acc-chevron {
+      transform: rotate(180deg);
+    }
+
+    .slip-preview-rows {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .slip-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+
+    .slip-line .lbl {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .slip-line .val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slip-line.accent .val { color: var(--accent); }
+    .slip-line.deduct .val { color: var(--danger); }
+
+    .accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s var(--ease-out);
+    }
+
+    .accordion.open .accordion-body {
+      grid-template-rows: 1fr;
+    }
+
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    .slip-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-mini-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ot-breakdown {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .ot-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .ot-tile .t-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .ot-tile .t-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ot-tile .t-hrs {
+      font-size: 0.65rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .field-override-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%;
+      -webkit-appearance: none;
+      appearance: none;
+      padding: 9px 28px 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .input-wrap select {
+      padding-right: 11px;
+    }
+
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      background: var(--surface);
+    }
+
+    .input-wrap input[readonly] {
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+
+    .input-suffix {
+      position: absolute;
+      right: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .preset-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: transform 0.16s var(--ease-spring), background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .preset-chip:active {
+      transform: scale(0.9);
+    }
+
+    .preset-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .locked-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Bonus banner inside slip */
+    .bonus-inline-banner {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--amber-soft), var(--accent-soft));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bonus-inline-banner .b-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .bonus-inline-banner .b-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* ============================================================
+       TAB 2 — ANNUAL DASHBOARD & BONUS GRADE CARD
+       ============================================================ */
+    .annual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .kpi-mini {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+    }
+
+    .kpi-mini .k-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .kpi-mini .k-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Bonus & Grade Card */
+    .bonus-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bonus-box {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bonus-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bonus-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .bonus-formula {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .bonus-big-val {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grade-display {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .grade-badge {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #ffffff;
+      background: var(--muted);
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+      transition: background 0.25s ease, transform 0.25s var(--ease-spring);
+    }
+
+    .grade-badge.tier-A {
+      background: var(--grade-a-bg);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.42);
+    }
+
+    .grade-badge.tier-B {
+      background: var(--grade-b-bg);
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.38);
+    }
+
+    .grade-badge.tier-C {
+      background: var(--grade-c-bg);
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.38);
+    }
+
+    .grade-badge.tier-D {
+      background: var(--grade-d-bg);
+      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.38);
+    }
+
+    .grade-badge.pop {
+      animation: gradePop 0.38s var(--ease-spring);
+    }
+
+    @keyframes gradePop {
+      0% { transform: scale(0.7) rotate(-8deg); }
+      60% { transform: scale(1.12) rotate(3deg); }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    .grade-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .grade-meta .g-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .grade-meta .g-ratio {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .grade-meta .g-range {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    /* 4-tier visual grade scale */
+    .grade-meter {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1.15fr;
+      gap: 4px;
+      position: relative;
+    }
+
+    .meter-seg {
+      padding: 4px 2px;
+      border-radius: 7px;
+      text-align: center;
+      font-size: 0.63rem;
+      font-weight: 800;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.22s var(--ease-spring), color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .meter-seg.active-D { background: var(--grade-d-bg); color: #fff; border-color: transparent; transform: translateY(-2px); }
+    .meter-seg.active-C { background: var(--grade-c-bg); color: #fff; border-color: transparent; transform: translateY(-2px); }
+    .meter-seg.active-B { background: var(--grade-b-bg); color: #fff; border-color: transparent; transform: translateY(-2px); }
+    .meter-seg.active-A { background: var(--grade-a-bg); color: #fff; border-color: transparent; transform: translateY(-2px); }
+
+    /* Bar Chart */
+    .chart-card {
+      padding: 14px 12px 12px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .chart-tooltip {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px var(--accent-glow);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 4px;
+      height: 152px;
+      align-items: end;
+      padding: 8px 2px 0;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      height: 100%;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .bar-track {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .bar-fill {
+      width: 78%;
+      min-height: 8px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, #34d399, var(--accent));
+      opacity: 0.65;
+      transform-origin: bottom;
+      transition: transform 0.55s var(--ease-out), opacity 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bar-fill.peak,
+    .bar-col.selected .bar-fill {
+      opacity: 1;
+      background: linear-gradient(180deg, #6ee7b7, #059669);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .bar-fill.has-bonus {
+      background: linear-gradient(180deg, #fde047, #10b981);
+    }
+
+    .bar-chart.animate .bar-fill {
+      animation: barGrow 0.56s var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * 32ms);
+    }
+
+    @keyframes barGrow {
+      from { transform: scaleY(0.08); opacity: 0.2; }
+      to { transform: scaleY(1); }
+    }
+
+    .bar-lbl {
+      font-size: 0.61rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .bar-col.selected .bar-lbl {
+      color: var(--accent);
+    }
+
+    /* Monthly list rows */
+    .month-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .month-row-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: left;
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease;
+    }
+
+    .month-row-card:active {
+      transform: scale(0.98);
+    }
+
+    .mr-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mr-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mr-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mr-tag {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .mr-tag.ot {
+      background: var(--amber-soft);
+      border-color: transparent;
+      color: var(--amber);
+    }
+
+    .mr-tag.bonus {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+    }
+
+    .mr-right {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mr-net {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mr-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       TAB 3 — SETTINGS & EXPORT
+       ============================================================ */
+    .settings-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 50px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      transition: background-color 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    html[data-theme="dark"] .switch {
+      background: var(--accent);
+    }
+
+    html[data-theme="dark"] .switch::after {
+      transform: translateX(22px);
+    }
+
+    .export-btn-lg {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      border-radius: var(--radius-md);
+      justify-content: space-between;
+    }
+
+    .offline-chip {
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ============================================================
+       BOTTOM NAVIGATION BAR (SLIDING PILL INDICATOR)
+       ============================================================ */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 50;
+      padding: 8px 12px calc(env(safe-area-inset-bottom, 0px) + 8px);
+      background: var(--surface-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (min-width: 920px) {
+      .bottom-nav {
+        bottom: 14px;
+        max-width: 420px;
+        border: 1px solid var(--border-strong);
+        border-radius: 999px;
+        padding: 6px;
+        box-shadow: var(--shadow-md);
+      }
+    }
+
+    .nav-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+
+    .nav-indicator {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: calc(100% / 3);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      transition: transform 0.32s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 6px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color 0.22s ease, transform 0.18s var(--ease-spring);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* ============================================================
+       FLOATING TOAST
+       ============================================================ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 14px);
+      transform: translate(-50%, 16px) scale(0.95);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 70;
+      max-width: calc(100% - 28px);
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: #1e293b;
+      color: #fef3c7;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: opacity 0.22s ease, transform 0.28s var(--ease-spring);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .toast.ok {
+      color: #d1fae5;
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+
+    .brand-sub-btn {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--shift-a-bg);
+      color: var(--shift-a-text);
+      white-space: nowrap;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+      transition: transform 0.18s var(--ease-spring), background-color 0.2s ease, color 0.2s ease;
+    }
+    .brand-sub-btn.shift-b {
+      background: var(--shift-b-bg);
+      color: var(--shift-b-text);
+    }
+    .brand-sub-btn:active {
+      transform: scale(0.92);
+    }
+    .onboard-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .onboard-banner .ob-text {
+      line-height: 1.35;
+    }
+    .onboard-banner .ob-btn {
+      flex-shrink: 0;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px var(--accent-glow);
+    }
+    .onboard-banner .ob-btn:active {
+      transform: scale(0.94);
+    }
+
+
+    .month-pill, .preset-chip, .nav-btn {
+      touch-action: manipulation;
+    }
+    .ios-ql-banner {
+      margin: 12px 0;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #fff7ed;
+      border: 1.5px solid #f59e0b;
+      color: #451a03;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
+    }
+    .ios-ql-banner strong {
+      display: block;
+      font-size: 0.94rem;
+      color: #9a3412;
+      margin-bottom: 4px;
+    }
+    .ios-ql-banner ol {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+    .ios-ql-banner li {
+      margin-bottom: 4px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ios-ql-banner" id="iosQlBanner" role="alert">
+      <strong>⚠️ iPhone/iPad กำลังเปิดไฟล์นี้ในโหมดภาพตัวอย่าง (Quick Look)</strong>
+      ระบบ iOS บล็อก JavaScript เมื่อเปิดไฟล์ <code>.html</code> ในเครื่องจาก LINE / AirDrop / แอปไฟล์ ทำให้กดปุ่มไม่ได้
+      <ol>
+        <li><b>แนะนำ:</b> เปิดจาก <b>ลิงก์เว็บ (https://)</b> ใน Safari แล้วกดแชร์ → <i>เพิ่มไปยังหน้าจอโฮม</i></li>
+        <li><b>เปิดแบบออฟไลน์:</b> กดปุ่มแชร์ไฟล์นี้ไปเปิดในแอป <b>Documents (by Readdle)</b> หรือ <b>HTML Viewer Q</b> แทน</li>
+      </ol>
+    </div>
+    <!-- ==================== STICKY HEADER ==================== -->
+    <header class="top-header">
+      <div class="brand-row">
+        <div class="brand-title">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>2027 Salary Planner</h1>
+          <button type="button" class="brand-sub-btn" id="brandShiftBtn" aria-label="สลับกะ A / B">Shift A</button>
+        </div>
+        <button class="theme-btn" id="themeToggleBtn" type="button" aria-label="สลับโหมดสี สว่าง/มืด">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+        </button>
+      </div>
+      <nav class="month-strip" id="monthStrip" aria-label="เลือกรอบเดือน"></nav>
+    </header>
+
+    <!-- ==================== TAB 1: CALENDAR & SLIP ==================== -->
+    <main id="view-calendar" class="view-panel active">
+      <div class="onboard-banner" id="onboardBanner" style="display:none;">
+        <span class="ob-text">ยังไม่ได้กรอกฐานเงินเดือน — แตะตั้งค่าฐานและสวัสดิการของคุณก่อนเริ่มคำนวณ</span>
+        <button type="button" class="ob-btn" id="goSetupBtn">ไปตั้งค่าเลย</button>
+      </div>
+      <section class="hero-card" aria-live="polite">
+        <div class="hero-top">
+          <span class="hero-label">รายรับสุทธิ (หลังหักภาษี + ปกส. + PVD)</span>
+          <span class="cutoff-chip tabular" id="heroCutoff">-</span>
+        </div>
+        <div class="hero-amount-row">
+          <span class="hero-amount tabular" id="heroNet">0</span>
+          <span class="hero-unit">฿</span>
+        </div>
+        <div class="hero-badges">
+          <span class="stat-pill ot tabular" id="heroOtHrs">OT 0 ชม.</span>
+          <span class="stat-pill day tabular" id="heroDayCount">กะเช้า 0 วัน</span>
+          <span class="stat-pill night tabular" id="heroNightCount">กะดึก 0 วัน</span>
+          <span class="stat-pill warn" id="heroUnconfigTag" style="display:none;">รอใส่ฐานเงินเดือน</span>
+          <span class="stat-pill warn tabular" id="heroNextYearTag" style="display:none;">ข้ามปี (ไม่รวมยอด 2027)</span>
+        </div>
+        <div class="hero-bonus-line" id="heroBonusLine" style="display:none;"></div>
+      </section>
+
+      <div class="calendar-layout">
+        <!-- Left: Calendar Card -->
+        <section class="card">
+          <div class="cal-header-row">
+            <div class="cal-title" id="calTitle">รอบเดือน</div>
+            <div class="cal-nav-group">
+              <button class="icon-circle" id="prevMonthBtn" type="button" aria-label="เดือนก่อนหน้า">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <button class="icon-circle" id="nextMonthBtn" type="button" aria-label="เดือนถัดไป">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="cal-viewport">
+            <div class="cal-grid-wrap" id="calGridWrap">
+              <div class="cal-weekdays">
+                <span class="sun">อา</span>
+                <span>จ</span>
+                <span>อ</span>
+                <span>พ</span>
+                <span>พฤ</span>
+                <span>ศ</span>
+                <span>ส</span>
+                <span class="shift-hd">กะ</span>
+              </div>
+              <div class="cal-weeks" id="calWeeks"></div>
+            </div>
+          </div>
+
+          <div class="legend-strip">
+            <span class="legend-item"><span class="legend-dot sun"></span>อาทิตย์</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--cal-extra-bg)"></span>หยุดพิเศษ</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--cal-trad-bg)"></span>ประเพณี</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--cal-comp-bg)"></span>ชดเชย</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--cal-combine-bg)"></span>Combine 🔒</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--cal-activity-bg)"></span>กินเลี้ยง 🔒</span>
+          </div>
+
+          <div class="quick-actions">
+            <button class="btn btn-emerald btn-sm" id="fillWorkOtBtn" type="button">ติ๊ก OT 1.5 วันทำงานทั้งหมด</button>
+            <button class="btn btn-danger-soft btn-sm" id="clearMonthOtBtn" type="button">ล้าง OT</button>
+          </div>
+
+          <div class="notes-box" id="monthNotes" style="display:none;"></div>
+        </section>
+
+        <!-- Right: Collapsible Salary Slip Card -->
+        <section class="card accordion" id="slipAccordion">
+          <button class="accordion-header" id="slipToggleBtn" type="button" aria-expanded="false">
+            <div class="acc-title-wrap">
+              <span class="acc-title">สลิปรายรับ – รายจ่าย</span>
+              <span class="acc-sub">แตะเพื่อดูรายละเอียด OT และแก้ตัวเลขเดือนนี้</span>
+            </div>
+            <span class="acc-chevron" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </button>
+
+          <div class="slip-preview-rows">
+            <div class="slip-line"><span class="lbl">รายรับรวม (รวมฐานเต็ม + สวัสดิการ)</span><span class="val" id="prevIncome">0 ฿</span></div>
+            <div class="slip-line accent"><span class="lbl">รวมเงิน OT</span><span class="val" id="prevOt">0 ฿</span></div>
+            <div class="slip-line deduct"><span class="lbl">รายการหัก (รวม ปกส. 875 🔒)</span><span class="val" id="prevDeduct">-0 ฿</span></div>
+          </div>
+
+          <div class="accordion-body">
+            <div class="accordion-inner">
+              <!-- OT Breakdown -->
+              <div class="slip-section">
+                <div class="section-mini-title">
+                  <span>รายละเอียด OT</span>
+                  <span class="tabular" id="slipDailyRate">รายวัน 0 ฿</span>
+                </div>
+                <div class="ot-breakdown">
+                  <div class="ot-tile">
+                    <div class="t-label">OT 1 (วันหยุด)</div>
+                    <div class="t-val" id="tileOt1Money">0</div>
+                    <div class="t-hrs" id="tileOt1Hrs">0 ชม.</div>
+                  </div>
+                  <div class="ot-tile">
+                    <div class="t-label">OT 1.5 (ทำงาน)</div>
+                    <div class="t-val" id="tileOt15Money">0</div>
+                    <div class="t-hrs" id="tileOt15Hrs">0 ชม.</div>
+                  </div>
+                  <div class="ot-tile">
+                    <div class="t-label">OT 3 (วันหยุด)</div>
+                    <div class="t-val" id="tileOt3Money">0</div>
+                    <div class="t-hrs" id="tileOt3Hrs">0 ชม.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Monthly Editable Fields -->
+              <div class="slip-section">
+                <div class="section-mini-title">
+                  <span>ปรับตัวเลขเฉพาะรอบเดือนนี้</span>
+                  <button class="preset-chip" id="resetMonthOverrideBtn" type="button">รีเซ็ตค่าเริ่มต้น</button>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="m_baseSalary">ฐานเงินเดือน <span class="field-override-tag" id="ov_baseSalary" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_baseSalary" type="number" inputmode="decimal" min="0" step="any" placeholder="กรอกฐานเงินเดือน" /><span class="input-suffix">฿</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="m_positionAllow">ค่าตำแหน่ง <span class="field-override-tag" id="ov_positionAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_positionAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="m_housingAllow">ค่าเช่าบ้าน <span class="field-override-tag" id="ov_housingAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_housingAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="m_foodAllow">ค่าอาหาร <span class="field-override-tag" id="ov_foodAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_foodAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  </div>
+
+                  <div class="field full">
+                    <label for="m_shiftAllow">ค่ากะ (กรอกเองได้) <span class="field-override-tag" id="ov_shiftAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_shiftAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                    <div class="chip-row" id="shiftChips">
+                      <button type="button" class="preset-chip" data-val="0">0 (ไม่เข้ากะ)</button>
+                      <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                      <button type="button" class="preset-chip" data-val="1100">1,100</button>
+                    </div>
+                  </div>
+
+                  <div class="field full">
+                    <label for="m_diligenceAllow">เบี้ยขยัน <span class="field-override-tag" id="ov_diligenceAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_diligenceAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                    <div class="chip-row" id="diligenceChips">
+                      <button type="button" class="preset-chip" data-val="0">0</button>
+                      <button type="button" class="preset-chip" data-val="300">300</button>
+                      <button type="button" class="preset-chip" data-val="500">500</button>
+                      <button type="button" class="preset-chip" data-val="700">700</button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="m_tax">ภาษี <span class="field-override-tag" id="ov_tax" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_tax" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  </div>
+                  <div class="field">
+                    <label for="m_pvd">กองทุนสำรองฯ (PVD) <span class="field-override-tag" id="ov_pvd" style="display:none;">แก้เฉพาะเดือน</span></label>
+                    <div class="input-wrap"><input id="m_pvd" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  </div>
+
+                  <div class="field full">
+                    <div class="locked-pill">
+                      <span>ประกันสังคม (ล็อค)</span>
+                      <span class="tabular">875 ฿ 🔒</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Payout-month Bonus Banner (Mid-Year or Year-End) -->
+              <div class="slip-section" id="slipBonusWrap" style="display:none;"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 2: ANNUAL SUMMARY 2027 ==================== -->
+    <main id="view-annual" class="view-panel">
+      <div class="annual-stack">
+        <section class="hero-card">
+          <div class="hero-top">
+            <span class="hero-label">สรุปรายได้สุทธิรวมทั้งปี 2027 (รวมโบนัส)</span>
+            <span class="cutoff-chip">12 รอบเดือน</span>
+          </div>
+          <div class="hero-amount-row">
+            <span class="hero-amount tabular" id="annGrandTotal">0</span>
+            <span class="hero-unit">฿</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-mini">
+              <div class="k-lbl">สุทธิ 12 เดือน</div>
+              <div class="k-val" id="annNet12">0 ฿</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="k-lbl">OT รวมทั้งปี</div>
+              <div class="k-val" style="color:var(--accent);" id="annOtTotal">0 ฿</div>
+              <div class="k-lbl tabular" id="annOtHours">0 ชม.</div>
+            </div>
+            <div class="kpi-mini">
+              <div class="k-lbl">โบนัสรวม</div>
+              <div class="k-val" style="color:var(--amber);" id="annBonusTotal">0 ฿</div>
+            </div>
+          </div>
+          <div class="hero-badges" style="margin-top:9px;">
+            <span class="stat-pill tabular" id="annIncomeTotal">รายรับ 0 ฿</span>
+            <span class="stat-pill tabular" id="annDeductTotal">หักรวม -0 ฿</span>
+            <span class="stat-pill tabular" id="annShiftTotal">ค่ากะรวม 0 ฿</span>
+          </div>
+        </section>
+
+        <!-- Dedicated Bonus & Grade Card -->
+        <section class="bonus-card">
+          <div class="section-mini-title">
+            <span>โบนัส & คำนวณเกรดประจำปี 2027</span>
+            <span class="tabular" id="bonusBaseHint">ฐานอ้างอิง 0 ฿</span>
+          </div>
+
+          <!-- Mid-Year Bonus (0.5x base auto) -->
+          <div class="bonus-box">
+            <div class="bonus-head-row">
+              <div>
+                <div class="bonus-title">โบนัสกลางปี (คำนวณอัตโนมัติ)</div>
+                <div class="bonus-formula" id="midBonusFormula">0.5 × ฐานเงินเดือนเดือน มิ.ย.</div>
+              </div>
+              <div class="bonus-big-val" id="midBonusVal">0 ฿</div>
+            </div>
+          </div>
+
+          <!-- Year-End Bonus (User Input / Base -> Grade A/B/C/D) -->
+          <div class="bonus-box">
+            <div class="bonus-head-row">
+              <div>
+                <div class="bonus-title">โบนัสปลายปี (กรอกยอด → คิดเกรดอัตโนมัติ)</div>
+                <div class="bonus-formula" id="yeBonusFormula">ยอดโบนัส ÷ ฐานเงินเดือนเดือน ธ.ค.</div>
+              </div>
+            </div>
+            <div class="input-wrap">
+              <input id="annYearEndInput" type="number" inputmode="decimal" min="0" step="any" placeholder="กรอกยอดโบนัสปลายปี" />
+              <span class="input-suffix">฿</span>
+            </div>
+
+            <div class="grade-display">
+              <div class="grade-badge" id="gradeBadge">-</div>
+              <div class="grade-meta">
+                <div class="g-title" id="gradeLabel">ยังไม่กรอกยอดโบนัสปลายปี</div>
+                <div class="g-ratio tabular" id="gradeRatio">กรอกยอดเพื่อหารกับฐานเงินเดือน</div>
+                <div class="g-range" id="gradeRange">A: 3.0–3.5 • B: 2.0–2.9 • C: 1.0–1.9 • D: &lt; 1.0</div>
+              </div>
+            </div>
+
+            <div class="grade-meter" aria-label="เกณฑ์เกรดโบนัสปลายปี">
+              <div class="meter-seg" id="seg-D">D<br>&lt; 1.0</div>
+              <div class="meter-seg" id="seg-C">C<br>1.0–1.9</div>
+              <div class="meter-seg" id="seg-B">B<br>2.0–2.9</div>
+              <div class="meter-seg" id="seg-A">A<br>3.0–3.5</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staggered Bar Chart -->
+        <section class="card chart-card">
+          <div class="chart-header">
+            <span class="cal-title">กราฟรายได้สุทธิ 12 เดือน</span>
+            <span class="chart-tooltip tabular" id="chartTooltip">แตะแท่งเพื่อดูยอด</span>
+          </div>
+          <div class="bar-chart" id="barChart"></div>
+        </section>
+
+        <!-- 12 Monthly Rows -->
+        <section class="month-list" id="annualMonthList"></section>
+      </div>
+    </main>
+
+    <!-- ==================== TAB 3: SETTINGS & EXPORT ==================== -->
+    <main id="view-settings" class="view-panel">
+      <div class="settings-stack">
+        <section class="card">
+          <div class="cal-header-row" style="margin-bottom:8px;">
+            <span class="cal-title">ค่าเริ่มต้นกลาง (ทุกเดือนที่ไม่ได้แก้แยก)</span>
+          </div>
+          <div class="form-grid">
+            <div class="field full" style="margin-bottom:4px;">
+              <label>กะที่ทำอยู่ (ปรับป้ายกะเช้า / กะดึกบนปฏิทินอัตโนมัติ)</label>
+              <div class="chip-row" id="myShiftChips">
+                <button type="button" class="preset-chip active" data-shift="A">กะ A (สัปดาห์ A = กะเช้า)</button>
+                <button type="button" class="preset-chip" data-shift="B">กะ B (สัปดาห์ B = กะเช้า)</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="d_baseSalary">ฐานเงินเดือน</label>
+              <div class="input-wrap"><input id="d_baseSalary" type="number" inputmode="decimal" min="0" step="any" placeholder="กรอกฐานเงินเดือน" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label for="d_positionAllow">ค่าตำแหน่ง</label>
+              <div class="input-wrap"><input id="d_positionAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label for="d_housingAllow">ค่าเช่าบ้าน</label>
+              <div class="input-wrap"><input id="d_housingAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label for="d_foodAllow">ค่าอาหาร</label>
+              <div class="input-wrap"><input id="d_foodAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field full">
+              <label for="d_shiftAllow">ค่ากะ (ค่าเริ่มต้น — แก้แยกทีหลังได้)</label>
+              <div class="input-wrap"><input id="d_shiftAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+              <div class="chip-row" id="defShiftChips">
+                <button type="button" class="preset-chip" data-val="0">0</button>
+                <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                <button type="button" class="preset-chip" data-val="1100">1,100</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="d_diligenceAllow">เบี้ยขยัน</label>
+              <div class="input-wrap"><input id="d_diligenceAllow" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label for="d_tax">ภาษี</label>
+              <div class="input-wrap"><input id="d_tax" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label for="d_pvd">กองทุนสำรองฯ (PVD)</label>
+              <div class="input-wrap"><input id="d_pvd" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="field">
+              <label>ประกันสังคม</label>
+              <div class="locked-pill"><span>ล็อคคงที่</span><span>875 ฿ 🔒</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="cal-header-row" style="margin-bottom:8px;">
+            <span class="cal-title">ตั้งค่าโบนัส</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="d_midYearMonth">เดือนจ่ายโบนัสกลางปี</label>
+              <div class="input-wrap">
+                <select id="d_midYearMonth"></select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="d_yearEndBonus">โบนัสปลายปี (บาท)</label>
+              <div class="input-wrap"><input id="d_yearEndBonus" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+            </div>
+          </div>
+          <div style="margin-top:8px; font-size:0.75rem; color:var(--muted);">
+            โบนัสกลางปีจะคำนวณอัตโนมัติเป็น <strong>0.5 × ฐานเงินเดือน</strong> และโบนัสปลายปีจะหารฐานเงินเดือน ธ.ค. เพื่อจัดเกรด A–D อัตโนมัติ
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="toggle-row" style="margin-bottom:14px;">
+            <div>
+              <div class="cal-title">โหมดสี Light / Dark</div>
+              <div class="acc-sub">สีวันหยุดคงตามใบปฏิทินต้นฉบับทั้ง 2 โหมด</div>
+            </div>
+            <button class="switch" id="settingsThemeSwitch" type="button" aria-label="สลับโหมดสี"></button>
+          </div>
+
+          <button class="btn btn-emerald export-btn-lg" id="exportXlsxBtn" type="button">
+            <span>Export Excel (.xlsx)</span>
+            <span class="offline-chip">100% Offline</span>
+          </button>
+
+          <div class="btn-row-2" style="margin-top:8px;">
+            <button class="btn btn-soft" id="backupJsonBtn" type="button">สำรองข้อมูล (.json)</button>
+            <button class="btn btn-soft" id="restoreJsonBtn" type="button">นำเข้า (.json)</button>
+          </div>
+          <input id="restoreFileInput" type="file" accept=".json,application/json" style="display:none;" />
+
+          <button class="btn btn-danger-soft" id="resetAllBtn" type="button" style="width:100%; margin-top:10px;">
+            ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
+          </button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav" aria-label="เมนูหลัก">
+    <div class="nav-track">
+      <div class="nav-indicator" id="navIndicator"></div>
+      <button class="nav-btn active" data-tab="calendar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>ปฏิทิน</span>
+      </button>
+      <button class="nav-btn" data-tab="annual" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>สรุปทั้งปี</span>
+      </button>
+      <button class="nav-btn" data-tab="settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>ตั้งค่า</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== TOAST ==================== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    'use strict';
+    const qlBanner = document.getElementById('iosQlBanner');
+    if (qlBanner) qlBanner.remove();
+
+    /* ============================================================
+       1. CONSTANTS & VERIFIED 2027 CALENDAR DATASET (ABT.058/2569)
+       ============================================================ */
+    const STORAGE_KEY = 'salary_2027_share_v1';
+    const SSO_LOCKED = 875;
+    const MS_PER_DAY = 86400000;
+    const ANCHOR_SUNDAY_UTC = Date.UTC(2026, 11, 27); // Sun 2026-12-27 -> Week 0 = B
+
+    const TH_MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+    const TH_MONTHS_FULL  = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+    const TH_DOW_SHORT    = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+    const EN_SHEET_NAMES  = ['Jan_2027','Feb_2027','Mar_2027','Apr_2027','May_2027','Jun_2027','Jul_2027','Aug_2027','Sep_2027','Oct_2027','Nov_2027','Dec_2027'];
+
+    const TRAD_HOLIDAYS = {
+      '2027-01-01': 'วันขึ้นปีใหม่',
+      '2027-04-13': 'วันสงกรานต์',
+      '2027-04-14': 'วันสงกรานต์',
+      '2027-04-15': 'วันสงกรานต์',
+      '2027-07-19': 'วันเข้าพรรษา',
+      '2027-07-28': 'วันเฉลิมฯ ร.10',
+      '2027-08-12': 'วันแม่แห่งชาติ',
+      '2027-12-31': 'วันสิ้นปี'
+    };
+
+    const COMP_HOLIDAYS = {
+      '2027-02-22': 'ชดเชยวันมาฆบูชา (21 ก.พ.)',
+      '2027-03-13': 'ชดเชยวันปิยมหาราช (23 ต.ค.)',
+      '2027-04-12': 'ชดเชยวันจักรี (6 เม.ย.)',
+      '2027-05-03': 'ชดเชยวันแรงงานแห่งชาติ (1 พ.ค.)',
+      '2027-05-22': 'ชดเชยวันวิสาขบูชา (20 พ.ค.)',
+      '2027-06-05': 'ชดเชยวันเฉลิมฯ พระราชินี (3 มิ.ย.)',
+      '2027-07-24': 'ชดเชยวันอาสาฬหบูชา (18 ก.ค.)',
+      '2027-10-16': 'ชดเชยวันนวมินทรมหาราช ร.9 (13 ต.ค.)',
+      '2027-12-06': 'ชดเชยวันพ่อและวันชาติ (5 ธ.ค.)',
+      '2027-12-30': 'ชดเชยวันรัฐธรรมนูญ (10 ธ.ค.)',
+      '2028-01-03': 'ชดเชยวันขึ้นปีใหม่ (1 ม.ค.)'
+    };
+
+    const EXTRA_HOLIDAYS = new Set([
+      '2027-01-02','2027-01-09','2027-01-23','2027-01-30',
+      '2027-02-06','2027-02-20','2027-02-27',
+      '2027-03-06','2027-03-20','2027-03-27',
+      '2027-04-03','2027-04-10','2027-04-16','2027-04-17',
+      '2027-05-01','2027-05-15',
+      '2027-06-12','2027-06-26',
+      '2027-07-03','2027-07-10','2027-07-31',
+      '2027-08-07','2027-08-21',
+      '2027-09-11','2027-09-18',
+      '2027-10-02','2027-10-09','2027-10-23','2027-10-30',
+      '2027-11-06',
+      '2027-12-18',
+      '2028-01-01'
+    ]);
+
+    const LOCKED_DAYS = {
+      '2027-08-23': { type: 'combine',  label: 'Annual Fire Drill & Health Check (Combine A+B)', shortToast: '23 ส.ค. Combine A+B • ไม่มี OT' },
+      '2027-11-27': { type: 'activity', label: 'วันกินเลี้ยงบริษัท (Activity Day)', shortToast: '27 พ.ย. วันกินเลี้ยง • ไม่มี OT' },
+      '2027-12-29': { type: 'combine',  label: 'A+B Combine Day', shortToast: '29 ธ.ค. Combine A+B • ไม่มี OT' }
+    };
+
+    const SPECIAL_NOTES = {
+      '2027-11-14': { color: 'var(--cal-comp-bg)', text: '14 พ.ย. — กะ B ชดเชยกะดึกแทน 26 พ.ย.' },
+      '2027-11-26': { color: 'var(--cal-activity-bg)', text: '26 พ.ย. — กะ B ย้ายกะดึกไปชดเชย 14 พ.ย. (ก่อนวันกินเลี้ยง 27 พ.ย.)' },
+      '2027-12-28': { color: 'var(--cal-combine-bg)', text: '28 ธ.ค. — หมายเหตุใบประกาศ: A night shift compensate (ไม่ระบุวันชดเชย)' }
+    };
+
+    const CYCLES = [];
+    for (let m = 1; m <= 12; m++) {
+      const prevY = m === 1 ? 2026 : 2027;
+      const prevM = m === 1 ? 12 : m - 1;
+      CYCLES.push({
+        id: `2027-${String(m).padStart(2, '0')}`,
+        year: 2027,
+        month: m,
+        label: TH_MONTHS_SHORT[m - 1],
+        fullLabel: `${TH_MONTHS_FULL[m - 1]} 2027`,
+        rangeLabel: `21 ${TH_MONTHS_SHORT[prevM - 1]}${m === 1 ? ' 69' : ''} – 20 ${TH_MONTHS_SHORT[m - 1]}${m === 1 ? ' 70' : ''}`,
+        startUTC: Date.UTC(prevY, prevM - 1, 21),
+        endUTC: Date.UTC(2027, m - 1, 20),
+        isNextYear: false,
+        sheetName: EN_SHEET_NAMES[m - 1]
+      });
+    }
+    CYCLES.push({
+      id: '2028-01',
+      year: 2028,
+      month: 1,
+      label: 'ม.ค. 28',
+      fullLabel: 'มกราคม 2028 (ข้ามปี)',
+      rangeLabel: '21 ธ.ค. 70 – 20 ม.ค. 71',
+      startUTC: Date.UTC(2027, 11, 21),
+      endUTC: Date.UTC(2028, 0, 20),
+      isNextYear: true,
+      sheetName: 'Jan_2028'
+    });
+
+    const EDITABLE_KEYS = ['baseSalary', 'positionAllow', 'housingAllow', 'foodAllow', 'shiftAllow', 'diligenceAllow', 'tax', 'pvd'];
+
+    const DEFAULT_CONFIG = {
+      myShift: 'A',
+      baseSalary: 0,
+      positionAllow: 0,
+      housingAllow: 0,
+      foodAllow: 0,
+      shiftAllow: 0,
+      diligenceAllow: 0,
+      tax: 0,
+      pvd: 0,
+      midYearMonth: '2027-06',
+      yearEndBonus: 0
+    };
+
+    /* ============================================================
+       2. PURE DATE, CALENDAR & CALCULATION ENGINE (UTC-SAFE)
+       ============================================================ */
+    function toIsoUTC(ms) {
+      const d = new Date(ms);
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    }
+
+    function getShiftCol(ms) {
+      const dayDiff = Math.floor((ms - ANCHOR_SUNDAY_UTC) / MS_PER_DAY);
+      const weekIdx = Math.floor(dayDiff / 7);
+      const mod = ((Math.floor(weekIdx / 2) % 2) + 2) % 2;
+      return mod === 0 ? 'B' : 'A';
+    }
+
+    function getDayMeta(ms) {
+      const iso = toIsoUTC(ms);
+      const d = new Date(ms);
+      const y = d.getUTCFullYear();
+      const m = d.getUTCMonth() + 1;
+      const day = d.getUTCDate();
+      const dow = d.getUTCDay(); // 0=Sun..6=Sat
+      const shiftCol = getShiftCol(ms);
+
+      // Outside verified calendar range (2026-12-21..31 & 2028-01-05..20)
+      const isFree = (y === 2026) || (y === 2028 && (m > 1 || day >= 5));
+      if (isFree) {
+        return { iso, y, m, day, dow, shiftCol, type: 'free', isHoliday: false, isLocked: false, isFree: true, note: 'วันนอกใบปฏิทินปี 2027 (แตะเลือก OT เองได้)', shiftA: dow === 0 ? 'OFF' : (shiftCol === 'A' ? 'DAY' : 'NIGHT') };
+      }
+
+      if (LOCKED_DAYS[iso]) {
+        const lk = LOCKED_DAYS[iso];
+        return { iso, y, m, day, dow, shiftCol, type: lk.type, isHoliday: false, isLocked: true, isFree: false, note: lk.label, shortToast: lk.shortToast, shiftA: 'DAY_COMBINE' };
+      }
+      if (dow === 0) {
+        return { iso, y, m, day, dow, shiftCol, type: 'sunday', isHoliday: true, isLocked: false, isFree: false, note: 'วันอาทิตย์ (หยุดประจำสัปดาห์)', shiftA: 'OFF' };
+      }
+      if (TRAD_HOLIDAYS[iso]) {
+        return { iso, y, m, day, dow, shiftCol, type: 'trad', isHoliday: true, isLocked: false, isFree: false, note: TRAD_HOLIDAYS[iso], shiftA: 'OFF' };
+      }
+      if (COMP_HOLIDAYS[iso]) {
+        return { iso, y, m, day, dow, shiftCol, type: 'comp', isHoliday: true, isLocked: false, isFree: false, note: COMP_HOLIDAYS[iso], shiftA: 'OFF' };
+      }
+      if (EXTRA_HOLIDAYS.has(iso)) {
+        return { iso, y, m, day, dow, shiftCol, type: 'extra', isHoliday: true, isLocked: false, isFree: false, note: iso === '2027-04-16' ? 'วันหยุดพิเศษสงกรานต์ (ศ.)' : 'วันหยุดพิเศษ (เสาร์)', shiftA: 'OFF' };
+      }
+      return { iso, y, m, day, dow, shiftCol, type: 'work', isHoliday: false, isLocked: false, isFree: false, note: dow === 6 ? 'วันเสาร์ทำงานปกติ' : 'วันทำงานปกติ', shiftA: shiftCol === 'A' ? 'DAY' : 'NIGHT' };
+    }
+
+    function getCycleDays(cycle) {
+      const list = [];
+      for (let t = cycle.startUTC; t <= cycle.endUTC; t += MS_PER_DAY) {
+        list.push(getDayMeta(t));
+      }
+      return list;
+    }
+
+    function computeBonusGrade(bonus, base) {
+      const b = Number(bonus) || 0;
+      const s = Number(base) || 0;
+      if (b <= 0 || s <= 0) {
+        return { grade: '-', label: 'ยังไม่กรอกยอดโบนัสปลายปี', range: 'A: 3.0–3.5 • B: 2.0–2.9 • C: 1.0–1.9 • D: < 1.0', tier: 'none', ratio: 0 };
+      }
+      const ratio = b / s;
+      if (ratio >= 3.0) {
+        return {
+          grade: 'A',
+          label: 'เกรด A',
+          range: ratio > 3.5 ? 'เกินเกณฑ์ 3.5 เดือน (ดีเยี่ยม)' : 'ช่วง 3.0 – 3.5 เดือน',
+          tier: 'A',
+          ratio
+        };
+      }
+      if (ratio >= 2.0) {
+        return { grade: 'B', label: 'เกรด B', range: 'ช่วง 2.0 – 2.9 เดือน', tier: 'B', ratio };
+      }
+      if (ratio >= 1.0) {
+        return { grade: 'C', label: 'เกรด C', range: 'ช่วง 1.0 – 1.9 เดือน', tier: 'C', ratio };
+      }
+      return { grade: 'D', label: 'เกรด D', range: 'น้อยกว่า 1.0 เดือน', tier: 'D', ratio };
+    }
+
+    function getEffectiveMonthConfig(st, cycleId) {
+      const ov = st.overrides[cycleId] || {};
+      const res = {};
+      for (const k of EDITABLE_KEYS) {
+        res[k] = (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') ? Number(ov[k]) : Number(st.defaults[k]);
+      }
+      res.sso = SSO_LOCKED;
+      return res;
+    }
+
+    function computeCycleSummary(st, cycle) {
+      const cfg = getEffectiveMonthConfig(st, cycle.id);
+      const myShift = st.defaults.myShift === 'B' ? 'B' : 'A';
+      const days = getCycleDays(cycle);
+      let workOtDays = 0, holOtDays = 0, dayShiftDays = 0, nightShiftDays = 0;
+
+      for (const d of days) {
+        const mark = st.ot[d.iso];
+        if (!d.isLocked) {
+          if (mark === '15') workOtDays++;
+          else if (mark === 'hol') holOtDays++;
+        }
+        if (d.isLocked) dayShiftDays++;
+        else if (d.dow !== 0 && !d.isHoliday) {
+          if (d.shiftCol === myShift) dayShiftDays++;
+          else nightShiftDays++;
+        }
+      }
+
+      const dailyRate = cfg.baseSalary / 30;
+      const ot1PerDay = dailyRate;
+      const ot15PerDay = (dailyRate / 8) * 1.5 * 2.5;
+      const ot3PerDay = (dailyRate / 8) * 3 * 2.5;
+
+      const ot1Hours = holOtDays * 8;
+      const ot15Hours = workOtDays * 2.5;
+      const ot3Hours = holOtDays * 2.5;
+
+      const ot1Money = holOtDays * ot1PerDay;
+      const ot15Money = workOtDays * ot15PerDay;
+      const ot3Money = holOtDays * ot3PerDay;
+
+      const totalOtMoney = ot1Money + ot15Money + ot3Money;
+      const totalOtHours = ot1Hours + ot15Hours + ot3Hours;
+      const totalIncome = cfg.baseSalary + cfg.positionAllow + cfg.housingAllow + cfg.foodAllow + cfg.shiftAllow + cfg.diligenceAllow + totalOtMoney;
+      const totalDeduct = cfg.tax + SSO_LOCKED + cfg.pvd;
+      const netSalary = totalIncome - totalDeduct;
+
+      const midYearBonus = (cycle.id === st.defaults.midYearMonth) ? cfg.baseSalary * 0.5 : 0;
+      const yearEndBonus = (cycle.id === '2027-12') ? (Number(st.defaults.yearEndBonus) || 0) : 0;
+
+      const isUnconfigured = cfg.baseSalary <= 0;
+      const displayNet = (isUnconfigured && totalIncome <= 0) ? 0 : netSalary;
+
+      return {
+        cycle, days, cfg, myShift, isUnconfigured, displayNet,
+        workOtDays, holOtDays, dayShiftDays, nightShiftDays,
+        dailyRate, ot1PerDay, ot15PerDay, ot3PerDay,
+        ot1Hours, ot15Hours, ot3Hours, totalOtHours,
+        ot1Money, ot15Money, ot3Money, totalOtMoney,
+        totalIncome, totalDeduct, netSalary,
+        midYearBonus, yearEndBonus,
+        totalWithBonus: netSalary + midYearBonus + yearEndBonus
+      };
+    }
+
+    /* ============================================================
+       3. STATE & STORAGE (SAFE FOR RESTRICTED FILE:// CONTEXTS)
+       ============================================================ */
+    function createInitialState() {
+      return {
+        version: 1,
+        theme: 'light',
+        lastEditedCycleId: null,
+        lastViewedCycleId: null,
+        defaults: { ...DEFAULT_CONFIG },
+        ot: {},         // { 'YYYY-MM-DD': '15' | 'hol' }
+        overrides: {}   // { '2027-04': { shiftAllow: 0, ... } }
+      };
+    }
+
+    function loadState() {
+      const fresh = createInitialState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fresh;
+        const parsed = JSON.parse(raw);
+        return {
+          version: 1,
+          theme: parsed.theme === 'dark' ? 'dark' : 'light',
+          lastEditedCycleId: typeof parsed.lastEditedCycleId === 'string' ? parsed.lastEditedCycleId : null,
+          lastViewedCycleId: typeof parsed.lastViewedCycleId === 'string' ? parsed.lastViewedCycleId : null,
+          defaults: { ...DEFAULT_CONFIG, ...(parsed.defaults || {}) },
+          ot: (parsed.ot && typeof parsed.ot === 'object') ? parsed.ot : {},
+          overrides: (parsed.overrides && typeof parsed.overrides === 'object') ? parsed.overrides : {}
+        };
+      } catch (e) {
+        return fresh;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        /* ignore quota / privacy mode errors */
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'calendar';
+    let activeCycleIdx = 3; // Default เม.ย. 2027 or overridden by current month / query param
+    let lastSelectedBarIdx = -1;
+    let lastGradeTier = 'none';
+    let displayedNet = null;
+    let netAnimFrame = 0;
+    let toastTimer = 0;
+
+    function markCycleEdited(cycleId) {
+      if (!cycleId) return;
+      state.lastEditedCycleId = cycleId;
+      state.lastViewedCycleId = cycleId;
+    }
+
+    function inferLatestEditedCycleId(st) {
+      for (let i = CYCLES.length - 1; i >= 0; i--) {
+        const c = CYCLES[i];
+        const ov = st.overrides && st.overrides[c.id];
+        if (ov && Object.keys(ov).some(k => ov[k] !== undefined && ov[k] !== null && ov[k] !== '')) {
+          return c.id;
+        }
+        const days = getCycleDays(c);
+        if (days.some(d => !d.isLocked && st.ot && st.ot[d.iso])) {
+          return c.id;
+        }
+      }
+      return null;
+    }
+
+    // Restore latest edited month (fallback: inferred edit -> last viewed -> current 2027 month -> Jan)
+    (function initActiveMonth() {
+      const targetId = state.lastEditedCycleId || inferLatestEditedCycleId(state) || state.lastViewedCycleId;
+      const savedIdx = targetId ? CYCLES.findIndex(c => c.id === targetId) : -1;
+      if (savedIdx >= 0) {
+        activeCycleIdx = savedIdx;
+      } else {
+        const now = new Date();
+        activeCycleIdx = now.getFullYear() === 2027 ? now.getMonth() : 0;
+      }
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('theme') === 'dark') state.theme = 'dark';
+      else if (params.get('theme') === 'light') state.theme = 'light';
+      const qm = params.get('month');
+      if (qm) {
+        const idx = CYCLES.findIndex(c => c.id === qm);
+        if (idx >= 0) activeCycleIdx = idx;
+      }
+      const qt = params.get('tab');
+      if (qt && ['calendar', 'annual', 'settings'].includes(qt)) activeTab = qt;
+    })();
+
+    /* ============================================================
+       4. FORMATTING & UI HELPERS
+       ============================================================ */
+    function fmtMoney(n, decimals = 0) {
+      const num = Number(n) || 0;
+      return num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function fmtSmartMoney(n) {
+      const rounded = Math.round((Number(n) || 0) * 100) / 100;
+      return Number.isInteger(rounded) ? fmtMoney(rounded, 0) : fmtMoney(rounded, 2);
+    }
+
+    function fmtHours(h) {
+      const rounded = Math.round((Number(h) || 0) * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function showToast(msg, isOk = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.toggle('ok', isOk);
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function animateRollingNumber(el, target, pulse = false) {
+      cancelAnimationFrame(netAnimFrame);
+      if (displayedNet === null || Math.abs(target - displayedNet) < 0.5) {
+        displayedNet = target;
+        el.textContent = fmtSmartMoney(target);
+        return;
+      }
+      const start = displayedNet;
+      const diff = target - start;
+      const duration = 260;
+      const t0 = performance.now();
+      if (pulse) {
+        el.classList.remove('hero-pulse');
+        void el.offsetWidth;
+        el.classList.add('hero-pulse');
+      }
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = start + diff * eased;
+        el.textContent = fmtMoney(Math.round(cur), 0);
+        if (p < 1) {
+          netAnimFrame = requestAnimationFrame(step);
+        } else {
+          displayedNet = target;
+          el.textContent = fmtSmartMoney(target);
+        }
+      }
+      netAnimFrame = requestAnimationFrame(step);
+    }
+
+    function spawnRipple(el, evt) {
+      const rect = el.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const span = document.createElement('span');
+      span.className = 'ripple';
+      span.style.width = span.style.height = `${size}px`;
+      const cx = (evt && evt.clientX ? evt.clientX - rect.left : rect.width / 2);
+      const cy = (evt && evt.clientY ? evt.clientY - rect.top : rect.height / 2);
+      span.style.left = `${cx - size / 2}px`;
+      span.style.top = `${cy - size / 2}px`;
+      el.appendChild(span);
+      setTimeout(() => span.remove(), 480);
+    }
+
+    function applyTheme(theme) {
+      state.theme = theme === 'dark' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const icon = document.getElementById('themeIcon');
+      if (state.theme === 'dark') {
+        icon.innerHTML = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
+      } else {
+        icon.innerHTML = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      saveState();
+    }
+
+    function syncShiftBadge() {
+      const sh = state.defaults.myShift === 'B' ? 'B' : 'A';
+      const btn = document.getElementById('brandShiftBtn');
+      if (btn) {
+        btn.textContent = `Shift ${sh}`;
+        btn.classList.toggle('shift-b', sh === 'B');
+      }
+    }
+
+    function setMyShift(sh) {
+      state.defaults.myShift = sh === 'B' ? 'B' : 'A';
+      saveState();
+      syncShiftBadge();
+      renderSettingsView();
+      if (activeTab === 'calendar') renderCalendarView('', false);
+      showToast(`สลับเป็นกะ ${state.defaults.myShift} (สัปดาห์ ${state.defaults.myShift} = กะเช้า)`, true);
+    }
+
+    /* ============================================================
+       5. RENDER FUNCTIONS
+       ============================================================ */
+    function renderMonthStrip() {
+      const strip = document.getElementById('monthStrip');
+      strip.innerHTML = '';
+      CYCLES.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'month-pill';
+        if (idx === activeCycleIdx) btn.classList.add('active');
+        if (c.isNextYear) btn.classList.add('is-next-year');
+        if (c.id === state.defaults.midYearMonth || c.id === '2027-12') btn.classList.add('has-bonus');
+        btn.textContent = c.label;
+        btn.addEventListener('click', () => selectCycle(idx));
+        strip.appendChild(btn);
+      });
+      const activePill = strip.children[activeCycleIdx];
+      if (activePill && activePill.scrollIntoView) {
+        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function selectCycle(newIdx) {
+      if (newIdx < 0 || newIdx >= CYCLES.length) return;
+      const dir = newIdx > activeCycleIdx ? 'slide-right' : (newIdx < activeCycleIdx ? 'slide-left' : '');
+      activeCycleIdx = newIdx;
+      state.lastViewedCycleId = CYCLES[newIdx].id;
+      saveState();
+      renderMonthStrip();
+      renderCalendarView(dir, true);
+      if (activeTab !== 'calendar') switchTab('calendar');
+    }
+
+    function renderCalendarView(slideDir = '', pulse = false) {
+      const cycle = CYCLES[activeCycleIdx];
+      const sum = computeCycleSummary(state, cycle);
+
+      // Sticky Hero
+      document.getElementById('heroCutoff').textContent = cycle.rangeLabel;
+      const ob = document.getElementById('onboardBanner');
+      if (ob) ob.style.display = sum.isUnconfigured ? 'flex' : 'none';
+      const uc = document.getElementById('heroUnconfigTag');
+      if (uc) uc.style.display = sum.isUnconfigured ? 'inline-flex' : 'none';
+      animateRollingNumber(document.getElementById('heroNet'), sum.displayNet, pulse);
+      document.getElementById('heroOtHrs').textContent = `OT ${fmtHours(sum.totalOtHours)} ชม.`;
+      document.getElementById('heroDayCount').textContent = `กะเช้า ${sum.dayShiftDays} วัน`;
+      document.getElementById('heroNightCount').textContent = `กะดึก ${sum.nightShiftDays} วัน`;
+      document.getElementById('heroNextYearTag').style.display = cycle.isNextYear ? 'inline-flex' : 'none';
+
+      const heroBonusLine = document.getElementById('heroBonusLine');
+      if (sum.midYearBonus > 0) {
+        heroBonusLine.style.display = 'flex';
+        heroBonusLine.innerHTML = `<span>+ โบนัสกลางปี (0.5×ฐาน)</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus)} ฿ → รวม ${fmtSmartMoney(sum.totalWithBonus)} ฿</span>`;
+      } else if (cycle.id === '2027-12' && sum.yearEndBonus > 0) {
+        const g = computeBonusGrade(sum.yearEndBonus, sum.cfg.baseSalary);
+        heroBonusLine.style.display = 'flex';
+        heroBonusLine.innerHTML = `<span>+ โบนัสปลายปี (เกรด ${g.grade})</span><span class="tabular">+${fmtSmartMoney(sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(sum.totalWithBonus)} ฿</span>`;
+      } else {
+        heroBonusLine.style.display = 'none';
+      }
+
+      // Header & Prev/Next buttons
+      document.getElementById('calTitle').textContent = cycle.fullLabel;
+      document.getElementById('prevMonthBtn').disabled = activeCycleIdx === 0;
+      document.getElementById('nextMonthBtn').disabled = activeCycleIdx === CYCLES.length - 1;
+
+      // Build Sunday-first week rows
+      const weeksEl = document.getElementById('calWeeks');
+      const wrap = document.getElementById('calGridWrap');
+      if (slideDir) {
+        wrap.classList.remove('slide-right', 'slide-left');
+        void wrap.offsetWidth;
+        wrap.classList.add(slideDir);
+      }
+
+      weeksEl.innerHTML = '';
+      const weeks = [];
+      let curWeek = new Array(7).fill(null);
+      let curShift = '';
+      sum.days.forEach((d, idx) => {
+        if (idx > 0 && d.dow === 0) {
+          weeks.push({ cells: curWeek, shift: curShift });
+          curWeek = new Array(7).fill(null);
+        }
+        curWeek[d.dow] = d;
+        curShift = d.shiftCol;
+      });
+      weeks.push({ cells: curWeek, shift: curShift });
+
+      const notes = [];
+      const seenNotes = new Set();
+
+      for (const w of weeks) {
+        const row = document.createElement('div');
+        row.className = 'cal-week-row';
+
+        for (let col = 0; col < 7; col++) {
+          const d = w.cells[col];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          if (!d) {
+            btn.className = 'day-cell empty';
+            btn.tabIndex = -1;
+            btn.disabled = true;
+            row.appendChild(btn);
+            continue;
+          }
+
+          btn.className = `day-cell type-${d.type}`;
+          const mark = state.ot[d.iso];
+          if (!d.isLocked && mark === '15') btn.classList.add('ot-15');
+          if (!d.isLocked && mark === 'hol') btn.classList.add('ot-hol');
+          btn.setAttribute('aria-label', `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} ${d.note}`);
+
+          let subHtml = '';
+          if (d.isLocked) {
+            subHtml = `<span class="day-sub badge-lock" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/></svg></span>`;
+          } else if (mark === '15') {
+            subHtml = `<span class="day-sub badge-15">1.5</span>`;
+          } else if (mark === 'hol') {
+            subHtml = `<span class="day-sub badge-hol">1+3</span>`;
+          } else if (d.day === 21 || d.day === 1) {
+            subHtml = `<span class="day-sub badge-month">${TH_MONTHS_SHORT[d.m - 1]}</span>`;
+          }
+
+          btn.innerHTML = `<span class="day-num">${d.day}</span>${subHtml}`;
+          btn.addEventListener('click', (evt) => handleDayTap(d, btn, evt));
+          row.appendChild(btn);
+
+          // Collect notable events for footnote
+          if ((d.type === 'trad' || d.type === 'comp' || d.type === 'combine' || d.type === 'activity' || d.iso === '2027-04-16') && !seenNotes.has(d.iso)) {
+            seenNotes.add(d.iso);
+            const dotMap = { trad: 'var(--cal-trad-bg)', comp: 'var(--cal-comp-bg)', combine: 'var(--cal-combine-bg)', activity: 'var(--cal-activity-bg)', extra: 'var(--cal-extra-bg)' };
+            notes.push({ color: dotMap[d.type], text: `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} — ${d.note}` });
+          }
+          if (SPECIAL_NOTES[d.iso] && !seenNotes.has(d.iso + '_sp')) {
+            seenNotes.add(d.iso + '_sp');
+            notes.push(SPECIAL_NOTES[d.iso]);
+          }
+        }
+
+        const sb = document.createElement('div');
+        sb.className = `shift-badge ${w.shift}`;
+        sb.textContent = w.shift;
+        const mySh = state.defaults.myShift === 'B' ? 'B' : 'A';
+        sb.title = w.shift === mySh ? `สัปดาห์กะ ${w.shift}: คุณเข้ากะเช้า` : `สัปดาห์กะ ${w.shift}: คุณเข้ากะดึก`;
+        row.appendChild(sb);
+        weeksEl.appendChild(row);
+      }
+
+      // Render Notes
+      const notesBox = document.getElementById('monthNotes');
+      if (notes.length > 0) {
+        notesBox.style.display = 'flex';
+        notesBox.innerHTML = notes.map(n => `<div class="note-row"><span class="note-dot" style="background:${n.color}"></span><span>${n.text}</span></div>`).join('');
+      } else {
+        notesBox.style.display = 'none';
+      }
+
+      // Render Slip Preview + Expanded Details
+      renderSlipSection(sum);
+    }
+
+    function handleDayTap(d, btn, evt) {
+      if (d.isLocked) {
+        btn.classList.remove('shake');
+        void btn.offsetWidth;
+        btn.classList.add('shake');
+        showToast(d.shortToast || `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} • ไม่มี OT`);
+        return;
+      }
+
+      const cur = state.ot[d.iso];
+      if (d.isFree) {
+        if (!cur) state.ot[d.iso] = '15';
+        else if (cur === '15') state.ot[d.iso] = 'hol';
+        else delete state.ot[d.iso];
+      } else if (d.isHoliday) {
+        if (cur === 'hol') delete state.ot[d.iso];
+        else state.ot[d.iso] = 'hol';
+      } else {
+        if (cur === '15') delete state.ot[d.iso];
+        else state.ot[d.iso] = '15';
+      }
+
+      markCycleEdited(CYCLES[activeCycleIdx].id);
+      saveState();
+      spawnRipple(btn, evt);
+      btn.classList.remove('pop');
+      void btn.offsetWidth;
+      btn.classList.add('pop');
+
+      // Update cell classes/badge immediately for crisp animation without destroying ripple node
+      const next = state.ot[d.iso];
+      btn.classList.toggle('ot-15', next === '15');
+      btn.classList.toggle('ot-hol', next === 'hol');
+      const oldSub = btn.querySelector('.day-sub');
+      if (oldSub) oldSub.remove();
+      if (next === '15') {
+        const s = document.createElement('span');
+        s.className = 'day-sub badge-15';
+        s.textContent = '1.5';
+        btn.appendChild(s);
+      } else if (next === 'hol') {
+        const s = document.createElement('span');
+        s.className = 'day-sub badge-hol';
+        s.textContent = '1+3';
+        btn.appendChild(s);
+      } else if (d.day === 21 || d.day === 1) {
+        const s = document.createElement('span');
+        s.className = 'day-sub badge-month';
+        s.textContent = TH_MONTHS_SHORT[d.m - 1];
+        btn.appendChild(s);
+      }
+
+      // Refresh totals smoothly
+      const cycle = CYCLES[activeCycleIdx];
+      const sum = computeCycleSummary(state, cycle);
+      animateRollingNumber(document.getElementById('heroNet'), sum.displayNet, true);
+      document.getElementById('heroOtHrs').textContent = `OT ${fmtHours(sum.totalOtHours)} ชม.`;
+      const heroBonusLine = document.getElementById('heroBonusLine');
+      if (sum.midYearBonus > 0) {
+        heroBonusLine.style.display = 'flex';
+        heroBonusLine.innerHTML = `<span>+ โบนัสกลางปี (0.5×ฐาน)</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus)} ฿ → รวม ${fmtSmartMoney(sum.totalWithBonus)} ฿</span>`;
+      } else if (cycle.id === '2027-12' && sum.yearEndBonus > 0) {
+        const g = computeBonusGrade(sum.yearEndBonus, sum.cfg.baseSalary);
+        heroBonusLine.style.display = 'flex';
+        heroBonusLine.innerHTML = `<span>+ โบนัสปลายปี (เกรด ${g.grade})</span><span class="tabular">+${fmtSmartMoney(sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(sum.totalWithBonus)} ฿</span>`;
+      }
+      renderSlipSection(sum);
+    }
+
+    function renderSlipSection(sum) {
+      document.getElementById('prevIncome').textContent = `${fmtSmartMoney(sum.totalIncome)} ฿`;
+      document.getElementById('prevOt').textContent = `+${fmtSmartMoney(sum.totalOtMoney)} ฿`;
+      document.getElementById('prevDeduct').textContent = `-${fmtSmartMoney(sum.totalDeduct)} ฿`;
+
+      document.getElementById('slipDailyRate').textContent = `รายวัน ${fmtSmartMoney(sum.dailyRate)} ฿`;
+      document.getElementById('tileOt1Money').textContent = `${fmtSmartMoney(sum.ot1Money)} ฿`;
+      document.getElementById('tileOt1Hrs').textContent = `${fmtHours(sum.ot1Hours)} ชม. (${sum.holOtDays} วัน)`;
+      document.getElementById('tileOt15Money').textContent = `${fmtSmartMoney(sum.ot15Money)} ฿`;
+      document.getElementById('tileOt15Hrs').textContent = `${fmtHours(sum.ot15Hours)} ชม. (${sum.workOtDays} วัน)`;
+      document.getElementById('tileOt3Money').textContent = `${fmtSmartMoney(sum.ot3Money)} ฿`;
+      document.getElementById('tileOt3Hrs').textContent = `${fmtHours(sum.ot3Hours)} ชม. (${sum.holOtDays} วัน)`;
+
+      const ov = state.overrides[sum.cycle.id] || {};
+      for (const k of EDITABLE_KEYS) {
+        const inp = document.getElementById(`m_${k}`);
+        if (inp && document.activeElement !== inp) inp.value = (k === 'baseSalary' && sum.cfg[k] <= 0) ? '' : sum.cfg[k];
+        const tag = document.getElementById(`ov_${k}`);
+        if (tag) tag.style.display = (ov[k] !== undefined && ov[k] !== null && ov[k] !== '') ? 'inline-block' : 'none';
+      }
+
+      // Update preset chip active highlights
+      document.querySelectorAll('#shiftChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(sum.cfg.shiftAllow));
+      });
+      document.querySelectorAll('#diligenceChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(sum.cfg.diligenceAllow));
+      });
+
+      // Payout-month bonus banner inside slip
+      const wrap = document.getElementById('slipBonusWrap');
+      if (sum.cycle.id === state.defaults.midYearMonth) {
+        wrap.style.display = 'flex';
+        wrap.innerHTML = `
+          <div class="bonus-inline-banner">
+            <div class="b-head"><span>โบนัสกลางปี (0.5 × ฐาน ${fmtSmartMoney(sum.cfg.baseSalary)})</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus)} ฿</span></div>
+            <div class="b-total"><span>รวมรับจริงเดือนนี้</span><span class="tabular">${fmtSmartMoney(sum.totalWithBonus)} ฿</span></div>
+          </div>`;
+      } else if (sum.cycle.id === '2027-12') {
+        const g = computeBonusGrade(state.defaults.yearEndBonus, sum.cfg.baseSalary);
+        wrap.style.display = 'flex';
+        wrap.innerHTML = `
+          <div class="bonus-inline-banner">
+            <div class="b-head"><span>โบนัสปลายปี (เกรด ${g.grade}${g.ratio > 0 ? ` • ${g.ratio.toFixed(2)} เท่า` : ''})</span><span class="tabular">+${fmtSmartMoney(sum.yearEndBonus)} ฿</span></div>
+            <div class="field" style="margin:4px 0;">
+              <label for="m_yearEndBonusInline">กรอกยอดโบนัสปลายปี (ซิงค์กับหน้าสรุปทั้งปี)</label>
+              <div class="input-wrap"><input id="m_yearEndBonusInline" type="number" inputmode="decimal" min="0" step="any" value="${state.defaults.yearEndBonus || ''}" placeholder="กรอกยอดโบนัสปลายปี" /><span class="input-suffix">฿</span></div>
+            </div>
+            <div class="b-total"><span>รวมรับจริงเดือน ธ.ค.</span><span class="tabular">${fmtSmartMoney(sum.totalWithBonus)} ฿</span></div>
+          </div>`;
+        const inlineInp = document.getElementById('m_yearEndBonusInline');
+        if (inlineInp) {
+          inlineInp.addEventListener('input', () => {
+            const val = Math.max(0, parseFloat(inlineInp.value) || 0);
+            state.defaults.yearEndBonus = val;
+            markCycleEdited('2027-12');
+            saveState();
+            const updated = computeCycleSummary(state, sum.cycle);
+            const ug = computeBonusGrade(val, updated.cfg.baseSalary);
+            wrap.querySelector('.b-head').innerHTML = `<span>โบนัสปลายปี (เกรด ${ug.grade}${ug.ratio > 0 ? ` • ${ug.ratio.toFixed(2)} เท่า` : ''})</span><span class="tabular">+${fmtSmartMoney(updated.yearEndBonus)} ฿</span>`;
+            wrap.querySelector('.b-total').innerHTML = `<span>รวมรับจริงเดือน ธ.ค.</span><span class="tabular">${fmtSmartMoney(updated.totalWithBonus)} ฿</span>`;
+            const hl = document.getElementById('heroBonusLine');
+            if (val > 0) {
+              hl.style.display = 'flex';
+              hl.innerHTML = `<span>+ โบนัสปลายปี (เกรด ${ug.grade})</span><span class="tabular">+${fmtSmartMoney(val)} ฿ → รวม ${fmtSmartMoney(updated.totalWithBonus)} ฿</span>`;
+            } else {
+              hl.style.display = 'none';
+            }
+          });
+        }
+      } else {
+        wrap.style.display = 'none';
+        wrap.innerHTML = '';
+      }
+    }
+
+    function renderAnnualView(animateBars = false) {
+      const coreCycles = CYCLES.slice(0, 12);
+      const summaries = coreCycles.map(c => computeCycleSummary(state, c));
+
+      const net12 = summaries.reduce((a, s) => a + s.netSalary, 0);
+      const otTotal = summaries.reduce((a, s) => a + s.totalOtMoney, 0);
+      const otHours = summaries.reduce((a, s) => a + s.totalOtHours, 0);
+      const incomeTotal = summaries.reduce((a, s) => a + s.totalIncome, 0);
+      const deductTotal = summaries.reduce((a, s) => a + s.totalDeduct, 0);
+      const shiftTotal = summaries.reduce((a, s) => a + s.cfg.shiftAllow, 0);
+
+      // Mid-year bonus uses effective base of midYearMonth
+      const midCycle = coreCycles.find(c => c.id === state.defaults.midYearMonth) || coreCycles[5];
+      const midCfg = getEffectiveMonthConfig(state, midCycle.id);
+      const midBonus = midCfg.baseSalary * 0.5;
+
+      // Year-end bonus uses Dec effective base
+      const decCfg = getEffectiveMonthConfig(state, '2027-12');
+      const yeBonus = Number(state.defaults.yearEndBonus) || 0;
+      const g = computeBonusGrade(yeBonus, decCfg.baseSalary);
+
+      const totalBonus = midBonus + yeBonus;
+      const grandTotal = net12 + totalBonus;
+
+      document.getElementById('annGrandTotal').textContent = fmtSmartMoney(grandTotal);
+      document.getElementById('annNet12').textContent = `${fmtSmartMoney(net12)} ฿`;
+      document.getElementById('annOtTotal').textContent = `${fmtSmartMoney(otTotal)} ฿`;
+      document.getElementById('annOtHours').textContent = `${fmtHours(otHours)} ชม.`;
+      document.getElementById('annBonusTotal').textContent = `${fmtSmartMoney(totalBonus)} ฿`;
+      document.getElementById('annIncomeTotal').textContent = `รายรับ ${fmtSmartMoney(incomeTotal)} ฿`;
+      document.getElementById('annDeductTotal').textContent = `หักรวม -${fmtSmartMoney(deductTotal)} ฿`;
+      document.getElementById('annShiftTotal').textContent = `ค่ากะรวม ${fmtSmartMoney(shiftTotal)} ฿`;
+
+      // Bonus & Grade Card
+      document.getElementById('bonusBaseHint').textContent = `ฐาน ธ.ค. ${fmtSmartMoney(decCfg.baseSalary)} ฿`;
+      document.getElementById('midBonusFormula').textContent = `0.5 × ฐานเดือน ${midCycle.label} (${fmtSmartMoney(midCfg.baseSalary)} ฿)`;
+      document.getElementById('midBonusVal').textContent = `${fmtSmartMoney(midBonus)} ฿`;
+      document.getElementById('yeBonusFormula').textContent = `${fmtSmartMoney(yeBonus)} ÷ ${fmtSmartMoney(decCfg.baseSalary)} ฿`;
+
+      const yeInp = document.getElementById('annYearEndInput');
+      if (document.activeElement !== yeInp) {
+        yeInp.value = yeBonus > 0 ? yeBonus : '';
+      }
+
+      const badge = document.getElementById('gradeBadge');
+      badge.textContent = g.grade;
+      badge.className = 'grade-badge' + (g.tier !== 'none' ? ` tier-${g.tier}` : '');
+      if (g.tier !== lastGradeTier) {
+        lastGradeTier = g.tier;
+        if (g.tier !== 'none') {
+          void badge.offsetWidth;
+          badge.classList.add('pop');
+        }
+      }
+      document.getElementById('gradeLabel').textContent = g.label;
+      document.getElementById('gradeRatio').textContent = g.tier === 'none'
+        ? 'กรอกยอดเพื่อหารกับฐานเงินเดือน'
+        : `${g.ratio.toFixed(2)} เท่าของฐานเงินเดือน`;
+      document.getElementById('gradeRange').textContent = g.range;
+
+      ['D', 'C', 'B', 'A'].forEach(tier => {
+        const seg = document.getElementById(`seg-${tier}`);
+        seg.className = 'meter-seg' + (g.tier === tier ? ` active-${tier}` : '');
+      });
+
+      // Bar Chart
+      const chart = document.getElementById('barChart');
+      const tooltip = document.getElementById('chartTooltip');
+      const totals = summaries.map(s => s.totalWithBonus);
+      const maxVal = Math.max(...totals, 1);
+      const peakIdx = totals.indexOf(maxVal);
+      if (lastSelectedBarIdx < 0) lastSelectedBarIdx = peakIdx;
+
+      chart.innerHTML = '';
+      if (animateBars) {
+        chart.classList.remove('animate');
+        void chart.offsetWidth;
+        chart.classList.add('animate');
+      }
+
+      summaries.forEach((s, idx) => {
+        const col = document.createElement('div');
+        col.className = 'bar-col' + (idx === lastSelectedBarIdx ? ' selected' : '');
+        const pct = Math.max(8, Math.round((s.totalWithBonus / maxVal) * 100));
+        const hasBonus = s.midYearBonus > 0 || s.yearEndBonus > 0;
+        col.innerHTML = `
+          <div class="bar-track">
+            <div class="bar-fill ${idx === peakIdx ? 'peak' : ''} ${hasBonus ? 'has-bonus' : ''}" style="height:${pct}%; --i:${idx};"></div>
+          </div>
+          <span class="bar-lbl">${s.cycle.label}</span>`;
+        col.addEventListener('click', () => {
+          lastSelectedBarIdx = idx;
+          chart.querySelectorAll('.bar-col').forEach((el, i) => el.classList.toggle('selected', i === idx));
+          tooltip.textContent = `${s.cycle.label}: ${fmtSmartMoney(s.totalWithBonus)} ฿`;
+        });
+        chart.appendChild(col);
+      });
+      const sel = summaries[lastSelectedBarIdx] || summaries[peakIdx];
+      tooltip.textContent = `${sel.cycle.label}: ${fmtSmartMoney(sel.totalWithBonus)} ฿`;
+
+      // 12-Month Row Cards
+      const list = document.getElementById('annualMonthList');
+      list.innerHTML = '';
+      summaries.forEach((s, idx) => {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'month-row-card';
+        const bonusTag = s.midYearBonus > 0
+          ? `<span class="mr-tag bonus">+โบนัสกลางปี</span>`
+          : (s.yearEndBonus > 0 ? `<span class="mr-tag bonus">+โบนัสปลายปี (${g.grade})</span>` : '');
+        row.innerHTML = `
+          <div class="mr-left">
+            <div class="mr-name">${s.cycle.fullLabel}</div>
+            <div class="mr-tags">
+              <span class="mr-tag">ค่ากะ ${fmtSmartMoney(s.cfg.shiftAllow)}</span>
+              <span class="mr-tag ot">OT ${fmtHours(s.totalOtHours)} ชม.</span>
+              ${bonusTag}
+            </div>
+          </div>
+          <div class="mr-right">
+            <div class="mr-net">${fmtSmartMoney(s.totalWithBonus)} ฿</div>
+            <div class="mr-sub">สุทธิปกติ ${fmtSmartMoney(s.netSalary)}</div>
+          </div>`;
+        row.addEventListener('click', () => selectCycle(idx));
+        list.appendChild(row);
+      });
+    }
+
+    function renderSettingsView() {
+      for (const k of EDITABLE_KEYS) {
+        const inp = document.getElementById(`d_${k}`);
+        if (inp && document.activeElement !== inp) inp.value = (k === 'baseSalary' && state.defaults[k] <= 0) ? '' : state.defaults[k];
+      }
+      const mySh = state.defaults.myShift === 'B' ? 'B' : 'A';
+      document.querySelectorAll('#myShiftChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', ch.dataset.shift === mySh);
+      });
+      document.querySelectorAll('#defShiftChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftAllow));
+      });
+      const sel = document.getElementById('d_midYearMonth');
+      if (sel.options.length === 0) {
+        CYCLES.slice(0, 12).forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.id;
+          opt.textContent = c.fullLabel;
+          sel.appendChild(opt);
+        });
+      }
+      sel.value = state.defaults.midYearMonth;
+      const yb = document.getElementById('d_yearEndBonus');
+      if (document.activeElement !== yb) yb.value = state.defaults.yearEndBonus || '';
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const order = ['calendar', 'annual', 'settings'];
+      const idx = order.indexOf(tab);
+      document.getElementById('navIndicator').style.transform = `translateX(${idx * 100}%)`;
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `view-${tab}`));
+
+      if (tab === 'calendar') renderCalendarView('', false);
+      else if (tab === 'annual') renderAnnualView(true);
+      else if (tab === 'settings') renderSettingsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ============================================================
+       6. PURE-JS 100% OFFLINE .XLSX GENERATOR (CRC-32 + PKZIP STORE)
+       ============================================================ */
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+
+    function crc32(bytes) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) {
+        c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+      }
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+
+    function escXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function u16(v) { return [v & 0xFF, (v >>> 8) & 0xFF]; }
+    function u32(v) { return [v & 0xFF, (v >>> 8) & 0xFF, (v >>> 16) & 0xFF, (v >>> 24) & 0xFF]; }
+
+    function buildZipBytes(files) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const f of files) {
+        const nameBytes = enc.encode(f.name);
+        const dataBytes = (f.data instanceof Uint8Array) ? f.data : enc.encode(f.data);
+        const crc = crc32(dataBytes);
+        const size = dataBytes.length;
+
+        const localHeader = new Uint8Array([
+          0x50, 0x4B, 0x03, 0x04, // sig
+          ...u16(20),             // version needed
+          ...u16(0x0800),         // UTF-8 flag
+          ...u16(0),              // STORE
+          ...u16(0), ...u16(0x5421), // mod time/date
+          ...u32(crc),
+          ...u32(size),
+          ...u32(size),
+          ...u16(nameBytes.length),
+          ...u16(0)
+        ]);
+        localParts.push(localHeader, nameBytes, dataBytes);
+
+        const centralHeader = new Uint8Array([
+          0x50, 0x4B, 0x01, 0x02,
+          ...u16(20), ...u16(20),
+          ...u16(0x0800),
+          ...u16(0),
+          ...u16(0), ...u16(0x5421),
+          ...u32(crc),
+          ...u32(size),
+          ...u32(size),
+          ...u16(nameBytes.length),
+          ...u16(0), ...u16(0),
+          ...u16(0), ...u16(0),
+          ...u32(0),
+          ...u32(offset)
+        ]);
+        centralParts.push(centralHeader, nameBytes);
+        offset += localHeader.length + nameBytes.length + size;
+      }
+
+      const centralSize = centralParts.reduce((a, b) => a + b.length, 0);
+      const eocd = new Uint8Array([
+        0x50, 0x4B, 0x05, 0x06,
+        ...u16(0), ...u16(0),
+        ...u16(files.length),
+        ...u16(files.length),
+        ...u32(centralSize),
+        ...u32(offset),
+        ...u16(0)
+      ]);
+
+      const totalLen = offset + centralSize + eocd.length;
+      const out = new Uint8Array(totalLen);
+      let pos = 0;
+      for (const p of localParts) { out.set(p, pos); pos += p.length; }
+      for (const p of centralParts) { out.set(p, pos); pos += p.length; }
+      out.set(eocd, pos);
+      return out;
+    }
+
+    function cellStr(ref, text, s = 0) {
+      return `<c r="${ref}" t="inlineStr" s="${s}"><is><t xml:space="preserve">${escXml(text)}</t></is></c>`;
+    }
+    function cellNum(ref, val, s = 0) {
+      return `<c r="${ref}" s="${s}"><v>${Number(val) || 0}</v></c>`;
+    }
+    function cellFormula(ref, formula, cachedVal, s = 0, isStr = false) {
+      const tAttr = isStr ? ' t="str"' : '';
+      const vTag = isStr ? `<v>${escXml(cachedVal)}</v>` : `<v>${Number(cachedVal) || 0}</v>`;
+      return `<c r="${ref}"${tAttr} s="${s}"><f>${escXml(formula)}</f>${vTag}</c>`;
+    }
+
+    function buildMonthSheetXml(st, cycle) {
+      const sum = computeCycleSummary(st, cycle);
+      const lastDayRow = 21 + sum.days.length;
+      const rows = [];
+
+      rows.push(`<row r="1" ht="24" customHeight="1">${cellStr('A1', `ตารางเงินเดือนและ OT — ${cycle.fullLabel} (Shift ${sum.myShift})`, 1)}</row>`);
+      rows.push(`<row r="2">${cellStr('A2', `รอบตัดวีค: ${cycle.rangeLabel}`, 0)}</row>`);
+
+      rows.push(`<row r="4">${cellStr('A4', 'รายการรับ / สรุป', 2)}${cellStr('B4', 'บาท', 2)}${cellStr('C4', 'ชม. / หมายเหตุ', 2)}${cellStr('D4', 'รายการหัก / โบนัส', 2)}${cellStr('E4', 'บาท', 2)}</row>`);
+      rows.push(`<row r="5">${cellStr('A5', 'ฐานเงินเดือน (จ่ายเต็มฐาน)', 0)}${cellNum('B5', sum.cfg.baseSalary, 3)}${cellStr('C5', 'เต็มฐานทุกเดือน', 0)}</row>`);
+      rows.push(`<row r="6">${cellStr('A6', 'ค่าแรงรายวัน (ฐาน÷30)', 0)}${cellFormula('B6', 'B5/30', sum.dailyRate, 3)}${cellStr('C6', 'บาท/วัน', 0)}${cellStr('D6', 'รายการหัก', 2)}${cellStr('E6', 'บาท', 2)}</row>`);
+      rows.push(`<row r="7">${cellStr('A7', 'ค่าตำแหน่ง', 0)}${cellNum('B7', sum.cfg.positionAllow, 3)}${cellStr('C7', '', 0)}${cellStr('D7', 'ภาษี', 0)}${cellNum('E7', sum.cfg.tax, 3)}</row>`);
+      rows.push(`<row r="8">${cellStr('A8', 'ค่าเช่าบ้าน', 0)}${cellNum('B8', sum.cfg.housingAllow, 3)}${cellStr('C8', '', 0)}${cellStr('D8', 'ประกันสังคม (ล็อค)', 0)}${cellNum('E8', SSO_LOCKED, 3)}</row>`);
+      rows.push(`<row r="9">${cellStr('A9', 'ค่าอาหาร', 0)}${cellNum('B9', sum.cfg.foodAllow, 3)}${cellStr('C9', '', 0)}${cellStr('D9', 'กองทุนสำรองฯ (PVD)', 0)}${cellNum('E9', sum.cfg.pvd, 3)}</row>`);
+      rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellNum('B10', sum.cfg.shiftAllow, 3)}${cellStr('C10', 'กรอกเองได้', 0)}</row>`);
+      rows.push(`<row r="11">${cellStr('A11', 'เบี้ยขยัน', 0)}${cellNum('B11', sum.cfg.diligenceAllow, 3)}</row>`);
+
+      const bonusD12 = sum.cycle.id === st.defaults.midYearMonth ? cellStr('D12', 'โบนัสกลางปี (0.5×ฐาน)', 2) + cellFormula('E12', 'B5*0.5', sum.midYearBonus, 3) :
+                       (sum.cycle.id === '2027-12' ? cellStr('D12', 'โบนัสปลายปี', 2) + cellNum('E12', sum.yearEndBonus, 3) : '');
+      const bonusD13 = (sum.cycle.id === st.defaults.midYearMonth || sum.cycle.id === '2027-12') ? cellStr('D13', 'รวมรับจริงเดือนนี้', 5) + cellFormula('E13', 'B18+E12', sum.totalWithBonus, 6) : '';
+
+      rows.push(`<row r="12">${cellStr('A12', 'OT 1 (วันหยุด 8 ชม.)', 0)}${cellFormula('B12', `B6*SUM(F22:F${lastDayRow})`, sum.ot1Money, 3)}${cellFormula('C12', `8*SUM(F22:F${lastDayRow})`, sum.ot1Hours, 4)}${bonusD12}</row>`);
+      rows.push(`<row r="13">${cellStr('A13', 'OT 1.5 (วันทำงาน 2.5 ชม.)', 0)}${cellFormula('B13', `(B6/8*1.5*2.5)*SUM(E22:E${lastDayRow})`, sum.ot15Money, 3)}${cellFormula('C13', `2.5*SUM(E22:E${lastDayRow})`, sum.ot15Hours, 4)}${bonusD13}</row>`);
+      rows.push(`<row r="14">${cellStr('A14', 'OT 3 (วันหยุด 2.5 ชม.)', 0)}${cellFormula('B14', `(B6/8*3*2.5)*SUM(F22:F${lastDayRow})`, sum.ot3Money, 3)}${cellFormula('C14', `2.5*SUM(F22:F${lastDayRow})`, sum.ot3Hours, 4)}</row>`);
+      rows.push(`<row r="15">${cellStr('A15', 'รวมชั่วโมง OT', 2)}${cellFormula('B15', 'SUM(B12:B14)', sum.totalOtMoney, 3)}${cellFormula('C15', `SUM(C12:C14)`, sum.totalOtHours, 4)}</row>`);
+      rows.push(`<row r="16">${cellStr('A16', 'รายรับทั้งหมด', 2)}${cellFormula('B16', 'B5+SUM(B7:B14)', sum.totalIncome, 3)}</row>`);
+      rows.push(`<row r="17">${cellStr('A17', 'รวมรายการหัก', 2)}${cellFormula('B17', 'SUM(E7:E9)', sum.totalDeduct, 3)}</row>`);
+      rows.push(`<row r="18" ht="21" customHeight="1">${cellStr('A18', 'รายได้สุทธิ (ไม่รวมโบนัส)', 5)}${cellFormula('B18', 'B16-B17', sum.netSalary, 6)}</row>`);
+
+      // Daily table
+      rows.push(`<row r="21">${cellStr('A21', 'วันที่', 2)}${cellStr('B21', 'วัน', 2)}${cellStr('C21', `กะของคุณ (${sum.myShift})`, 2)}${cellStr('D21', 'ประเภท / หมายเหตุ', 2)}${cellStr('E21', 'OT 1.5', 2)}${cellStr('F21', 'OT 1+3', 2)}${cellStr('G21', 'ชม. OT', 2)}</row>`);
+
+      sum.days.forEach((d, idx) => {
+        const r = 22 + idx;
+        const mark = d.isLocked ? null : st.ot[d.iso];
+        const sType = d.type === 'extra' ? 7 : (d.type === 'trad' ? 8 : (d.type === 'comp' ? 9 : (d.type === 'combine' ? 10 : (d.type === 'activity' ? 11 : 0))));
+        const shTxt = d.isLocked ? 'กลางวัน (A+B)' : ((d.dow === 0 || d.isHoliday) ? 'หยุด' : (d.shiftCol === sum.myShift ? 'กะเช้า' : 'กะดึก'));
+        rows.push(`<row r="${r}">${cellStr(`A${r}`, d.iso, 0)}${cellStr(`B${r}`, TH_DOW_SHORT[d.dow], 0)}${cellStr(`C${r}`, shTxt, 0)}${cellStr(`D${r}`, d.note, sType)}${cellNum(`E${r}`, mark === '15' ? 1 : 0, 0)}${cellNum(`F${r}`, mark === 'hol' ? 1 : 0, 0)}${cellFormula(`G${r}`, `E${r}*2.5+F${r}*10.5`, (mark === '15' ? 2.5 : (mark === 'hol' ? 10.5 : 0)), 4)}</row>`);
+      });
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>
+    <col min="1" max="1" width="24" customWidth="1"/>
+    <col min="2" max="2" width="14" customWidth="1"/>
+    <col min="3" max="3" width="17" customWidth="1"/>
+    <col min="4" max="4" width="34" customWidth="1"/>
+    <col min="5" max="5" width="14" customWidth="1"/>
+    <col min="6" max="6" width="10" customWidth="1"/>
+    <col min="7" max="7" width="11" customWidth="1"/>
+  </cols>
+  <sheetData>${rows.join('')}</sheetData>
+  <mergeCells count="2"><mergeCell ref="A1:G1"/><mergeCell ref="A2:G2"/></mergeCells>
+</worksheet>`;
+    }
+
+    function buildSummarySheetXml(st) {
+      const core = CYCLES.slice(0, 12);
+      const sums = core.map(c => computeCycleSummary(st, c));
+      const rows = [];
+      rows.push(`<row r="1" ht="24" customHeight="1">${cellStr('A1', `สรุปรายได้และโบนัสทั้งปี 2027 — Asahi Bearing (Shift ${st.defaults.myShift === 'B' ? 'B' : 'A'})`, 1)}</row>`);
+      rows.push(`<row r="3">${cellStr('A3', 'เดือน', 2)}${cellStr('B3', 'รอบตัดวีค', 2)}${cellStr('C3', 'ฐานเงินเดือน', 2)}${cellStr('D3', 'ค่ากะ', 2)}${cellStr('E3', 'ชม. OT', 2)}${cellStr('F3', 'รวมเงิน OT', 2)}${cellStr('G3', 'รายรับรวม', 2)}${cellStr('H3', 'รายจ่ายรวม', 2)}${cellStr('I3', 'รายได้สุทธิ', 2)}</row>`);
+
+      sums.forEach((s, idx) => {
+        const r = 4 + idx;
+        const sh = s.cycle.sheetName;
+        rows.push(`<row r="${r}">${cellStr(`A${r}`, s.cycle.fullLabel, 0)}${cellStr(`B${r}`, s.cycle.rangeLabel, 0)}${cellFormula(`C${r}`, `${sh}!B5`, s.cfg.baseSalary, 3)}${cellFormula(`D${r}`, `${sh}!B10`, s.cfg.shiftAllow, 3)}${cellFormula(`E${r}`, `${sh}!C15`, s.totalOtHours, 4)}${cellFormula(`F${r}`, `SUM(${sh}!B12:B14)`, s.totalOtMoney, 3)}${cellFormula(`G${r}`, `${sh}!B16`, s.totalIncome, 3)}${cellFormula(`H${r}`, `${sh}!B17`, s.totalDeduct, 3)}${cellFormula(`I${r}`, `${sh}!B18`, s.netSalary, 6)}</row>`);
+      });
+
+      const totBase = sums.reduce((a, s) => a + s.cfg.baseSalary, 0);
+      const totShift = sums.reduce((a, s) => a + s.cfg.shiftAllow, 0);
+      const totOtH = sums.reduce((a, s) => a + s.totalOtHours, 0);
+      const totOtM = sums.reduce((a, s) => a + s.totalOtMoney, 0);
+      const totInc = sums.reduce((a, s) => a + s.totalIncome, 0);
+      const totDed = sums.reduce((a, s) => a + s.totalDeduct, 0);
+      const totNet = sums.reduce((a, s) => a + s.netSalary, 0);
+
+      rows.push(`<row r="16" ht="20" customHeight="1">${cellStr('A16', 'รวม 12 เดือน', 5)}${cellStr('B16', '2027', 5)}${cellFormula('C16', 'SUM(C4:C15)', totBase, 6)}${cellFormula('D16', 'SUM(D4:D15)', totShift, 6)}${cellFormula('E16', 'SUM(E4:E15)', totOtH, 4)}${cellFormula('F16', 'SUM(F4:F15)', totOtM, 6)}${cellFormula('G16', 'SUM(G4:G15)', totInc, 6)}${cellFormula('H16', 'SUM(H4:H15)', totDed, 6)}${cellFormula('I16', 'SUM(I4:I15)', totNet, 6)}</row>`);
+
+      const midCycle = core.find(c => c.id === st.defaults.midYearMonth) || core[5];
+      const midBase = getEffectiveMonthConfig(st, midCycle.id).baseSalary;
+      const midBonus = midBase * 0.5;
+      const decBase = getEffectiveMonthConfig(st, '2027-12').baseSalary;
+      const yeBonus = Number(st.defaults.yearEndBonus) || 0;
+      const g = computeBonusGrade(yeBonus, decBase);
+      const gradeFormula = 'IF(C21<=0,"-",IF(C22>=3,"เกรด A",IF(C22>=2,"เกรด B",IF(C22>=1,"เกรด C","เกรด D"))))';
+
+      rows.push(`<row r="19">${cellStr('A19', 'สรุปโบนัสประจำปี 2027', 2)}${cellStr('B19', 'สูตร / เงื่อนไข', 2)}${cellStr('C19', 'ผลลัพธ์', 2)}</row>`);
+      rows.push(`<row r="20">${cellStr('A20', 'โบนัสกลางปี', 0)}${cellStr('B20', `0.5 × ฐาน ${midCycle.label}`, 0)}${cellFormula('C20', `${midCycle.sheetName}!B5*0.5`, midBonus, 3)}</row>`);
+      rows.push(`<row r="21">${cellStr('A21', 'โบนัสปลายปี (กรอกบาท)', 0)}${cellStr('B21', 'ยอดเงินโบนัสปลายปี', 0)}${cellNum('C21', yeBonus, 3)}</row>`);
+      rows.push(`<row r="22">${cellStr('A22', 'สัดส่วนโบนัสปลายปี', 0)}${cellStr('B22', 'โบนัสปลายปี ÷ ฐาน ธ.ค.', 0)}${cellFormula('C22', 'IF(Dec_2027!B5>0,C21/Dec_2027!B5,0)', g.ratio, 4)}</row>`);
+      rows.push(`<row r="23">${cellStr('A23', 'เกรดโบนัสปลายปี', 0)}${cellStr('B23', 'A:3.0-3.5 B:2.0-2.9 C:1.0-1.9 D:<1', 0)}${cellFormula('C23', gradeFormula, g.grade === '-' ? '-' : `เกรด ${g.grade}`, 2, true)}</row>`);
+      rows.push(`<row r="24" ht="22" customHeight="1">${cellStr('A24', 'รวมสุทธิทั้งปี + โบนัสทั้งหมด', 5)}${cellStr('B24', '12 เดือน + กลางปี + ปลายปี', 5)}${cellFormula('C24', 'I16+C20+C21', totNet + midBonus + yeBonus, 6)}</row>`);
+
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <cols>
+    <col min="1" max="1" width="26" customWidth="1"/>
+    <col min="2" max="2" width="24" customWidth="1"/>
+    <col min="3" max="9" width="15" customWidth="1"/>
+  </cols>
+  <sheetData>${rows.join('')}</sheetData>
+  <mergeCells count="1"><mergeCell ref="A1:I1"/></mergeCells>
+</worksheet>`;
+    }
+
+    function buildXlsxBytes(st) {
+      const core = CYCLES.slice(0, 12);
+      const sheetNames = ['Summary_2027', ...core.map(c => c.sheetName)];
+
+      const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  ${sheetNames.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}
+</Types>`;
+
+      const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    ${sheetNames.map((n, i) => `<sheet name="${escXml(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}
+  </sheets>
+</workbook>`;
+
+      const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${sheetNames.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}
+  <Relationship Id="rId${sheetNames.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+      // Styles: 0=normal, 1=title, 2=header, 3=money, 4=hours(0.00), 5=total label, 6=total money, 7=extra(yellow), 8=trad(red), 9=comp(blue), 10=combine(olive), 11=activity(navy)
+      const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="2">
+    <numFmt numFmtId="164" formatCode="#,##0.00"/>
+    <numFmt numFmtId="165" formatCode="0.00"/>
+  </numFmts>
+  <fonts count="4">
+    <font><sz val="11"/><name val="Tahoma"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font>
+    <font><b/><sz val="11"/><color rgb="FF0F172A"/><name val="Tahoma"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Tahoma"/></font>
+  </fonts>
+  <fills count="9">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF059669"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE2E8F0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD1FAE5"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD6D04F"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF9E3B38"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF6985B8"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF4C5C45"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="12">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" applyFont="1" applyFill="1"/>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"/>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" applyNumberFormat="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="2" fillId="4" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="164" fontId="2" fillId="4" borderId="1" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="3" fillId="6" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="3" fillId="7" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="3" fillId="8" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+    <xf numFmtId="0" fontId="3" fillId="7" borderId="1" applyFont="1" applyFill="1" applyBorder="1"/>
+  </cellXfs>
+</styleSheet>`;
+
+      const files = [
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: rootRels },
+        { name: 'xl/workbook.xml', data: workbookXml },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        { name: 'xl/styles.xml', data: stylesXml },
+        { name: 'xl/worksheets/sheet1.xml', data: buildSummarySheetXml(st) }
+      ];
+
+      core.forEach((c, i) => {
+        files.push({ name: `xl/worksheets/sheet${i + 2}.xml`, data: buildMonthSheetXml(st, c) });
+      });
+
+      return buildZipBytes(files);
+    }
+
+    // Expose pure engine for optional automated verification in Node
+    window.__SALARY_APP__ = {
+      CYCLES, DEFAULT_CONFIG, SSO_LOCKED,
+      TRAD_HOLIDAYS, COMP_HOLIDAYS, EXTRA_HOLIDAYS, LOCKED_DAYS,
+      getDayMeta, getCycleDays, computeBonusGrade, computeCycleSummary, buildXlsxBytes,
+      createInitialState,
+      getActiveCycleId: () => CYCLES[activeCycleIdx].id
+    };
+
+    /* ============================================================
+       7. EVENT BINDINGS
+       ============================================================ */
+    document.getElementById('brandShiftBtn').addEventListener('click', () => {
+      setMyShift(state.defaults.myShift === 'B' ? 'A' : 'B');
+    });
+    document.getElementById('goSetupBtn').addEventListener('click', () => {
+      switchTab('settings');
+      setTimeout(() => {
+        const el = document.getElementById('d_baseSalary');
+        if (el) el.focus();
+      }, 200);
+    });
+    document.querySelectorAll('#myShiftChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => setMyShift(ch.dataset.shift));
+    });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('settingsThemeSwitch').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+
+    document.getElementById('prevMonthBtn').addEventListener('click', () => selectCycle(activeCycleIdx - 1));
+    document.getElementById('nextMonthBtn').addEventListener('click', () => selectCycle(activeCycleIdx + 1));
+
+    document.getElementById('slipToggleBtn').addEventListener('click', () => {
+      const acc = document.getElementById('slipAccordion');
+      const open = acc.classList.toggle('open');
+      document.getElementById('slipToggleBtn').setAttribute('aria-expanded', String(open));
+    });
+
+    document.getElementById('fillWorkOtBtn').addEventListener('click', () => {
+      const cycle = CYCLES[activeCycleIdx];
+      let added = 0;
+      for (const d of getCycleDays(cycle)) {
+        if (d.type === 'work' && !d.isLocked && state.ot[d.iso] !== '15') {
+          state.ot[d.iso] = '15';
+          added++;
+        }
+      }
+      markCycleEdited(cycle.id);
+      saveState();
+      renderCalendarView('', true);
+      showToast(added > 0 ? `ติ๊ก OT 1.5 เพิ่ม ${added} วันทำงานแล้ว` : 'วันทำงานทั้งหมดถูกติ๊ก OT แล้ว', true);
+    });
+
+    document.getElementById('clearMonthOtBtn').addEventListener('click', () => {
+      const cycle = CYCLES[activeCycleIdx];
+      for (const d of getCycleDays(cycle)) {
+        delete state.ot[d.iso];
+      }
+      markCycleEdited(cycle.id);
+      saveState();
+      renderCalendarView('', true);
+      showToast(`ล้าง OT รอบ ${cycle.label} เรียบร้อย`, true);
+    });
+
+    // Monthly override inputs
+    EDITABLE_KEYS.forEach(k => {
+      const inp = document.getElementById(`m_${k}`);
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        const cid = CYCLES[activeCycleIdx].id;
+        if (!state.overrides[cid]) state.overrides[cid] = {};
+        if (inp.value === '') {
+          delete state.overrides[cid][k];
+        } else {
+          state.overrides[cid][k] = Math.max(0, parseFloat(inp.value) || 0);
+        }
+        markCycleEdited(cid);
+        saveState();
+        const sum = computeCycleSummary(state, CYCLES[activeCycleIdx]);
+        const ob = document.getElementById('onboardBanner');
+        if (ob) ob.style.display = sum.isUnconfigured ? 'flex' : 'none';
+        const uc = document.getElementById('heroUnconfigTag');
+        if (uc) uc.style.display = sum.isUnconfigured ? 'inline-flex' : 'none';
+        animateRollingNumber(document.getElementById('heroNet'), sum.displayNet, false);
+        renderSlipSection(sum);
+        if (sum.midYearBonus > 0) {
+          const hl = document.getElementById('heroBonusLine');
+          hl.style.display = 'flex';
+          hl.innerHTML = `<span>+ โบนัสกลางปี (0.5×ฐาน)</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus)} ฿ → รวม ${fmtSmartMoney(sum.totalWithBonus)} ฿</span>`;
+        }
+      });
+    });
+
+    document.querySelectorAll('#shiftChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const cid = CYCLES[activeCycleIdx].id;
+        if (!state.overrides[cid]) state.overrides[cid] = {};
+        state.overrides[cid].shiftAllow = Number(ch.dataset.val);
+        markCycleEdited(cid);
+        saveState();
+        renderCalendarView('', true);
+      });
+    });
+
+    document.querySelectorAll('#diligenceChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        const cid = CYCLES[activeCycleIdx].id;
+        if (!state.overrides[cid]) state.overrides[cid] = {};
+        state.overrides[cid].diligenceAllow = Number(ch.dataset.val);
+        markCycleEdited(cid);
+        saveState();
+        renderCalendarView('', true);
+      });
+    });
+
+    document.getElementById('resetMonthOverrideBtn').addEventListener('click', () => {
+      const cid = CYCLES[activeCycleIdx].id;
+      delete state.overrides[cid];
+      markCycleEdited(cid);
+      saveState();
+      renderCalendarView('', true);
+      showToast('รีเซ็ตตัวเลขเดือนนี้กลับค่าเริ่มต้นแล้ว', true);
+    });
+
+    // Annual Year-End Bonus input
+    document.getElementById('annYearEndInput').addEventListener('input', (e) => {
+      state.defaults.yearEndBonus = Math.max(0, parseFloat(e.target.value) || 0);
+      saveState();
+      renderAnnualView(false);
+    });
+
+    // Global Defaults inputs
+    EDITABLE_KEYS.forEach(k => {
+      const inp = document.getElementById(`d_${k}`);
+      if (!inp) return;
+      inp.addEventListener('input', () => {
+        state.defaults[k] = Math.max(0, parseFloat(inp.value) || 0);
+        saveState();
+        document.querySelectorAll('#defShiftChips .preset-chip').forEach(ch => {
+          ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftAllow));
+        });
+      });
+    });
+
+    document.querySelectorAll('#defShiftChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.shiftAllow = Number(ch.dataset.val);
+        saveState();
+        renderSettingsView();
+        showToast(`ตั้งค่ากะเริ่มต้นเป็น ${fmtMoney(state.defaults.shiftAllow)} ฿`, true);
+      });
+    });
+
+    document.getElementById('d_midYearMonth').addEventListener('change', (e) => {
+      state.defaults.midYearMonth = e.target.value;
+      saveState();
+      renderMonthStrip();
+      showToast('อัปเดตเดือนจ่ายโบนัสกลางปีแล้ว', true);
+    });
+
+    document.getElementById('d_yearEndBonus').addEventListener('input', (e) => {
+      state.defaults.yearEndBonus = Math.max(0, parseFloat(e.target.value) || 0);
+      saveState();
+    });
+
+    // Bottom Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Export .xlsx
+    document.getElementById('exportXlsxBtn').addEventListener('click', () => {
+      try {
+        const bytes = buildXlsxBytes(state);
+        const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        const sh = state.defaults.myShift === 'B' ? 'B' : 'A';
+        a.download = `Salary_2027_Shift${sh}.xlsx`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`ส่งออก Salary_2027_Shift${sh}.xlsx เรียบร้อย (13 ชีต)`, true);
+      } catch (err) {
+        showToast('ส่งออกไฟล์ไม่สำเร็จ: ' + (err.message || err));
+      }
+    });
+
+    // Backup / Restore JSON
+    document.getElementById('backupJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'salary_2027_share_backup.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('สำรองข้อมูล .json เรียบร้อย', true);
+    });
+
+    document.getElementById('restoreJsonBtn').addEventListener('click', () => {
+      document.getElementById('restoreFileInput').click();
+    });
+
+    document.getElementById('restoreFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          state = {
+            version: 1,
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            lastEditedCycleId: typeof parsed.lastEditedCycleId === 'string' ? parsed.lastEditedCycleId : null,
+            lastViewedCycleId: typeof parsed.lastViewedCycleId === 'string' ? parsed.lastViewedCycleId : null,
+            defaults: { ...DEFAULT_CONFIG, ...(parsed.defaults || {}) },
+            ot: (parsed.ot && typeof parsed.ot === 'object') ? parsed.ot : {},
+            overrides: (parsed.overrides && typeof parsed.overrides === 'object') ? parsed.overrides : {}
+          };
+          saveState();
+          applyTheme(state.theme);
+          syncShiftBadge();
+          renderMonthStrip();
+          renderSettingsView();
+          renderCalendarView('', true);
+          showToast('นำเข้าข้อมูลเรียบร้อย', true);
+        } catch (err) {
+          showToast('ไฟล์ .json ไม่ถูกต้อง');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      if (!confirm('ต้องการล้างข้อมูล OT การตั้งค่า และโบนัสทั้งหมดกลับค่าเริ่มต้นใช่หรือไม่?')) return;
+      state = createInitialState();
+      saveState();
+      applyTheme(state.theme);
+      syncShiftBadge();
+      renderMonthStrip();
+      renderSettingsView();
+      renderCalendarView('', true);
+      showToast('ล้างข้อมูลทั้งหมดเรียบร้อย', true);
+    });
+
+    /* ============================================================
+       8. INITIAL BOOT
+       ============================================================ */
+    applyTheme(state.theme);
+    syncShiftBadge();
+    renderMonthStrip();
+    renderSettingsView();
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') === '1') {
+      document.getElementById('slipAccordion').classList.add('open');
+      document.getElementById('slipToggleBtn').setAttribute('aria-expanded', 'true');
+    }
+    switchTab(activeTab);
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      const hadController = !!navigator.serviceWorker.controller;
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then((reg) => {
+            if (!hadController) {
+              reg.addEventListener('updatefound', () => {
+                const nw = reg.installing;
+                if (!nw) return;
+                nw.addEventListener('statechange', () => {
+                  if (nw.state === 'activated' && !hadController) {
+                    showToast('พร้อมใช้งานออฟไลน์แล้ว (เพิ่มลงหน้าจอโฮมได้เลย)', true);
+                  }
+                });
+              });
+            }
+          })
+          .catch(() => {});
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
