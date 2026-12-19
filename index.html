@@ -64,10 +64,12 @@
       --cal-activity-text: #ffffff;
 
       /* Shift Badges (Shift A perspective) */
-      --shift-a-bg: #dbeafe;
-      --shift-a-text: #1d4ed8;
-      --shift-b-bg: #e0e7ff;
-      --shift-b-text: #3730a3;
+      --shift-a-bg: #e0f2fe;
+      --shift-a-text: #0369a1;
+      --shift-a-border: #38bdf8;
+      --shift-b-bg: #f3e8ff;
+      --shift-b-text: #7e22ce;
+      --shift-b-border: #c084fc;
 
       /* Grade Colors */
       --grade-a: #059669;
@@ -129,10 +131,12 @@
       --cal-activity-bg: #244d82;
       --cal-activity-text: #ffffff;
 
-      --shift-a-bg: rgba(56, 189, 248, 0.20);
-      --shift-a-text: #7dd3fc;
-      --shift-b-bg: rgba(129, 140, 248, 0.22);
-      --shift-b-text: #c7d2fe;
+      --shift-a-bg: rgba(14, 165, 233, 0.22);
+      --shift-a-text: #38bdf8;
+      --shift-a-border: rgba(56, 189, 248, 0.72);
+      --shift-b-bg: rgba(168, 85, 247, 0.24);
+      --shift-b-text: #e879f9;
+      --shift-b-border: rgba(216, 180, 254, 0.78);
     }
 
     /* ============================================================
@@ -466,13 +470,13 @@
 
     .stat-pill.day {
       background: var(--shift-a-bg);
-      border-color: transparent;
+      border-color: var(--shift-a-border);
       color: var(--shift-a-text);
     }
 
     .stat-pill.night {
       background: var(--shift-b-bg);
-      border-color: transparent;
+      border-color: var(--shift-b-border);
       color: var(--shift-b-text);
     }
 
@@ -576,31 +580,125 @@
     }
 
     .cal-viewport {
+      position: relative;
       overflow: hidden;
+      padding: 6px 6px 12px;
+      margin: -6px -6px -6px;
+      touch-action: pan-y;
     }
 
-    .cal-grid-wrap.slide-right {
-      animation: calSlideRight 0.26s var(--ease-out);
+    .cal-grid-wrap.is-dragging {
+      transition: none !important;
+      will-change: transform;
     }
 
-    .cal-grid-wrap.slide-left {
-      animation: calSlideLeft 0.26s var(--ease-out);
+    .cal-grid-wrap.snap-back {
+      transition: transform 0.34s var(--ease-spring);
     }
 
-    @keyframes calSlideRight {
-      from { opacity: 0; transform: translateX(18px); }
-      to { opacity: 1; transform: translateX(0); }
+    /* Follow-Through & Overlapping Action — Layer 1: Header Title leads */
+    .cal-title.ft-next {
+      animation: ftTitleNext 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    .cal-title.ft-prev {
+      animation: ftTitlePrev 0.36s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+    @keyframes ftTitleNext {
+      0% { opacity: 0.2; transform: translate3d(14px, 0, 0); }
+      68% { opacity: 1; transform: translate3d(-3px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes ftTitlePrev {
+      0% { opacity: 0.2; transform: translate3d(-14px, 0, 0); }
+      68% { opacity: 1; transform: translate3d(3px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
-    @keyframes calSlideLeft {
-      from { opacity: 0; transform: translateX(-18px); }
-      to { opacity: 1; transform: translateX(0); }
+    /* Layer 2: Staggered Week Rows arrive with elastic overshoot */
+    .cal-grid-wrap.ft-next .cal-week-row {
+      animation: ftRowNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--row-i, 0) * 34ms);
+    }
+    .cal-grid-wrap.ft-prev .cal-week-row {
+      animation: ftRowPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--row-i, 0) * 34ms);
+    }
+    @keyframes ftRowNext {
+      0% { opacity: 0; transform: translate3d(34px, 0, 0) scale(0.985); }
+      65% { opacity: 1; transform: translate3d(-6px, 0, 0) scale(1.006); }
+      86% { transform: translate3d(2px, 0, 0) scale(0.999); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes ftRowPrev {
+      0% { opacity: 0; transform: translate3d(-34px, 0, 0) scale(0.985); }
+      65% { opacity: 1; transform: translate3d(6px, 0, 0) scale(1.006); }
+      86% { transform: translate3d(-2px, 0, 0) scale(0.999); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Layer 3: Shift Badges trail their row by +55ms */
+    .cal-grid-wrap.ft-next .shift-badge {
+      animation: ftBadgeNext 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--row-i, 0) * 34ms + 55ms);
+    }
+    .cal-grid-wrap.ft-prev .shift-badge {
+      animation: ftBadgePrev 0.46s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-delay: calc(var(--row-i, 0) * 34ms + 55ms);
+    }
+    @keyframes ftBadgeNext {
+      0% { opacity: 0; transform: translate3d(16px, 0, 0) scale(0.84); }
+      62% { opacity: 1; transform: translate3d(-4px, 0, 0) scale(1.09); }
+      85% { transform: translate3d(1.5px, 0, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes ftBadgePrev {
+      0% { opacity: 0; transform: translate3d(-16px, 0, 0) scale(0.84); }
+      62% { opacity: 1; transform: translate3d(4px, 0, 0) scale(1.09); }
+      85% { transform: translate3d(-1.5px, 0, 0) scale(0.97); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* Layer 4: Notes box settles softly afterward */
+    .notes-box.ft-trail {
+      animation: ftNoteIn 0.40s var(--ease-out) 0.14s backwards;
+    }
+    @keyframes ftNoteIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Subtle Swipe Direction Cue Pills */
+    .swipe-hint {
+      position: absolute;
+      top: 50%;
+      width: 30px;
+      height: 52px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #ffffff;
+      background: var(--accent);
+      box-shadow: 0 6px 18px var(--accent-glow);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 10;
+      transform: translateY(-50%) scale(0.75);
+      transition: opacity 0.16s ease, transform 0.22s var(--ease-spring);
+    }
+    .swipe-hint-left { left: 6px; }
+    .swipe-hint-right { right: 6px; }
+    .swipe-hint.visible {
+      opacity: 0.92;
+      transform: translateY(-50%) scale(1);
     }
 
     .cal-weekdays,
     .cal-week-row {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr)) 32px;
+      grid-template-columns: repeat(7, minmax(0, 1fr)) 40px;
       gap: 4px;
       align-items: center;
     }
@@ -618,13 +716,17 @@
     }
 
     .cal-weekdays .shift-hd {
-      color: var(--text-secondary);
+      color: var(--muted);
+      border-left: 1.5px dashed var(--border-strong);
+      margin-left: 3px;
+      padding-left: 5px;
+      font-size: 0.68rem;
     }
 
     .cal-weeks {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .day-cell {
@@ -798,25 +900,43 @@
       }
     }
 
-    /* Right-hand Shift column */
+    /* Right-hand read-only Shift column */
+    .shift-col {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 3px;
+      padding-left: 5px;
+      border-left: 1.5px dashed var(--border-strong);
+      pointer-events: none;
+      user-select: none;
+    }
+
     .shift-badge {
-      height: 36px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
       display: grid;
       place-items: center;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
+      border: 1.5px solid transparent;
+      pointer-events: none;
+      user-select: none;
     }
 
     .shift-badge.A {
       background: var(--shift-a-bg);
       color: var(--shift-a-text);
+      border-color: var(--shift-a-border);
     }
 
     .shift-badge.B {
       background: var(--shift-b-bg);
       color: var(--shift-b-text);
+      border-color: var(--shift-b-border);
     }
 
     /* Legend strip */
@@ -1919,7 +2039,7 @@
 
       <div class="calendar-layout">
         <!-- Left: Calendar Card -->
-        <section class="card">
+        <section class="card" id="calCard">
           <div class="cal-header-row">
             <div class="cal-title" id="calTitle">รอบเดือน</div>
             <div class="cal-nav-group">
@@ -1933,6 +2053,8 @@
           </div>
 
           <div class="cal-viewport">
+            <div class="swipe-hint swipe-hint-left" id="swipeHintPrev" aria-hidden="true">‹</div>
+            <div class="swipe-hint swipe-hint-right" id="swipeHintNext" aria-hidden="true">›</div>
             <div class="cal-grid-wrap" id="calGridWrap">
               <div class="cal-weekdays">
                 <span class="sun">อา</span>
@@ -2845,10 +2967,15 @@
       // Build Sunday-first week rows
       const weeksEl = document.getElementById('calWeeks');
       const wrap = document.getElementById('calGridWrap');
-      if (slideDir) {
-        wrap.classList.remove('slide-right', 'slide-left');
+      const titleEl = document.getElementById('calTitle');
+      const ftClass = slideDir === 'slide-right' ? 'ft-next' : (slideDir === 'slide-left' ? 'ft-prev' : '');
+      wrap.classList.remove('ft-next', 'ft-prev', 'snap-back', 'is-dragging');
+      if (titleEl) titleEl.classList.remove('ft-next', 'ft-prev');
+      if (ftClass) {
+        wrap.style.transform = '';
         void wrap.offsetWidth;
-        wrap.classList.add(slideDir);
+        wrap.classList.add(ftClass);
+        if (titleEl) titleEl.classList.add(ftClass);
       }
 
       weeksEl.innerHTML = '';
@@ -2868,9 +2995,10 @@
       const notes = [];
       const seenNotes = new Set();
 
-      for (const w of weeks) {
+      weeks.forEach((w, rowIdx) => {
         const row = document.createElement('div');
         row.className = 'cal-week-row';
+        row.style.setProperty('--row-i', String(rowIdx));
 
         for (let col = 0; col < 7; col++) {
           const d = w.cells[col];
@@ -2917,20 +3045,28 @@
           }
         }
 
-        const sb = document.createElement('div');
+        const sc = document.createElement('div');
+        sc.className = 'shift-col';
+        const sb = document.createElement('span');
         sb.className = `shift-badge ${w.shift}`;
         sb.textContent = w.shift;
         const mySh = state.defaults.myShift === 'B' ? 'B' : 'A';
         sb.title = w.shift === mySh ? `สัปดาห์กะ ${w.shift}: คุณเข้ากะเช้า` : `สัปดาห์กะ ${w.shift}: คุณเข้ากะดึก`;
-        row.appendChild(sb);
+        sc.appendChild(sb);
+        row.appendChild(sc);
         weeksEl.appendChild(row);
-      }
+      });
 
       // Render Notes
       const notesBox = document.getElementById('monthNotes');
       if (notes.length > 0) {
         notesBox.style.display = 'flex';
         notesBox.innerHTML = notes.map(n => `<div class="note-row"><span class="note-dot" style="background:${n.color}"></span><span>${n.text}</span></div>`).join('');
+        notesBox.classList.remove('ft-trail');
+        if (ftClass) {
+          void notesBox.offsetWidth;
+          notesBox.classList.add('ft-trail');
+        }
       } else {
         notesBox.style.display = 'none';
       }
@@ -2940,6 +3076,7 @@
     }
 
     function handleDayTap(d, btn, evt) {
+      if (performance.now() < swipeSuppressTapUntil) return;
       if (d.isLocked) {
         btn.classList.remove('shake');
         void btn.offsetWidth;
@@ -3572,7 +3709,13 @@
       TRAD_HOLIDAYS, COMP_HOLIDAYS, EXTRA_HOLIDAYS, LOCKED_DAYS,
       getDayMeta, getCycleDays, computeBonusGrade, computeCycleSummary, buildXlsxBytes,
       createInitialState,
-      getActiveCycleId: () => CYCLES[activeCycleIdx].id
+      getActiveCycleId: () => CYCLES[activeCycleIdx].id,
+      resolveSwipeDelta: (dx, dy, dtMs) => resolveSwipeDelta(dx, dy, dtMs),
+      simulateSwipe: (dx, dy, dtMs) => {
+        const dir = resolveSwipeDelta(dx, dy, dtMs);
+        if ((dir === 1 && activeCycleIdx < CYCLES.length - 1) || (dir === -1 && activeCycleIdx > 0)) selectCycle(activeCycleIdx + dir);
+        return CYCLES[activeCycleIdx].id;
+      }
     };
 
     /* ============================================================
@@ -3833,6 +3976,120 @@
       document.getElementById('slipAccordion').classList.add('open');
       document.getElementById('slipToggleBtn').setAttribute('aria-expanded', 'true');
     }
+    let swipeSuppressTapUntil = 0;
+
+    // Pure swipe decision: returns +1 (next month / swipe left), -1 (prev month / swipe right), or 0 (cancel/vertical)
+    function resolveSwipeDelta(dx, dy, dtMs) {
+      if (Math.abs(dy) > Math.abs(dx) * 1.15) return 0;
+      const vx = Math.abs(dx) / Math.max(1, dtMs);
+      if (Math.abs(dx) >= 48 || (Math.abs(dx) >= 24 && vx >= 0.35)) {
+        return dx < 0 ? 1 : -1;
+      }
+      return 0;
+    }
+
+    function initCalendarSwipe() {
+      const card = document.getElementById('calCard');
+      const wrap = document.getElementById('calGridWrap');
+      const hintPrev = document.getElementById('swipeHintPrev');
+      const hintNext = document.getElementById('swipeHintNext');
+      if (!card || !wrap) return;
+
+      let startX = 0, startY = 0, startTime = 0;
+      let tracking = false, lockedHorizontal = false, lockedVertical = false;
+      let lastDx = 0, snapTimer = 0;
+
+      function clearHints() {
+        if (hintPrev) hintPrev.classList.remove('visible');
+        if (hintNext) hintNext.classList.remove('visible');
+      }
+
+      card.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        if (e.target.closest && e.target.closest('.cal-nav-group, .quick-actions, .notes-box')) return;
+        clearTimeout(snapTimer);
+        wrap.classList.remove('snap-back');
+        const t = e.touches[0];
+        startX = t.clientX;
+        startY = t.clientY;
+        startTime = performance.now();
+        lastDx = 0;
+        tracking = true;
+        lockedHorizontal = false;
+        lockedVertical = false;
+      }, { passive: true });
+
+      card.addEventListener('touchmove', (e) => {
+        if (!tracking || lockedVertical || !e.touches || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - startX;
+        const dy = t.clientY - startY;
+        lastDx = dx;
+
+        if (!lockedHorizontal) {
+          if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+          if (Math.abs(dy) > Math.abs(dx) * 1.15) {
+            lockedVertical = true;
+            return;
+          }
+          lockedHorizontal = true;
+          wrap.classList.add('is-dragging');
+          wrap.classList.remove('ft-next', 'ft-prev');
+        }
+
+        if (e.cancelable) e.preventDefault();
+        const atStart = activeCycleIdx === 0 && dx > 0;
+        const atEnd = activeCycleIdx === CYCLES.length - 1 && dx < 0;
+        const dragX = (atStart || atEnd) ? dx * 0.14 : Math.max(-96, Math.min(96, dx * 0.45));
+        wrap.style.transform = `translate3d(${dragX}px, 0, 0)`;
+
+        if (hintNext) hintNext.classList.toggle('visible', dx <= -44 && !atEnd);
+        if (hintPrev) hintPrev.classList.toggle('visible', dx >= 44 && !atStart);
+      }, { passive: false });
+
+      function endGesture() {
+        if (!tracking) return;
+        const wasHorizontal = lockedHorizontal;
+        const dx = lastDx;
+        const dt = performance.now() - startTime;
+        tracking = false;
+        lockedHorizontal = false;
+        lockedVertical = false;
+        clearHints();
+        wrap.classList.remove('is-dragging');
+
+        if (!wasHorizontal) return;
+        swipeSuppressTapUntil = performance.now() + 260;
+
+        const dir = resolveSwipeDelta(dx, 0, dt);
+        const canMove = (dir === 1 && activeCycleIdx < CYCLES.length - 1) || (dir === -1 && activeCycleIdx > 0);
+        if (canMove) {
+          wrap.style.transform = '';
+          selectCycle(activeCycleIdx + dir);
+        } else {
+          wrap.classList.add('snap-back');
+          wrap.style.transform = 'translate3d(0, 0, 0)';
+          snapTimer = setTimeout(() => {
+            wrap.classList.remove('snap-back');
+            wrap.style.transform = '';
+          }, 340);
+        }
+      }
+
+      card.addEventListener('touchend', endGesture, { passive: true });
+      card.addEventListener('touchcancel', endGesture, { passive: true });
+
+      // Desktop convenience: ArrowLeft / ArrowRight switches months
+      window.addEventListener('keydown', (e) => {
+        if (activeTab !== 'calendar') return;
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' && activeCycleIdx < CYCLES.length - 1) selectCycle(activeCycleIdx + 1);
+        else if (e.key === 'ArrowLeft' && activeCycleIdx > 0) selectCycle(activeCycleIdx - 1);
+      });
+    }
+
+    initCalendarSwipe();
     switchTab(activeTab);
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
