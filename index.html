@@ -3761,11 +3761,13 @@
       -webkit-user-select: text;
     }
 
-    /* Floating Money Pop */
+    /* Floating Money Pop — Pill Fallback + Squash-and-Stretch Baht Banknote Morph & Burn */
     .money-pop {
       position: fixed;
       z-index: 130;
       pointer-events: none;
+    }
+    .money-pop.is-pill {
       padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -3776,15 +3778,15 @@
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
       animation: moneyFloatUp 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .money-pop.pos {
+    .money-pop.is-pill.pos {
       background: #059669;
       color: #ffffff;
     }
-    .money-pop.gold {
+    .money-pop.is-pill.gold {
       background: #d97706;
       color: #ffffff;
     }
-    .money-pop.neg {
+    .money-pop.is-pill.neg {
       background: #e11d48;
       color: #ffffff;
     }
@@ -3793,6 +3795,387 @@
       18% { opacity: 1; transform: translate(-50%, -65%) scale(1.06); }
       72% { opacity: 1; transform: translate(-50%, -145%) scale(1); }
       100% { opacity: 0; transform: translate(-50%, -195%) scale(0.92); }
+    }
+
+    .money-pop.is-bill {
+      width: 0;
+      height: 0;
+      will-change: transform;
+    }
+    .money-pop.is-bill.pos,
+    .money-pop.is-bill.gold {
+      animation: mpRisePos 1.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .money-pop.is-bill.neg {
+      animation: mpRiseNeg 1.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes mpRisePos {
+      0% { transform: translate3d(0, -6px, 0); }
+      20% { transform: translate3d(0, -24px, 0); }
+      40% { transform: translate3d(0, -34px, 0); }
+      70% { transform: translate3d(var(--sway-a, 6px), -54px, 0); }
+      100% { transform: translate3d(var(--sway-b, -5px), -78px, 0); }
+    }
+    @keyframes mpRiseNeg {
+      0% { transform: translate3d(0, -6px, 0); }
+      18% { transform: translate3d(0, -24px, 0); }
+      38% { transform: translate3d(0, -34px, 0); }
+      74% { transform: translate3d(var(--sway-a, -3px), -45px, 0); }
+      100% { transform: translate3d(var(--sway-b, 2px), -60px, 0); }
+    }
+
+    /* Stage 1: Number Pill */
+    .mp-num {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: #ffffff;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+      will-change: transform, opacity;
+    }
+    .money-pop.pos .mp-num {
+      background: #059669;
+      animation: mpNumMorphPos 1.46s linear forwards;
+    }
+    .money-pop.gold .mp-num {
+      background: #d97706;
+      animation: mpNumMorphPos 1.46s linear forwards;
+    }
+    .money-pop.neg .mp-num {
+      background: #e11d48;
+      animation: mpNumMorphNeg 1.68s linear forwards;
+    }
+    @keyframes mpNumMorphPos {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.62, 0.72); }
+      13% { opacity: 1; transform: translate(-50%, -50%) scale(1.09, 1.05); }
+      24% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); }
+      33% { opacity: 1; transform: translate(-50%, -50%) scale(0.84, 1.18); }
+      40% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.32, 0.52); filter: brightness(1.35); }
+      46%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.44, 0.36); filter: brightness(1.55); }
+    }
+    @keyframes mpNumMorphNeg {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(0.64, 0.74); }
+      12% { opacity: 1; transform: translate(-50%, -50%) scale(1.08, 1.04); }
+      23% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); }
+      31% { opacity: 1; transform: translate(-50%, -50%) scale(0.84, 1.18); }
+      37% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.30, 0.52); filter: brightness(1.3); }
+      43%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42, 0.36); filter: brightness(1.45); }
+    }
+
+    /* Morph Flash Ring */
+    .mp-flash {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 30px;
+      border-radius: 999px;
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .money-pop.pos .mp-flash {
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.9) 0%, rgba(52, 211, 153, 0.55) 48%, rgba(16, 185, 129, 0) 76%);
+      animation: mpFlashPos 1.46s linear forwards;
+    }
+    .money-pop.gold .mp-flash {
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(253, 224, 71, 0.62) 48%, rgba(245, 158, 11, 0) 76%);
+      animation: mpFlashPos 1.46s linear forwards;
+    }
+    .money-pop.neg .mp-flash {
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.86) 0%, rgba(251, 191, 36, 0.56) 46%, rgba(225, 29, 72, 0) 76%);
+      animation: mpFlashNeg 1.68s linear forwards;
+    }
+    @keyframes mpFlashPos {
+      0%, 37% { opacity: 0; transform: translate(-50%, -50%) scale(0.38, 0.3); }
+      41% { opacity: 0.92; transform: translate(-50%, -50%) scale(1.06, 0.86); }
+      49%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.38, 1.18); }
+    }
+    @keyframes mpFlashNeg {
+      0%, 34% { opacity: 0; transform: translate(-50%, -50%) scale(0.38, 0.3); }
+      38% { opacity: 0.88; transform: translate(-50%, -50%) scale(1.04, 0.86); }
+      46%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.36, 1.16); }
+    }
+
+    /* Stage 2: Detailed Banknote Wrapper */
+    .mp-bill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 52px;
+      height: 26px;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+    .money-pop.pos .mp-bill,
+    .money-pop.gold .mp-bill {
+      animation: mpBillMorphPos 1.46s linear forwards;
+    }
+    .money-pop.neg .mp-bill {
+      animation: mpBillMorphNeg 1.68s linear forwards;
+    }
+    @keyframes mpBillMorphPos {
+      0%, 37% { opacity: 0; transform: translate(-50%, -50%) scale(0.76, 0.52) rotate(0deg); }
+      42% { opacity: 0.96; transform: translate(-50%, -50%) scale(1.18, 0.72) rotate(-2deg); }
+      49% { opacity: 1; transform: translate(-50%, -50%) scale(0.94, 1.10) rotate(3deg); }
+      56% { opacity: 1; transform: translate(-50%, -50%) scale(1.03, 0.98) rotate(-2deg); }
+      68% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1) rotate(var(--rot-a, 5deg)); }
+      84% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96, 0.96) rotate(var(--rot-b, -4deg)); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.85, 0.88) rotate(var(--rot-c, 3deg)); }
+    }
+    @keyframes mpBillMorphNeg {
+      0%, 34% { opacity: 0; transform: translate(-50%, -50%) scale(0.76, 0.52) rotate(0deg); }
+      39% { opacity: 0.96; transform: translate(-50%, -50%) scale(1.18, 0.72) rotate(2deg); }
+      46% { opacity: 1; transform: translate(-50%, -50%) scale(0.94, 1.10) rotate(-2deg); }
+      52% { opacity: 1; transform: translate(-50%, -50%) scale(1, 1) rotate(-1deg); }
+      75% { opacity: 1; transform: translate(-50%, -50%) scale(0.98, 0.96) rotate(-5deg); }
+      94% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.94, 0.92) rotate(-9deg); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.88, 0.86) rotate(-11deg); }
+    }
+
+    /* Banknote Paper, Shimmer & Gold Sparks */
+    .mp-bill-paper {
+      position: relative;
+      width: 52px;
+      height: 26px;
+      border-radius: 2.5px;
+      overflow: hidden;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.26));
+    }
+    .mp-bill-paper svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .mp-sheen {
+      position: absolute;
+      inset: -12px 0;
+      width: 18px;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+      transform: translateX(-24px) skewX(-22deg);
+      opacity: 0;
+      pointer-events: none;
+      animation: mpSheenSweep 1.46s linear forwards;
+    }
+    @keyframes mpSheenSweep {
+      0%, 47% { opacity: 0; transform: translateX(-24px) skewX(-22deg); }
+      52% { opacity: 0.85; transform: translateX(-12px) skewX(-22deg); }
+      76% { opacity: 0.5; transform: translateX(64px) skewX(-22deg); }
+      82%, 100% { opacity: 0; transform: translateX(74px) skewX(-22deg); }
+    }
+
+    .mp-spark {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background: #fef08a;
+      clip-path: polygon(50% 0%, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0% 50%, 37% 37%);
+      filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.95));
+      opacity: 0;
+      pointer-events: none;
+      animation: mpSparkPop 1.46s ease-out forwards;
+      animation-delay: var(--sd, 0s);
+    }
+    .mp-spark.s1 { left: -5px; top: -5px; }
+    .mp-spark.s2 { right: -5px; top: 2px; width: 6px; height: 6px; }
+    .mp-spark.s3 { left: 7px; bottom: -5px; width: 5.5px; height: 5.5px; }
+    @keyframes mpSparkPop {
+      0%, 46% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+      56% { opacity: 1; transform: scale(1.18) rotate(35deg); }
+      74% { opacity: 0.85; transform: scale(0.9) rotate(68deg); }
+      88%, 100% { opacity: 0; transform: scale(0.25) rotate(110deg); }
+    }
+
+    /* Self-Burning Layers (.neg ONLY — pure CSS clip-path polygons, 11 vertices per stop) */
+    .mp-bill-char {
+      position: absolute;
+      inset: 0;
+      border-radius: 2.5px;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(155deg, #271008 0%, #7c2d12 22%, #ea580c 52%, #f97316 74%, #fef08a 96%);
+      box-shadow: 0 0 7px rgba(249, 115, 22, 0.65);
+      will-change: clip-path, opacity;
+      animation: mpBurnClipChar 1.68s linear forwards;
+    }
+    @keyframes mpBurnClipChar {
+      0%, 47% {
+        opacity: 0;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 106%, 87% 106%, 74% 106%, 61% 106%, 48% 106%, 35% 106%, 22% 106%, 9% 106%, 0% 106%);
+      }
+      50% {
+        opacity: 1;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 102%, 87% 106%, 74% 106%, 61% 106%, 48% 106%, 35% 106%, 22% 106%, 9% 106%, 0% 106%);
+      }
+      56% {
+        opacity: 1;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 82%, 87% 93%, 74% 88%, 61% 100%, 48% 105%, 35% 106%, 22% 106%, 9% 106%, 0% 106%);
+      }
+      67% {
+        opacity: 1;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 48%, 87% 59%, 74% 53%, 61% 70%, 48% 64%, 35% 81%, 22% 76%, 9% 93%, 0% 99%);
+      }
+      79% {
+        opacity: 1;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 18%, 87% 29%, 74% 25%, 61% 41%, 48% 36%, 35% 52%, 22% 46%, 9% 62%, 0% 68%);
+      }
+      89% {
+        opacity: 0.95;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87% 4%, 74% 12%, 61% 17%, 48% 22%, 35% 28%, 22% 24%, 9% 35%, 0% 39%);
+      }
+      95% {
+        opacity: 0.55;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87% 0%, 74% 0%, 61% 0%, 48% 0%, 35% 4%, 22% 6%, 9% 10%, 0% 12%);
+      }
+      100% {
+        opacity: 0;
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87% 0%, 74% 0%, 61% 0%, 48% 0%, 35% 0%, 22% 0%, 9% 0%, 0% 0%);
+      }
+    }
+
+    .money-pop.neg .mp-bill-paper {
+      will-change: clip-path;
+      animation: mpBurnClipPaper 1.68s linear forwards;
+    }
+    @keyframes mpBurnClipPaper {
+      0%, 47% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 106%, 87% 106%, 74% 106%, 61% 106%, 48% 106%, 35% 106%, 22% 106%, 9% 106%, 0% 106%);
+      }
+      50% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 94%, 87% 103%, 74% 106%, 61% 106%, 48% 106%, 35% 106%, 22% 106%, 9% 106%, 0% 106%);
+      }
+      56% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 68%, 87% 80%, 74% 74%, 61% 88%, 48% 95%, 35% 102%, 22% 105%, 9% 106%, 0% 106%);
+      }
+      67% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 34%, 87% 46%, 74% 38%, 61% 56%, 48% 50%, 35% 68%, 22% 62%, 9% 80%, 0% 88%);
+      }
+      79% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 6%, 87% 16%, 74% 12%, 61% 28%, 48% 22%, 35% 38%, 22% 32%, 9% 48%, 0% 54%);
+      }
+      89% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87% 0%, 74% 2%, 61% 4%, 48% 8%, 35% 14%, 22% 10%, 9% 22%, 0% 26%);
+      }
+      95%, 100% {
+        clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 87% 0%, 74% 0%, 61% 0%, 48% 0%, 35% 0%, 22% 0%, 9% 0%, 0% 0%);
+      }
+    }
+
+    .mp-scorch-veil {
+      position: absolute;
+      inset: -45% -25%;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(155deg, rgba(120, 53, 15, 0) 36%, rgba(120, 53, 15, 0.38) 49%, rgba(67, 20, 7, 0.78) 60%, rgba(234, 88, 12, 0.85) 69%, rgba(254, 240, 138, 0.7) 75%);
+      transform: translate3d(0, 48%, 0);
+      animation: mpScorchAdvance 1.68s linear forwards;
+    }
+    @keyframes mpScorchAdvance {
+      0%, 47% { opacity: 0; transform: translate3d(0, 48%, 0); }
+      52% { opacity: 0.9; transform: translate3d(0, 34%, 0); }
+      68% { opacity: 1; transform: translate3d(0, 2%, 0); }
+      84% { opacity: 1; transform: translate3d(0, -28%, 0); }
+      95%, 100% { opacity: 0.95; transform: translate3d(0, -52%, 0); }
+    }
+
+    .mp-flame {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 8px;
+      height: 12px;
+      border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
+      background: radial-gradient(circle at 50% 72%, #fef9c3 0%, #fbbf24 38%, #f97316 70%, rgba(220, 38, 38, 0) 100%);
+      filter: drop-shadow(0 0 4px rgba(249, 115, 22, 0.92));
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center 80%;
+      will-change: transform, opacity;
+      animation: mpFlameWalk 1.68s linear forwards;
+    }
+    @keyframes mpFlameWalk {
+      0%, 48% {
+        opacity: 0;
+        transform: translate3d(var(--fx0, 45px), var(--fy0, 19px), 0) scale(0.45, 0.4) rotate(-8deg);
+      }
+      53% {
+        opacity: 0.96;
+        transform: translate3d(var(--fx1, 40px), var(--fy1, 14px), 0) scale(1.06, 1.18) rotate(7deg);
+      }
+      66% {
+        opacity: 1;
+        transform: translate3d(var(--fx2, 27px), var(--fy2, 7px), 0) scale(0.92, 1.28) rotate(-10deg);
+      }
+      79% {
+        opacity: 0.98;
+        transform: translate3d(var(--fx3, 14px), var(--fy3, 1px), 0) scale(1.04, 1.12) rotate(9deg);
+      }
+      90% {
+        opacity: 0.85;
+        transform: translate3d(var(--fx4, 4px), var(--fy4, -4px), 0) scale(0.76, 0.88) rotate(-7deg);
+      }
+      96%, 100% {
+        opacity: 0;
+        transform: translate3d(var(--fx4, 4px), var(--fy4, -8px), 0) scale(0.3, 0.35) rotate(4deg);
+      }
+    }
+
+    .mp-ember {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2.8px;
+      height: 2.8px;
+      border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 4px #f97316, 0 0 2px #fde047;
+      opacity: 0;
+      pointer-events: none;
+      animation: mpEmberDrift 0.92s ease-out forwards;
+      animation-delay: var(--delay, 0.82s);
+    }
+    @keyframes mpEmberDrift {
+      0% { opacity: 0; transform: translate3d(var(--sx, 38px), var(--sy, 18px), 0) scale(0.6); }
+      18% { opacity: 1; transform: translate3d(calc((var(--sx, 38px) + var(--ex, 48px)) * 0.5), calc(var(--sy, 18px) - 6px), 0) scale(1.15); }
+      72% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate3d(var(--ex, 48px), var(--ey, -12px), 0) scale(0.25); }
+    }
+
+    .mp-ash {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 2.4px;
+      border-radius: 1px 2px 1px 2px;
+      background: #334155;
+      box-shadow: 0 0 1px rgba(15, 23, 42, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      animation: mpAshFloat 1.02s ease-out forwards;
+      animation-delay: var(--delay, 0.88s);
+    }
+    @keyframes mpAshFloat {
+      0% { opacity: 0; transform: translate3d(var(--sx, 32px), var(--sy, 15px), 0) rotate(0deg) scale(0.8); }
+      20% { opacity: 0.88; }
+      75% { opacity: 0.58; }
+      100% { opacity: 0; transform: translate3d(var(--ex, 22px), var(--ey, -16px), 0) rotate(var(--er, 130deg)) scale(0.5); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .money-pop,
+      .money-pop * {
+        animation: none !important;
+      }
     }
 
     /* Offline Canvas Confetti */
@@ -4114,6 +4497,63 @@
       font-weight: 600;
       color: var(--muted);
       font-variant-numeric: tabular-nums;
+    }
+    .lq-more-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .lq-more-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 0.28s var(--ease-out), visibility 0s linear 0.28s;
+    }
+    .lq-more-wrap.open .lq-more-body {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.28s var(--ease-out), visibility 0s linear 0s;
+    }
+    .lq-more-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .lq-more-grid {
+      margin-top: 8px;
+    }
+    .lq-more-btn {
+      margin-top: 8px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s var(--ease-out), border-color 0.16s var(--ease-out), color 0.16s var(--ease-out);
+    }
+    .lq-more-btn:hover {
+      background: var(--surface);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .lq-more-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .lq-more-chevron {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.22s var(--ease-out);
+    }
+    .lq-more-wrap.open .lq-more-chevron {
+      transform: rotate(180deg);
     }
 
     /* Tax (PND.91) & PVD Accumulation Card */
@@ -4908,6 +5348,19 @@
             <span class="tabular" id="planQuotaSummary">ใช้ลาแล้ว 0 วัน</span>
           </div>
           <div class="leave-quota-grid" id="leaveQuotaGrid"></div>
+          <div class="lq-more-wrap" id="leaveQuotaMoreWrap">
+            <div class="lq-more-body" id="leaveQuotaMoreBody">
+              <div class="lq-more-inner">
+                <div class="leave-quota-grid lq-more-grid" id="leaveQuotaExtraGrid"></div>
+              </div>
+            </div>
+            <button type="button" class="lq-more-btn" id="leaveQuotaMoreBtn" aria-expanded="false" aria-controls="leaveQuotaMoreBody">
+              <span id="leaveQuotaMoreLabel">ดูเพิ่มเติม (ลาบวช • ลาคลอด)</span>
+              <span class="lq-more-chevron" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+          </div>
         </section>
 
         <!-- Annual Tax (PND.91) & PVD Accumulation (Collapsible Drawer) -->
@@ -5370,7 +5823,7 @@
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
           <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
-            Salary Planner 2027 • v30
+            Salary Planner 2027 • v31
           </div>
         </section>
       </div>
@@ -6822,18 +7275,232 @@
       }
     }
 
+    let moneyPopUid = 0;
+    let lastMoneyPopAt = 0;
+    const activeMoneyPops = [];
+    const MAX_ACTIVE_MONEY_POPS = 7;
+
+    function buildBanknoteSvg(uid, isGold) {
+      const pId = `mpPaper_${uid}`;
+      const oId = `mpOval_${uid}`;
+      const c1 = isGold ? '#fef9e7' : '#edf7ea';
+      const c2 = isGold ? '#fde68a' : '#cde7c7';
+      const c3 = isGold ? '#f59e0b' : '#add4a4';
+      const o1 = isGold ? '#fffbeb' : '#f4fbf1';
+      const o2 = isGold ? '#fcd34d' : '#c3e2bc';
+      const ink = isGold ? '#78350f' : '#14532d';
+      const inkMid = isGold ? '#92400e' : '#166534';
+      const sealFill = isGold ? 'rgba(180,83,9,0.16)' : 'rgba(22,101,52,0.14)';
+      const cornerFill = isGold ? '#fef3c7' : '#e6f4e2';
+      return `<svg viewBox="0 0 100 50" width="52" height="26" aria-hidden="true">` +
+        `<defs>` +
+        `<linearGradient id="${pId}" x1="0%" y1="0%" x2="100%" y2="100%">` +
+        `<stop offset="0%" stop-color="${c1}"/><stop offset="52%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/>` +
+        `</linearGradient>` +
+        `<radialGradient id="${oId}" cx="50%" cy="46%" r="54%">` +
+        `<stop offset="0%" stop-color="${o1}"/><stop offset="100%" stop-color="${o2}"/>` +
+        `</radialGradient>` +
+        `</defs>` +
+        `<rect x="0.8" y="0.8" width="98.4" height="48.4" rx="4" fill="url(#${pId})" stroke="${ink}" stroke-width="1.65"/>` +
+        `<g stroke="${inkMid}" stroke-width="0.35" opacity="0.2">` +
+        `<line x1="6" y1="15" x2="94" y2="15"/><line x1="6" y1="20" x2="94" y2="20"/>` +
+        `<line x1="6" y1="25" x2="94" y2="25"/><line x1="6" y1="30" x2="94" y2="30"/>` +
+        `<line x1="6" y1="35" x2="94" y2="35"/>` +
+        `<path d="M5,25 Q18,12 31,25 T57,25 T83,25 T95,25" fill="none" stroke-width="0.5"/>` +
+        `<path d="M5,25 Q18,38 31,25 T57,25 T83,25 T95,25" fill="none" stroke-width="0.5"/>` +
+        `</g>` +
+        `<rect x="3.5" y="3.5" width="93" height="43" rx="2.4" fill="none" stroke="${ink}" stroke-width="1.3"/>` +
+        `<rect x="5.4" y="5.4" width="89.2" height="39.2" rx="1.6" fill="none" stroke="${inkMid}" stroke-width="0.7" stroke-dasharray="2.2 1.2"/>` +
+        `<g stroke="${inkMid}" stroke-width="0.85" stroke-linecap="round" opacity="0.55">` +
+        `<line x1="19.5" y1="11.5" x2="30.5" y2="11.5"/><line x1="69.5" y1="11.5" x2="80.5" y2="11.5"/>` +
+        `<line x1="19.5" y1="38.5" x2="30.5" y2="38.5"/><line x1="69.5" y1="38.5" x2="80.5" y2="38.5"/>` +
+        `</g>` +
+        `<g stroke="${ink}" stroke-width="0.7" fill="${sealFill}">` +
+        `<circle cx="24.5" cy="25" r="5.4"/><circle cx="24.5" cy="25" r="3.9" stroke-dasharray="1.3 0.9" fill="none"/>` +
+        `<circle cx="75.5" cy="25" r="5.4"/><circle cx="75.5" cy="25" r="3.9" stroke-dasharray="1.3 0.9" fill="none"/>` +
+        `</g>` +
+        `<circle cx="24.5" cy="25" r="1.4" fill="${inkMid}" opacity="0.7"/>` +
+        `<circle cx="75.5" cy="25" r="1.4" fill="${inkMid}" opacity="0.7"/>` +
+        `<g fill="${cornerFill}" stroke="${ink}" stroke-width="0.95">` +
+        `<ellipse cx="12.5" cy="11.5" rx="4.8" ry="3.8"/><ellipse cx="87.5" cy="11.5" rx="4.8" ry="3.8"/>` +
+        `<ellipse cx="12.5" cy="38.5" rx="4.8" ry="3.8"/><ellipse cx="87.5" cy="38.5" rx="4.8" ry="3.8"/>` +
+        `</g>` +
+        `<g fill="${ink}" font-family="system-ui,-apple-system,sans-serif" font-size="6.6" font-weight="900" text-anchor="middle" dominant-baseline="central">` +
+        `<text x="12.5" y="11.8">฿</text><text x="87.5" y="11.8">฿</text>` +
+        `<text x="12.5" y="38.8">฿</text><text x="87.5" y="38.8">฿</text>` +
+        `</g>` +
+        `<ellipse cx="50" cy="25" rx="16.5" ry="15.5" fill="url(#${oId})" stroke="${ink}" stroke-width="1.5"/>` +
+        `<ellipse cx="50" cy="25" rx="13.8" ry="12.8" fill="none" stroke="${inkMid}" stroke-width="0.65" stroke-dasharray="1.5 1"/>` +
+        `<g fill="${inkMid}" opacity="0.6">` +
+        `<circle cx="34.8" cy="21" r="0.85"/><circle cx="34.2" cy="25" r="0.9"/><circle cx="34.8" cy="29" r="0.85"/>` +
+        `<circle cx="65.2" cy="21" r="0.85"/><circle cx="65.8" cy="25" r="0.9"/><circle cx="65.2" cy="29" r="0.85"/>` +
+        `</g>` +
+        `<text x="50.7" y="26.1" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${ink}" opacity="0.18">฿</text>` +
+        `<text x="50" y="25.5" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="900" text-anchor="middle" dominant-baseline="central" fill="${ink}">฿</text>` +
+        `</svg>`;
+    }
+
     function spawnMoneyPop(anchorEl, text, variant = 'pos') {
       if (!anchorEl || !text || isReducedMotion()) return;
       if (typeof document === 'undefined' || !document.body) return;
       const rect = anchorEl.getBoundingClientRect();
       if (!rect || (rect.width === 0 && rect.height === 0)) return;
+
+      while (activeMoneyPops.length >= MAX_ACTIVE_MONEY_POPS) {
+        const oldest = activeMoneyPops.shift();
+        if (oldest) oldest.remove();
+      }
+
+      const now = (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+      const isBurst = (now - lastMoneyPopAt) < 220;
+      lastMoneyPopAt = now;
+
+      const label = String(text);
+      const useBanknote = label.includes('฿');
+      const v = (variant === 'gold' || variant === 'neg') ? variant : 'pos';
+
       const el = document.createElement('div');
-      el.className = `money-pop ${variant}`;
-      el.textContent = text;
+      if (!useBanknote) {
+        el.className = `money-pop is-pill ${v}`;
+        el.textContent = label;
+        el.style.left = `${Math.max(44, Math.min(window.innerWidth - 44, rect.left + rect.width / 2))}px`;
+        el.style.top = `${Math.max(36, rect.top + 8)}px`;
+        document.body.appendChild(el);
+        activeMoneyPops.push(el);
+        setTimeout(() => {
+          const idx = activeMoneyPops.indexOf(el);
+          if (idx !== -1) activeMoneyPops.splice(idx, 1);
+          el.remove();
+        }, 920);
+        return;
+      }
+
+      const uid = ++moneyPopUid;
+      const isNeg = v === 'neg';
+      const isGold = v === 'gold';
+      el.className = `money-pop is-bill ${v}`;
       el.style.left = `${Math.max(44, Math.min(window.innerWidth - 44, rect.left + rect.width / 2))}px`;
-      el.style.top = `${Math.max(36, rect.top + 8)}px`;
+      el.style.top = `${Math.max(42, rect.top + 8)}px`;
+
+      const dir = Math.random() < 0.5 ? -1 : 1;
+      el.style.setProperty('--sway-a', `${(dir * (4 + Math.random() * 5)).toFixed(1)}px`);
+      el.style.setProperty('--sway-b', `${(-dir * (3 + Math.random() * 5)).toFixed(1)}px`);
+      el.style.setProperty('--rot-a', `${(dir * (3 + Math.random() * 4)).toFixed(1)}deg`);
+      el.style.setProperty('--rot-b', `${(-dir * (3 + Math.random() * 4)).toFixed(1)}deg`);
+      el.style.setProperty('--rot-c', `${(dir * (1.5 + Math.random() * 3.5)).toFixed(1)}deg`);
+
+      const num = document.createElement('div');
+      num.className = 'mp-num';
+      num.textContent = label;
+      el.appendChild(num);
+
+      const flash = document.createElement('div');
+      flash.className = 'mp-flash';
+      el.appendChild(flash);
+
+      const bill = document.createElement('div');
+      bill.className = 'mp-bill';
+
+      if (isNeg) {
+        const charLayer = document.createElement('div');
+        charLayer.className = 'mp-bill-char';
+        bill.appendChild(charLayer);
+
+        const paper = document.createElement('div');
+        paper.className = 'mp-bill-paper';
+        paper.innerHTML = buildBanknoteSvg(uid, false);
+        const scorch = document.createElement('div');
+        scorch.className = 'mp-scorch-veil';
+        paper.appendChild(scorch);
+        bill.appendChild(paper);
+
+        const flameSpecs = isBurst
+          ? [
+              { fx0: 44, fy0: 19, fx1: 38, fy1: 14, fx2: 26, fy2: 8, fx3: 13, fy3: 2, fx4: 3, fy4: -4 },
+              { fx0: 36, fy0: 21, fx1: 31, fy1: 16, fx2: 18, fy2: 10, fx3: 7, fy3: 5, fx4: 0, fy4: -2 }
+            ]
+          : [
+              { fx0: 45, fy0: 19, fx1: 40, fy1: 14, fx2: 27, fy2: 7, fx3: 14, fy3: 1, fx4: 4, fy4: -4 },
+              { fx0: 37, fy0: 21, fx1: 32, fy1: 16, fx2: 19, fy2: 10, fx3: 8, fy3: 4, fx4: 0, fy4: -2 },
+              { fx0: 47, fy0: 14, fx1: 42, fy1: 8, fx2: 31, fy2: 2, fx3: 20, fy3: -2, fx4: 8, fy4: -6 }
+            ];
+        for (const f of flameSpecs) {
+          const fl = document.createElement('span');
+          fl.className = 'mp-flame';
+          fl.style.setProperty('--fx0', `${f.fx0}px`);
+          fl.style.setProperty('--fy0', `${f.fy0}px`);
+          fl.style.setProperty('--fx1', `${f.fx1}px`);
+          fl.style.setProperty('--fy1', `${f.fy1}px`);
+          fl.style.setProperty('--fx2', `${f.fx2}px`);
+          fl.style.setProperty('--fy2', `${f.fy2}px`);
+          fl.style.setProperty('--fx3', `${f.fx3}px`);
+          fl.style.setProperty('--fy3', `${f.fy3}px`);
+          fl.style.setProperty('--fx4', `${f.fx4}px`);
+          fl.style.setProperty('--fy4', `${f.fy4}px`);
+          bill.appendChild(fl);
+        }
+
+        const emberCount = isBurst ? 3 : 6;
+        for (let i = 0; i < emberCount; i++) {
+          const t = i / Math.max(1, emberCount - 1);
+          const sx = 43 - t * 32 + (Math.random() - 0.5) * 7;
+          const sy = 20 - t * 13 + (Math.random() - 0.5) * 4;
+          const ex = sx + (Math.random() - 0.42) * 20;
+          const ey = sy - (18 + Math.random() * 16);
+          const em = document.createElement('span');
+          em.className = 'mp-ember';
+          em.style.setProperty('--sx', `${sx.toFixed(1)}px`);
+          em.style.setProperty('--sy', `${sy.toFixed(1)}px`);
+          em.style.setProperty('--ex', `${ex.toFixed(1)}px`);
+          em.style.setProperty('--ey', `${ey.toFixed(1)}px`);
+          em.style.setProperty('--delay', `${(0.84 + t * 0.54 + (Math.random() - 0.5) * 0.06).toFixed(2)}s`);
+          bill.appendChild(em);
+        }
+
+        const ashCount = isBurst ? 2 : 3;
+        for (let i = 0; i < ashCount; i++) {
+          const t = ashCount === 1 ? 0.5 : i / (ashCount - 1);
+          const sx = 39 - t * 26 + (Math.random() - 0.5) * 6;
+          const sy = 18 - t * 10 + (Math.random() - 0.5) * 4;
+          const ex = sx + (Math.random() - 0.55) * 22;
+          const ey = sy - (15 + Math.random() * 15);
+          const ash = document.createElement('span');
+          ash.className = 'mp-ash';
+          ash.style.setProperty('--sx', `${sx.toFixed(1)}px`);
+          ash.style.setProperty('--sy', `${sy.toFixed(1)}px`);
+          ash.style.setProperty('--ex', `${ex.toFixed(1)}px`);
+          ash.style.setProperty('--ey', `${ey.toFixed(1)}px`);
+          ash.style.setProperty('--er', `${Math.round((Math.random() < 0.5 ? -1 : 1) * (95 + Math.random() * 140))}deg`);
+          ash.style.setProperty('--delay', `${(0.92 + t * 0.44).toFixed(2)}s`);
+          bill.appendChild(ash);
+        }
+      } else {
+        const paper = document.createElement('div');
+        paper.className = 'mp-bill-paper';
+        paper.innerHTML = buildBanknoteSvg(uid, isGold);
+        const sheen = document.createElement('div');
+        sheen.className = 'mp-sheen';
+        paper.appendChild(sheen);
+        bill.appendChild(paper);
+
+        if (isGold) {
+          ['s1', 's2', 's3'].forEach((cls, idx) => {
+            const sp = document.createElement('span');
+            sp.className = `mp-spark ${cls}`;
+            sp.style.setProperty('--sd', `${(idx * 0.09).toFixed(2)}s`);
+            bill.appendChild(sp);
+          });
+        }
+      }
+
+      el.appendChild(bill);
       document.body.appendChild(el);
-      setTimeout(() => el.remove(), 920);
+      activeMoneyPops.push(el);
+      setTimeout(() => {
+        const idx = activeMoneyPops.indexOf(el);
+        if (idx !== -1) activeMoneyPops.splice(idx, 1);
+        el.remove();
+      }, isNeg ? 1760 : 1540);
     }
 
     function launchConfetti(palette = 'emerald') {
@@ -7350,7 +8017,7 @@
       ctx.font = `600 24px ${font}`;
       ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
       ctx.textAlign = 'center';
-      ctx.fillText(hideMoney ? 'Calendar 2027 • Privacy Masked • Offline Card' : 'Calendar 2027 • v30 Offline Card', W / 2, 1368);
+      ctx.fillText(hideMoney ? 'Calendar 2027 • Privacy Masked • Offline Card' : 'Calendar 2027 • v31 Offline Card', W / 2, 1368);
       ctx.textAlign = 'left';
     }
 
@@ -8295,6 +8962,20 @@
       syncExtraSettingsUI();
     }
 
+    function syncLeaveQuotaMoreLabel(extraUsed) {
+      const wrap = document.getElementById('leaveQuotaMoreWrap');
+      const label = document.getElementById('leaveQuotaMoreLabel');
+      if (!label) return;
+      const isOpen = wrap ? wrap.classList.contains('open') : false;
+      if (isOpen) {
+        label.textContent = 'ซ่อน (ลาบวช • ลาคลอด)';
+      } else {
+        label.textContent = extraUsed > 0
+          ? `ดูเพิ่มเติม (ลาบวช • ลาคลอด • ใช้แล้ว ${extraUsed} วัน)`
+          : 'ดูเพิ่มเติม (ลาบวช • ลาคลอด)';
+      }
+    }
+
     function renderPlanView() {
       const coreCycles = CYCLES.slice(0, 12);
       const _am2 = state.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(state) : null;
@@ -8305,30 +8986,41 @@
       if (sumBadge) {
         sumBadge.textContent = `ใช้ลาแล้ว ${quotaInfo.totalUsed} วัน`;
       }
+      const renderQuotaCard = (q) => {
+        const isFeatured = q.id === 'annual';
+        const stateCls = q.isOver ? ' is-over' : (q.isZero ? ' is-zero' : '');
+        const remTxt = q.isOver ? `เกิน ${Math.abs(q.remaining)} วัน` : `เหลือ ${q.remaining} วัน`;
+        const fillColor = q.isOver ? 'var(--danger)' : q.colorVar;
+        const subTxt = isFeatured
+          ? `ใช้ไป ${q.used} / ${q.quota} วัน (ตั้งค่าจำนวนวันได้ในแท็บตั้งค่า)`
+          : `ใช้ไป ${q.used} / ${q.quota} วัน`;
+        return `
+          <div class="lq-card${isFeatured ? ' featured' : ''}" data-quota-card="${q.id}">
+            <div class="lq-top">
+              <span class="lq-name-wrap">
+                <span class="lq-dot" style="background:${q.colorVar};"></span>
+                <span class="lq-name">${q.name}</span>
+              </span>
+              <span class="lq-rem${stateCls}">${remTxt}</span>
+            </div>
+            <div class="lq-track"><div class="lq-fill" style="width:${q.pct}%;background:${fillColor};"></div></div>
+            <div class="lq-sub">${subTxt}</div>
+          </div>`;
+      };
+      const primaryIds = new Set(['annual', 'sick', 'personal']);
+      const extraIds = new Set(['ordination', 'maternity']);
+      const primaryList = quotaInfo.list.filter(q => primaryIds.has(q.id));
+      const extraList = quotaInfo.list.filter(q => extraIds.has(q.id));
       const qGrid = document.getElementById('leaveQuotaGrid');
       if (qGrid) {
-        qGrid.innerHTML = quotaInfo.list.map(q => {
-          const isFeatured = q.id === 'annual';
-          const stateCls = q.isOver ? ' is-over' : (q.isZero ? ' is-zero' : '');
-          const remTxt = q.isOver ? `เกิน ${Math.abs(q.remaining)} วัน` : `เหลือ ${q.remaining} วัน`;
-          const fillColor = q.isOver ? 'var(--danger)' : q.colorVar;
-          const subTxt = isFeatured
-            ? `ใช้ไป ${q.used} / ${q.quota} วัน (ตั้งค่าจำนวนวันได้ในแท็บตั้งค่า)`
-            : `ใช้ไป ${q.used} / ${q.quota} วัน`;
-          return `
-            <div class="lq-card${isFeatured ? ' featured' : ''}" data-quota-card="${q.id}">
-              <div class="lq-top">
-                <span class="lq-name-wrap">
-                  <span class="lq-dot" style="background:${q.colorVar};"></span>
-                  <span class="lq-name">${q.name}</span>
-                </span>
-                <span class="lq-rem${stateCls}">${remTxt}</span>
-              </div>
-              <div class="lq-track"><div class="lq-fill" style="width:${q.pct}%;background:${fillColor};"></div></div>
-              <div class="lq-sub">${subTxt}</div>
-            </div>`;
-        }).join('');
+        qGrid.innerHTML = primaryList.map(renderQuotaCard).join('');
       }
+      const qExtraGrid = document.getElementById('leaveQuotaExtraGrid');
+      if (qExtraGrid) {
+        qExtraGrid.innerHTML = extraList.map(renderQuotaCard).join('');
+      }
+      const extraUsed = extraList.reduce((acc, q) => acc + (Number(q.used) || 0), 0);
+      syncLeaveQuotaMoreLabel(extraUsed);
 
       const midCycle = coreCycles.find(c => c.id === state.defaults.midYearMonth) || coreCycles[5];
       const midBonus = getEffectiveMonthConfig(state, midCycle.id).baseSalary * 0.5;
@@ -9513,6 +10205,22 @@
         showToast(`ตั้งนายจ้างสมทบ PVD เป็น ${state.defaults.pvdMatchPct}%`, true);
       });
     });
+
+    // Leave Quota More/Less Collapsible Drawer (Ordination & Maternity)
+    const leaveQuotaMoreBtn = document.getElementById('leaveQuotaMoreBtn');
+    if (leaveQuotaMoreBtn) {
+      leaveQuotaMoreBtn.addEventListener('click', () => {
+        const wrap = document.getElementById('leaveQuotaMoreWrap');
+        if (!wrap) return;
+        const open = wrap.classList.toggle('open');
+        leaveQuotaMoreBtn.setAttribute('aria-expanded', String(open));
+        const extraUsed = computeAnnualLeaveQuotas(state).list
+          .filter(q => q.id === 'ordination' || q.id === 'maternity')
+          .reduce((acc, q) => acc + (Number(q.used) || 0), 0);
+        syncLeaveQuotaMoreLabel(extraUsed);
+        triggerHaptic(6);
+      });
+    }
 
     // Tax & PVD Collapsible Drawer
     document.getElementById('taxToggleBtn').addEventListener('click', () => {
