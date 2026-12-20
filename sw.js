@@ -1,7 +1,7 @@
 /* github-pages-share/sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'salary-2027-pwa-v17';
+const CACHE_NAME = 'salary-2027-pwa-v28';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -55,9 +55,11 @@ self.addEventListener('fetch', (event) => {
       .catch(() => caches.match(req).then((cached) => {
         if (cached) return cached;
         if (req.mode === 'navigate') {
-          return caches.match('./index.html').then((idx) => idx || caches.match('./'));
+          return caches.match('./index.html')
+            .then((idx) => idx || caches.match('./'))
+            .then((fallback) => fallback || new Response('Offline', { status: 503, statusText: 'Offline' }));
         }
-        return undefined;
+        return new Response('', { status: 503, statusText: 'Offline' });
       }))
   );
 });
