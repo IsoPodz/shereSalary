@@ -5535,7 +5535,7 @@
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
           <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
-            Salary Planner 2027 • v28
+            Salary Planner 2027 • v29
           </div>
         </section>
       </div>
@@ -5656,6 +5656,7 @@
     const EN_SHEET_NAMES  = ['Jan_2027','Feb_2027','Mar_2027','Apr_2027','May_2027','Jun_2027','Jul_2027','Aug_2027','Sep_2027','Oct_2027','Nov_2027','Dec_2027'];
 
     const TRAD_HOLIDAYS = {
+      '2026-12-31': 'วันสิ้นปี',
       '2027-01-01': 'วันขึ้นปีใหม่',
       '2027-04-13': 'วันสงกรานต์',
       '2027-04-14': 'วันสงกรานต์',
@@ -5667,6 +5668,8 @@
     };
 
     const COMP_HOLIDAYS = {
+      '2026-12-07': 'ชดเชยวันพ่อและวันชาติ (5 ธ.ค.)',
+      '2026-12-30': 'ชดเชยวันรัฐธรรมนูญ (10 ธ.ค.)',
       '2027-02-22': 'ชดเชยวันมาฆบูชา (21 ก.พ.)',
       '2027-03-13': 'ชดเชยวันปิยมหาราช (23 ต.ค.)',
       '2027-04-12': 'ชดเชยวันจักรี (6 เม.ย.)',
@@ -5681,6 +5684,7 @@
     };
 
     const EXTRA_HOLIDAYS = new Set([
+      '2026-12-05',
       '2027-01-02','2027-01-09','2027-01-23','2027-01-30',
       '2027-02-06','2027-02-20','2027-02-27',
       '2027-03-06','2027-03-20','2027-03-27',
@@ -5697,12 +5701,14 @@
     ]);
 
     const LOCKED_DAYS = {
+      '2026-12-29': { type: 'combine',  label: 'A+B Combine Day', shortToast: '29 ธ.ค. Combine A+B • ไม่มี OT' },
       '2027-08-23': { type: 'combine',  label: 'Annual Fire Drill & Health Check (Combine A+B)', shortToast: '23 ส.ค. Combine A+B • ไม่มี OT' },
       '2027-11-27': { type: 'activity', label: 'วันกินเลี้ยงบริษัท (Activity Day)', shortToast: '27 พ.ย. วันกินเลี้ยง • ไม่มี OT' },
       '2027-12-29': { type: 'combine',  label: 'A+B Combine Day', shortToast: '29 ธ.ค. Combine A+B • ไม่มี OT' }
     };
 
     const SPECIAL_NOTES = {
+      '2026-12-28': { color: 'var(--cal-combine-bg)', text: '28 ธ.ค. 69 — กะ A ย้ายกะดึกไปชดเชย 7 ธ.ค. 69 (ก่อนวัน Combine 29 ธ.ค.)' },
       '2027-11-14': { color: 'var(--cal-comp-bg)', text: '14 พ.ย. — กะ B ชดเชยกะดึกแทน 26 พ.ย.' },
       '2027-11-26': { color: 'var(--cal-activity-bg)', text: '26 พ.ย. — กะ B ย้ายกะดึกไปชดเชย 14 พ.ย. (ก่อนวันกินเลี้ยง 27 พ.ย.)' },
       '2027-12-28': { color: 'var(--cal-combine-bg)', text: '28 ธ.ค. — หมายเหตุใบประกาศ: A night shift compensate (ไม่ระบุวันชดเชย)' }
@@ -5829,8 +5835,8 @@
       const dow = d.getUTCDay(); // 0=Sun..6=Sat
       const shiftCol = getShiftCol(ms);
 
-      // Outside verified calendar range (2026-12-21..31 & 2028-01-05..20)
-      const isFree = (y === 2026) || (y === 2028 && (m > 1 || day >= 5));
+      // Outside verified calendar range (before 2026-12-01 & 2028-01-05..20)
+      const isFree = (y < 2026) || (y === 2026 && m < 12) || (y === 2028 && (m > 1 || day >= 5));
       if (isFree) {
         return { iso, y, m, day, dow, shiftCol, type: 'free', isHoliday: false, isLocked: false, isFree: true, note: 'วันนอกใบปฏิทินปี 2027 (แตะเลือก OT เองได้)', shiftA: dow === 0 ? 'OFF' : (shiftCol === 'A' ? 'DAY' : 'NIGHT') };
       }
@@ -6710,7 +6716,7 @@
     }
 
     function findBridgeLeaveOpportunities() {
-      const start = Date.UTC(2027, 0, 1);
+      const start = Date.UTC(2026, 11, 21);
       const end = Date.UTC(2028, 0, 4);
       const days = [];
       for (let t = start; t <= end; t += MS_PER_DAY) {
@@ -7012,8 +7018,9 @@
         lines.push('END:VEVENT');
       }
 
-      // 1. Weekly shift blocks (Mon-Sat) covering full 2027
-      let t = Date.UTC(2027, 0, 1);
+      // 1. Weekly shift blocks (Mon-Sat) covering verified Dec 21, 2026 – Jan 4, 2028
+      const verifiedStart = Date.UTC(2026, 11, 21);
+      let t = verifiedStart;
       const end2027 = Date.UTC(2028, 0, 4);
       while (t <= end2027) {
         const dow = new Date(t).getUTCDay();
@@ -7042,7 +7049,7 @@
       for (let ms = spanStart; ms <= spanEnd; ms += MS_PER_DAY) {
         const meta = getDayMeta(ms);
         const ds = toIcsDate(ms);
-        if (ms >= Date.UTC(2027, 0, 1) && ms <= end2027) {
+        if (ms >= verifiedStart && ms <= end2027) {
           if (meta.isLocked) {
             addEvent(`lock-${ds}`, ms, ms + MS_PER_DAY, meta.note, 'วันกิจกรรมบริษัท • ไม่มี OT');
           } else if (meta.type === 'trad' || meta.type === 'comp' || meta.type === 'extra') {
@@ -7653,7 +7660,7 @@
       ctx.font = `600 24px ${font}`;
       ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
       ctx.textAlign = 'center';
-      ctx.fillText(hideMoney ? 'Salary Planner 2027 • Privacy Masked • Offline Card' : 'Salary Planner 2027 • v28 Offline Card', W / 2, 1368);
+      ctx.fillText(hideMoney ? 'Salary Planner 2027 • Privacy Masked • Offline Card' : 'Salary Planner 2027 • v29 Offline Card', W / 2, 1368);
       ctx.textAlign = 'left';
     }
 
