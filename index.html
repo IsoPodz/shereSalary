@@ -5185,7 +5185,7 @@
       100% { opacity: 0; }
     }
 
-    /* Dedicated Benefit Card (Diligence + Food) */
+    /* Dedicated Benefit Card (Diligence + Shift + Food) */
     .benefit-live-card {
       display: block;
     }
@@ -5200,19 +5200,19 @@
       padding-top: 10px;
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
     }
     .benefit-tile {
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
+      text-align: center;
       gap: 3px;
-      padding: 10px 11px;
-      border-radius: 14px;
+      padding: 9px 7px;
+      border-radius: 13px;
       background: var(--surface-soft);
       border: 1px solid var(--border);
-      text-align: left;
       min-width: 0;
       width: 100%;
       color: var(--text);
@@ -5229,32 +5229,41 @@
       background: linear-gradient(135deg, rgba(225, 29, 72, 0.12), rgba(225, 29, 72, 0.03));
       border-color: rgba(225, 29, 72, 0.34);
     }
+    .benefit-tile.tile-shift {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(139, 92, 246, 0.03));
+      border-color: rgba(139, 92, 246, 0.30);
+    }
     .benefit-tile.tile-food {
       background: linear-gradient(135deg, rgba(249, 115, 22, 0.12), rgba(249, 115, 22, 0.03));
       border-color: rgba(249, 115, 22, 0.30);
     }
-    .benefit-tile .bt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      width: 100%;
-    }
     .benefit-tile .bt-lbl {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--text-secondary);
       white-space: nowrap;
     }
+    .benefit-tile .bt-val {
+      font-size: clamp(0.84rem, 3.6vw, 1.02rem);
+      font-weight: 800;
+      line-height: 1.18;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .benefit-tile.tile-dil.is-lost .bt-val {
+      color: var(--danger);
+    }
     .benefit-tile .bt-badge {
-      font-size: 0.62rem;
+      font-size: 0.59rem;
       font-weight: 800;
       padding: 1.5px 6px;
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.07);
       color: var(--text-secondary);
       white-space: nowrap;
-      flex-shrink: 0;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     html[data-theme-mode="dark"] .benefit-tile .bt-badge {
       background: rgba(255, 255, 255, 0.10);
@@ -5273,6 +5282,13 @@
     html[data-theme-mode="dark"] .benefit-tile.tile-dil.is-lost .bt-badge {
       color: #fda4af;
     }
+    .benefit-tile.tile-shift .bt-badge {
+      background: rgba(139, 92, 246, 0.16);
+      color: #6d28d9;
+    }
+    html[data-theme-mode="dark"] .benefit-tile.tile-shift .bt-badge {
+      color: #c4b5fd;
+    }
     .benefit-tile.tile-food .bt-badge {
       background: rgba(249, 115, 22, 0.16);
       color: #c2410c;
@@ -5280,23 +5296,26 @@
     html[data-theme-mode="dark"] .benefit-tile.tile-food .bt-badge {
       color: #fdba74;
     }
-    .benefit-tile .bt-val {
-      font-size: 1.08rem;
-      font-weight: 800;
-      line-height: 1.2;
-      color: var(--text);
-    }
-    .benefit-tile.tile-dil.is-lost .bt-val {
-      color: var(--danger);
-    }
     .benefit-tile .bt-sub {
-      font-size: 0.68rem;
+      font-size: 0.63rem;
       font-weight: 600;
       color: var(--muted);
-      line-height: 1.25;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .benefit-tile.tile-dil.is-lost .bt-sub {
       color: var(--danger);
+    }
+    @media (max-width: 350px) {
+      .benefit-split-grid {
+        gap: 5px;
+      }
+      .benefit-tile {
+        padding: 8px 5px;
+      }
     }
 
     /* Global FX Levels (lite / off) */
@@ -5365,8 +5384,133 @@
       display: none !important;
     }
 
+    /* Update Notification Bell & Popover */
+    #updateBellBtn {
+      overflow: visible;
+    }
+    #updateBellBtn[hidden] {
+      display: none !important;
+    }
+    #updateBellBtn.is-unread {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.58);
+      color: var(--amber);
+    }
+    #updateBellBtn .bell-svg {
+      transform-origin: 50% 14%;
+      will-change: transform;
+    }
+    #updateBellBtn.is-unread .bell-svg {
+      animation: bellRingPause 3.6s ease-in-out infinite;
+    }
+    @keyframes bellRingPause {
+      0% { transform: rotate(0deg); }
+      4% { transform: rotate(18deg); }
+      8% { transform: rotate(-16deg); }
+      12% { transform: rotate(13deg); }
+      16% { transform: rotate(-10deg); }
+      20% { transform: rotate(6deg); }
+      24% { transform: rotate(-3deg); }
+      28%, 100% { transform: rotate(0deg); }
+    }
+    .bell-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #ef4444;
+      box-shadow: 0 0 0 2px var(--surface);
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #updateBellBtn.is-unread .bell-dot {
+      opacity: 1;
+      transform: scale(1);
+    }
+    html[data-fx="full"] #updateBellBtn.is-unread .bell-dot::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 999px;
+      border: 1.5px solid #ef4444;
+      opacity: 0;
+      pointer-events: none;
+      animation: bellDotPing 3.6s ease-out infinite;
+    }
+    @keyframes bellDotPing {
+      0% { opacity: 0.85; transform: scale(1); }
+      26% { opacity: 0; transform: scale(2.4); }
+      100% { opacity: 0; transform: scale(2.4); }
+    }
+    html[data-fx="off"] #updateBellBtn .bell-svg,
+    html[data-fx="off"] .bell-dot::after {
+      animation: none !important;
+      transform: none !important;
+    }
+    @media (max-width: 400px) {
+      html.has-update-bell .header-actions { gap: 3px; }
+      html.has-update-bell .header-actions .theme-btn { width: 30px; height: 30px; }
+      html.has-update-bell .header-actions .theme-btn svg { width: 15px; height: 15px; }
+      html.has-update-bell .brand-title h1 { font-size: 0.90rem; }
+    }
+    .update-popover {
+      width: min(304px, calc(100vw - 24px));
+    }
+    .up-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+    .up-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .up-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .up-sub {
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .up-list {
+      margin: 9px 0 11px;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+    .up-list li::marker {
+      color: var(--accent);
+    }
+    .up-ack-btn {
+      width: 100%;
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
+      #updateBellBtn .bell-svg,
+      .bell-dot::after {
+        animation: none !important;
+        transform: none !important;
+      }
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-delay: 0ms !important;
@@ -5433,6 +5577,13 @@
           </button>
         </div>
         <div class="header-actions">
+          <button class="theme-btn bell-btn" id="updateBellBtn" type="button" hidden aria-label="มีอัปเดตใหม่" aria-haspopup="dialog" aria-expanded="false" aria-controls="updatePopover" title="มีอัปเดตใหม่">
+            <svg class="bell-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+            <span class="bell-dot" aria-hidden="true"></span>
+          </button>
           <button class="theme-btn" id="privacyToggleBtn" type="button" aria-label="ซ่อนหรือแสดงตัวเลขเงิน" aria-pressed="false" title="ซ่อน/แสดงตัวเลขเงิน">
             <svg id="privacyIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="3" y1="3" x2="21" y2="21"/></svg>
           </button>
@@ -5575,7 +5726,7 @@
           <section class="card accordion benefit-live-card" id="calBenefitCard" data-zone="benefit">
             <button class="accordion-header" id="benefitToggleBtn" type="button" aria-expanded="false" aria-controls="benefitAccordionBody">
               <div class="acc-title-wrap">
-                <span class="acc-title">เบี้ยขยัน &amp; ค่าอาหาร</span>
+                <span class="acc-title">เบี้ยขยัน • ค่ากะ • ค่าอาหาร</span>
                 <span class="acc-sub">แตะเพื่อแก้เฉพาะรอบเดือนนี้</span>
               </div>
               <div class="benefit-head-right">
@@ -5588,19 +5739,21 @@
 
             <div class="benefit-split-grid">
               <button type="button" class="benefit-tile tile-dil" id="calDilTile" aria-label="แก้ไขเบี้ยขยันเดือนนี้">
-                <span class="bt-top">
-                  <span class="bt-lbl">เบี้ยขยัน</span>
-                  <span class="bt-badge tabular" id="calDilBadge">อัตโนมัติ</span>
-                </span>
+                <span class="bt-lbl">เบี้ยขยัน</span>
                 <span class="bt-val tabular money-sensitive" id="calDilVal">0 ฿</span>
+                <span class="bt-badge tabular" id="calDilBadge">อัตโนมัติ</span>
                 <span class="bt-sub" id="calDilSub">-</span>
               </button>
+              <button type="button" class="benefit-tile tile-shift" id="calShiftTile" aria-label="แก้ไขค่ากะเดือนนี้">
+                <span class="bt-lbl">ค่ากะ</span>
+                <span class="bt-val tabular money-sensitive" id="calShiftVal">0 ฿</span>
+                <span class="bt-badge tabular" id="calShiftBadge">อัตโนมัติ</span>
+                <span class="bt-sub" id="calShiftSub">-</span>
+              </button>
               <button type="button" class="benefit-tile tile-food" id="calFoodTile" aria-label="แก้ไขค่าอาหารเดือนนี้">
-                <span class="bt-top">
-                  <span class="bt-lbl">ค่าอาหาร</span>
-                  <span class="bt-badge tabular" id="calFoodBadge">อัตโนมัติ</span>
-                </span>
+                <span class="bt-lbl">ค่าอาหาร</span>
                 <span class="bt-val tabular money-sensitive" id="calFoodVal">0 ฿</span>
+                <span class="bt-badge tabular" id="calFoodBadge">อัตโนมัติ</span>
                 <span class="bt-sub" id="calFoodSub">-</span>
               </button>
             </div>
@@ -5609,7 +5762,7 @@
               <div class="accordion-inner">
                 <div class="slip-section">
                   <div class="section-mini-title">
-                    <span>ปรับเบี้ยขยัน &amp; ค่าอาหารเฉพาะเดือนนี้</span>
+                    <span>ปรับเบี้ยขยัน ค่ากะ &amp; ค่าอาหารเฉพาะเดือนนี้</span>
                     <button class="preset-chip" id="resetBenefitOverrideBtn" type="button">รีเซ็ตค่าเริ่มต้น</button>
                   </div>
                   <div class="form-grid">
@@ -5623,6 +5776,17 @@
                         <button type="button" class="preset-chip" data-val="1000">1,000</button>
                       </div>
                       <div class="diligence-loss-banner" id="diligenceLossNote" style="display:none;"></div>
+                    </div>
+
+                    <div class="field full">
+                      <label for="m_shiftAllow">ค่ากะ <span class="field-override-tag" id="ov_shiftAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
+                      <div class="input-wrap"><input id="m_shiftAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                      <div class="chip-row" id="shiftChips">
+                        <button type="button" class="preset-chip" data-val="0">0 (ไม่เข้ากะ)</button>
+                        <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                        <button type="button" class="preset-chip" data-val="1100">1,100</button>
+                      </div>
+                      <div class="diligence-loss-banner ok" id="shiftAutoNote" style="display:none;"></div>
                     </div>
 
                     <div class="field full">
@@ -5700,16 +5864,6 @@
                   <div class="field">
                     <label for="m_housingAllow">ค่าเช่าบ้าน <span class="field-override-tag" id="ov_housingAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
                     <div class="input-wrap"><input id="m_housingAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
-                  </div>
-
-                  <div class="field full">
-                    <label for="m_shiftAllow">ค่ากะ (กรอกเองได้) <span class="field-override-tag" id="ov_shiftAllow" style="display:none;">แก้เฉพาะเดือน</span></label>
-                    <div class="input-wrap"><input id="m_shiftAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
-                    <div class="chip-row" id="shiftChips">
-                      <button type="button" class="preset-chip" data-val="0">0 (ไม่เข้ากะ)</button>
-                      <button type="button" class="preset-chip" data-val="1000">1,000</button>
-                      <button type="button" class="preset-chip" data-val="1100">1,100</button>
-                    </div>
                   </div>
 
                   <div class="field">
@@ -5962,15 +6116,6 @@
               <label for="d_housingAllow">ค่าเช่าบ้าน</label>
               <div class="input-wrap"><input id="d_housingAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
             </div>
-            <div class="field full">
-              <label for="d_shiftAllow">ค่ากะ (ค่าเริ่มต้น — แก้แยกทีหลังได้)</label>
-              <div class="input-wrap"><input id="d_shiftAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
-              <div class="chip-row" id="defShiftChips">
-                <button type="button" class="preset-chip" data-val="0">0</button>
-                <button type="button" class="preset-chip" data-val="1000">1,000</button>
-                <button type="button" class="preset-chip" data-val="1100">1,100</button>
-              </div>
-            </div>
             <div class="field">
               <label for="d_tax">ภาษี</label>
               <div class="input-wrap"><input id="d_tax" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
@@ -5988,8 +6133,8 @@
 
         <section class="card" id="settingsBenefitCard" data-zone="benefit">
           <div class="cal-header-row" style="margin-bottom:8px;">
-            <span class="cal-title">ตั้งค่าเบี้ยขยัน &amp; ค่าอาหาร</span>
-            <span class="cutoff-chip" id="settingsBenefitBadge">อัตโนมัติทั้งคู่</span>
+            <span class="cal-title">ตั้งค่าเบี้ยขยัน • ค่ากะ • ค่าอาหาร</span>
+            <span class="cutoff-chip" id="settingsBenefitBadge">อัตโนมัติครบ 3 รายการ</span>
           </div>
           <div class="form-grid">
             <div class="field full" id="settingsDiligenceField">
@@ -6046,6 +6191,39 @@
                   <label for="d_foodAllow">ค่าอาหาร (ค่าเริ่มต้น)</label>
                   <div class="input-wrap"><input id="d_foodAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
                   <div class="acc-sub" style="margin-top:4px;">ใช้ยอดค่าอาหารเท่ากันทุกเดือน (ไม่เปลี่ยนตามวัน OT หรือวันลา)</div>
+                </div>
+              </div>
+            </div>
+            <div class="field full" id="settingsShiftField">
+              <div class="settings-divider" style="margin:2px 0 8px;"></div>
+              <label id="shiftModeLabel">ค่ากะ</label>
+              <div class="dil-mode-segment" id="shiftModeSegment" role="group" aria-labelledby="shiftModeLabel">
+                <button type="button" class="dil-mode-btn active" data-shift-mode="auto" aria-pressed="true">อัตโนมัติ (ตามวันกะดึก)</button>
+                <button type="button" class="dil-mode-btn" data-shift-mode="fixed" aria-pressed="false">กำหนดคงที่</button>
+              </div>
+              <div class="goal-settings-body" id="settingsAutoShiftBody">
+                <div class="field full">
+                  <label for="d_shiftRatePerDay">เรทค่ากะต่อวัน (เฉพาะวันทำงานกะดึก)</label>
+                  <div class="input-wrap"><input id="d_shiftRatePerDay" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 100" /><span class="input-suffix">฿/วัน</span></div>
+                  <div class="chip-row" id="defShiftRateChips">
+                    <button type="button" class="preset-chip" data-val="80">80</button>
+                    <button type="button" class="preset-chip" data-val="100">100</button>
+                    <button type="button" class="preset-chip" data-val="110">110</button>
+                    <button type="button" class="preset-chip" data-val="120">120</button>
+                  </div>
+                  <div class="acc-sub" id="autoShiftPreviewNote" style="margin-top:4px;">คิดเฉพาะวันทำงานกะดึกปกติ (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)</div>
+                </div>
+              </div>
+              <div class="goal-settings-body" id="settingsShiftManualBody" style="display:none;">
+                <div class="field full">
+                  <label for="d_shiftAllow">ค่ากะ (ค่าเริ่มต้น — แก้แยกทีหลังได้)</label>
+                  <div class="input-wrap"><input id="d_shiftAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" /><span class="input-suffix">฿</span></div>
+                  <div class="chip-row" id="defShiftChips">
+                    <button type="button" class="preset-chip" data-val="0">0</button>
+                    <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                    <button type="button" class="preset-chip" data-val="1100">1,100</button>
+                  </div>
+                  <div class="acc-sub" style="margin-top:4px;">ใช้ยอดค่ากะเท่ากันทุกเดือน (ไม่เปลี่ยนตามวันกะดึกหรือวันลา)</div>
                 </div>
               </div>
             </div>
@@ -6230,7 +6408,7 @@
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
           <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
-            Salary Planner 2027 • v37
+            Salary Planner 2027 • v40
           </div>
         </section>
       </div>
@@ -6326,6 +6504,18 @@
     </div>
   </div>
 
+  <!-- ==================== UPDATE NOTIFICATION POPOVER ==================== -->
+  <div class="theme-popover update-popover" id="updatePopover" role="dialog" aria-label="รายละเอียดอัปเดตใหม่" aria-hidden="true">
+    <div class="up-head">
+      <div class="up-title-group">
+        <span class="up-title" id="updatePopTitle">มีอัปเดตใหม่</span>
+        <span class="up-sub" id="updatePopSub">เว็บอัปเดตเป็นเวอร์ชันล่าสุดให้อัตโนมัติแล้ว</span>
+      </div>
+    </div>
+    <ul class="up-list" id="updatePopList"></ul>
+    <button type="button" class="btn btn-emerald btn-sm up-ack-btn" id="updateAckBtn">รับทราบ</button>
+  </div>
+
   <!-- ==================== TOAST ==================== -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -6339,6 +6529,18 @@
        1. CONSTANTS & VERIFIED 2027 CALENDAR DATASET (ABT.058/2569)
        ============================================================ */
     const STORAGE_KEY = 'salary_2027_share_v1';
+    const APP_VERSION = 'v40';
+    const UPDATE_NOTICE_ID = '';
+    const APP_UPDATE_INFO = {
+      title: 'มีอัปเดตใหม่',
+      subtitle: 'เว็บอัปเดตเป็นเวอร์ชันล่าสุดให้อัตโนมัติแล้ว',
+      items: [
+        'คิดค่ากะอัตโนมัติตามวันทำงานกะดึก (ไม่นับวันหยุดและวันลา)',
+        'รวมเบี้ยขยัน ค่าอาหาร และค่ากะไว้ในการ์ดเดียว กางแก้เฉพาะเดือนได้ทันที',
+        'ปรับปรุงความลื่นและสีไฮไลต์แต่ละโซนการ์ด'
+      ]
+    };
+    let forceBellPreview = false;
     const SSO_LOCKED = 875;
     const FOOD_BASE_PER_DAY = 40;
     const FOOD_OT_PER_DAY = 30;
@@ -6566,7 +6768,9 @@
       autoDiligenceEnabled: true,
       autoDiligenceStartMonth: '2027-01',
       autoDiligenceStartAmount: 1000,
-      autoFoodEnabled: true
+      autoFoodEnabled: true,
+      autoShiftEnabled: true,
+      shiftRatePerDay: 0
     };
 
     /* ============================================================
@@ -6956,7 +7160,7 @@
       const cfg = getEffectiveMonthConfig(st, cycle.id);
       const myShift = st.defaults.myShift === 'B' ? 'B' : 'A';
       const days = getCycleDays(cycle);
-      let workOtDays = 0, holOtDays = 0, dayShiftDays = 0, nightShiftDays = 0;
+      let workOtDays = 0, holOtDays = 0, dayShiftDays = 0, nightShiftDays = 0, shiftAutoDays = 0;
       let foodWorkBaseDays = 0, foodHolBaseDays = 0, foodOtDays = 0;
       const leaveCounts = Object.fromEntries(LEAVE_TYPES.map(lv => [lv.id, 0]));
       let totalLeaveDays = 0, attendanceIssueDays = 0, diligenceLossDays = 0, attendanceLossDays = 0, holidayAttSafeDays = 0;
@@ -6986,7 +7190,10 @@
         if (d.isLocked) dayShiftDays++;
         else if (d.dow !== 0 && !d.isHoliday) {
           if (d.shiftCol === myShift) dayShiftDays++;
-          else nightShiftDays++;
+          else {
+            nightShiftDays++;
+            if (!isLeaveAbsent) shiftAutoDays++;
+          }
         }
       }
 
@@ -7032,7 +7239,24 @@
         otDays: foodOtDays,
         effective: effectiveFood
       };
-      const totalIncome = cfg.baseSalary + cfg.positionAllow + cfg.housingAllow + effectiveFood + cfg.shiftAllow + effectiveDiligence + totalOtMoney;
+      const autoShiftEnabled = Boolean(st && st.defaults && st.defaults.autoShiftEnabled);
+      const shiftRatePerDay = Math.max(0, Number(st && st.defaults && st.defaults.shiftRatePerDay) || 0);
+      const autoShiftTotal = shiftAutoDays * shiftRatePerDay;
+      const hasShiftOverride = Boolean(ovCycle && ovCycle.shiftAllow !== undefined && ovCycle.shiftAllow !== null && ovCycle.shiftAllow !== '');
+      const shiftOverrideVal = hasShiftOverride ? Math.max(0, Number(ovCycle.shiftAllow) || 0) : null;
+      const effectiveShift = autoShiftEnabled
+        ? (hasShiftOverride ? shiftOverrideVal : autoShiftTotal)
+        : cfg.shiftAllow;
+      const autoShiftInfo = {
+        active: autoShiftEnabled,
+        hasOverride: hasShiftOverride,
+        overrideVal: shiftOverrideVal,
+        rate: shiftRatePerDay,
+        workNightDays: shiftAutoDays,
+        autoTotal: autoShiftTotal,
+        effective: effectiveShift
+      };
+      const totalIncome = cfg.baseSalary + cfg.positionAllow + cfg.housingAllow + effectiveFood + effectiveShift + effectiveDiligence + totalOtMoney;
       const totalDeduct = cfg.tax + SSO_LOCKED + cfg.pvd;
       const netSalary = totalIncome - totalDeduct;
 
@@ -7042,12 +7266,14 @@
       const isUnconfigured = cfg.baseSalary <= 0;
       const isAutoManagedDil = Boolean(autoDiligenceInfo && (autoDiligenceInfo.active || autoDiligenceInfo.beforeStart));
       const manualFoodForFresh = autoFoodEnabled ? (hasFoodOverride ? effectiveFood : 0) : effectiveFood;
-      const manualIncome = cfg.baseSalary + cfg.positionAllow + cfg.housingAllow + manualFoodForFresh + cfg.shiftAllow
+      const manualShiftForFresh = autoShiftEnabled ? (hasShiftOverride ? effectiveShift : 0) : effectiveShift;
+      const manualIncome = cfg.baseSalary + cfg.positionAllow + cfg.housingAllow + manualFoodForFresh + manualShiftForFresh
         + (isAutoManagedDil ? (autoDiligenceInfo.hasOverride ? effectiveDiligence : 0) : effectiveDiligence);
       const hasEnteredIncome = manualIncome > 0;
       const isFreshBlank = isUnconfigured && !hasEnteredIncome;
       const displayDiligence = isFreshBlank ? 0 : effectiveDiligence;
       const displayFood = isFreshBlank ? 0 : effectiveFood;
+      const displayShift = isFreshBlank ? 0 : effectiveShift;
       const displayIncome = isFreshBlank ? 0 : totalIncome;
       const displayDeduct = isFreshBlank ? 0 : totalDeduct;
       const displayNet = isFreshBlank ? 0 : netSalary;
@@ -7055,8 +7281,8 @@
 
       return {
         cycle, days, cfg, myShift, isUnconfigured, hasEnteredIncome,
-        displayDiligence, displayFood, displayIncome, displayDeduct, displayNet, displayTotalWithBonus,
-        workOtDays, holOtDays, dayShiftDays, nightShiftDays,
+        displayDiligence, displayFood, displayShift, displayIncome, displayDeduct, displayNet, displayTotalWithBonus,
+        workOtDays, holOtDays, dayShiftDays, nightShiftDays, shiftAutoDays, effectiveShift, autoShiftInfo,
         foodWorkBaseDays, foodHolBaseDays, foodBaseDays, foodOtDays, effectiveFood, autoFoodInfo,
         dailyRate, ot1PerDay, ot15PerDay, ot3PerDay,
         ot1Hours, ot15Hours, ot3Hours, totalOtHours,
@@ -7078,6 +7304,7 @@
         navStyle: 'B',
         privacyMode: false,
         fxLevel: 'full',
+        lastSeenUpdateVer: '',
         lastEditedCycleId: null,
         lastViewedCycleId: null,
         defaults: { ...DEFAULT_CONFIG },
@@ -7112,6 +7339,11 @@
       const autoFoodEnabled = hasExplicitAutoFood
         ? pd.autoFoodEnabled
         : (hasLegacyManualFood ? false : DEFAULT_CONFIG.autoFoodEnabled);
+      const hasExplicitAutoShift = typeof pd.autoShiftEnabled === 'boolean';
+      const hasLegacyManualShift = Object.prototype.hasOwnProperty.call(pd, 'shiftAllow') && safeNonNegNum(pd.shiftAllow, 0) > 0;
+      const autoShiftEnabled = hasExplicitAutoShift
+        ? pd.autoShiftEnabled
+        : (hasLegacyManualShift ? false : DEFAULT_CONFIG.autoShiftEnabled);
 
       const cleanDefaults = {
         ...DEFAULT_CONFIG,
@@ -7126,7 +7358,9 @@
         autoDiligenceEnabled: autoDilEnabled,
         autoDiligenceStartMonth: (typeof pd.autoDiligenceStartMonth === 'string' && validCoreIds.includes(pd.autoDiligenceStartMonth)) ? pd.autoDiligenceStartMonth : DEFAULT_CONFIG.autoDiligenceStartMonth,
         autoDiligenceStartAmount: [400, 700, 1000].includes(Number(pd.autoDiligenceStartAmount)) ? Number(pd.autoDiligenceStartAmount) : DEFAULT_CONFIG.autoDiligenceStartAmount,
-        autoFoodEnabled: autoFoodEnabled
+        autoFoodEnabled: autoFoodEnabled,
+        autoShiftEnabled: autoShiftEnabled,
+        shiftRatePerDay: safeNonNegNum(pd.shiftRatePerDay, DEFAULT_CONFIG.shiftRatePerDay)
       };
       for (const k of EDITABLE_KEYS) {
         cleanDefaults[k] = safeNonNegNum(pd[k], DEFAULT_CONFIG[k]);
@@ -7188,6 +7422,7 @@
         navStyle: normalizeNavStyle(parsed.navStyle),
         privacyMode: Boolean(parsed.privacyMode),
         fxLevel: normalizeFxLevel(parsed.fxLevel),
+        lastSeenUpdateVer: (typeof parsed.lastSeenUpdateVer === 'string') ? parsed.lastSeenUpdateVer : '',
         lastEditedCycleId: (typeof parsed.lastEditedCycleId === 'string' && validAllIds.has(parsed.lastEditedCycleId)) ? parsed.lastEditedCycleId : null,
         lastViewedCycleId: (typeof parsed.lastViewedCycleId === 'string' && validAllIds.has(parsed.lastViewedCycleId)) ? parsed.lastViewedCycleId : null,
         defaults: cleanDefaults,
@@ -7283,6 +7518,7 @@
       if (qs === 'classic' || qs === 'B' || qs === 'C') state.navStyle = qs;
       const qfx = params.get('fx');
       if (qfx === 'full' || qfx === 'lite' || qfx === 'off') state.fxLevel = qfx;
+      if (params.get('bell') === '1') forceBellPreview = true;
       const qm = params.get('month');
       if (qm) {
         const idx = CYCLES.findIndex(c => c.id === qm);
@@ -8358,7 +8594,8 @@
         const baseP = Math.max(0, sum.cfg.baseSalary);
         const dispDil = (sum.displayDiligence !== undefined) ? sum.displayDiligence : sum.effectiveDiligence;
         const dispFood = (sum.displayFood !== undefined) ? sum.displayFood : sum.effectiveFood;
-        const allowP = Math.max(0, sum.cfg.positionAllow + sum.cfg.housingAllow + dispFood + sum.cfg.shiftAllow + dispDil);
+        const dispShift = (sum.displayShift !== undefined) ? sum.displayShift : sum.effectiveShift;
+        const allowP = Math.max(0, sum.cfg.positionAllow + sum.cfg.housingAllow + dispFood + dispShift + dispDil);
         const otP = Math.max(0, sum.totalOtMoney);
         const bonP = Math.max(0, sum.midYearBonus + sum.yearEndBonus);
         const totBar = Math.max(1, baseP + allowP + otP + bonP);
@@ -8479,7 +8716,8 @@
           const b = Math.max(0, s.cfg.baseSalary);
           const sDil = (s.displayDiligence !== undefined) ? s.displayDiligence : s.effectiveDiligence;
           const sFood = (s.displayFood !== undefined) ? s.displayFood : s.effectiveFood;
-          const al = Math.max(0, s.cfg.positionAllow + s.cfg.housingAllow + sFood + s.cfg.shiftAllow + sDil);
+          const sShift = (s.displayShift !== undefined) ? s.displayShift : s.effectiveShift;
+          const al = Math.max(0, s.cfg.positionAllow + s.cfg.housingAllow + sFood + sShift + sDil);
           const ot = Math.max(0, s.totalOtMoney);
           const bo = Math.max(0, s.midYearBonus + s.yearEndBonus);
           const tot = b + al + ot + bo;
@@ -8521,7 +8759,7 @@
       ctx.font = `600 24px ${font}`;
       ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
       ctx.textAlign = 'center';
-      ctx.fillText(hideMoney ? 'Calendar 2027 • Privacy Masked • Offline Card' : 'Calendar 2027 • v37 Offline Card', W / 2, 1368);
+      ctx.fillText(hideMoney ? 'Calendar 2027 • Privacy Masked • Offline Card' : 'Calendar 2027 • v40 Offline Card', W / 2, 1368);
       ctx.textAlign = 'left';
     }
 
@@ -8595,12 +8833,36 @@
       const afManBody = document.getElementById('settingsFoodManualBody');
       if (afBody) afBody.style.display = afOn ? 'block' : 'none';
       if (afManBody) afManBody.style.display = afOn ? 'none' : 'block';
+      const asOn = Boolean(state.defaults.autoShiftEnabled);
+      document.querySelectorAll('#shiftModeSegment .dil-mode-btn').forEach(btn => {
+        const on = (btn.dataset.shiftMode === 'auto') === asOn;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const asBody = document.getElementById('settingsAutoShiftBody');
+      const asManBody = document.getElementById('settingsShiftManualBody');
+      if (asBody) asBody.style.display = asOn ? 'block' : 'none';
+      if (asManBody) asManBody.style.display = asOn ? 'none' : 'block';
+      const srInp = document.getElementById('d_shiftRatePerDay');
+      const shiftRate = Math.max(0, Number(state.defaults.shiftRatePerDay) || 0);
+      if (srInp && document.activeElement !== srInp) {
+        srInp.value = shiftRate > 0 ? shiftRate : '';
+      }
+      document.querySelectorAll('#defShiftRateChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === shiftRate);
+      });
+      const asNote = document.getElementById('autoShiftPreviewNote');
+      if (asNote) {
+        asNote.textContent = shiftRate > 0
+          ? `คิดเฉพาะวันทำงานกะดึกปกติ วันละ ${fmtMoney(shiftRate)} ฿ (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)`
+          : 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุดและวันลาไม่นับ)';
+      }
       const benBadge = document.getElementById('settingsBenefitBadge');
       if (benBadge) {
-        if (adOn && afOn) benBadge.textContent = 'อัตโนมัติทั้งคู่';
-        else if (adOn) benBadge.textContent = 'ขยันอัตโนมัติ • อาหารคงที่';
-        else if (afOn) benBadge.textContent = 'ขยันคงที่ • อาหารอัตโนมัติ';
-        else benBadge.textContent = 'กำหนดคงที่';
+        const autoCnt = (adOn ? 1 : 0) + (afOn ? 1 : 0) + (asOn ? 1 : 0);
+        if (autoCnt === 3) benBadge.textContent = 'อัตโนมัติครบ 3 รายการ';
+        else if (autoCnt === 0) benBadge.textContent = 'กำหนดคงที่ทั้งหมด';
+        else benBadge.textContent = `อัตโนมัติ ${autoCnt}/3 รายการ`;
       }
       const adSel = document.getElementById('d_autoDilStartMonth');
       if (adSel) {
@@ -9093,8 +9355,9 @@
       const isFreshBlank = Boolean(sum.isUnconfigured && !sum.hasEnteredIncome);
       const dispDil = (sum.displayDiligence !== undefined) ? sum.displayDiligence : sum.effectiveDiligence;
       const dispFood = (sum.displayFood !== undefined) ? sum.displayFood : sum.effectiveFood;
+      const dispShift = (sum.displayShift !== undefined) ? sum.displayShift : sum.effectiveShift;
       const calBenTotal = document.getElementById('calBenefitTotalChip');
-      if (calBenTotal) calBenTotal.textContent = `รวม ${fmtSmartMoney(dispDil + dispFood)} ฿`;
+      if (calBenTotal) calBenTotal.textContent = `รวม ${fmtSmartMoney(dispDil + dispFood + dispShift)} ฿`;
       const calDilTile = document.getElementById('calDilTile');
       const calDilVal = document.getElementById('calDilVal');
       const calDilBadge = document.getElementById('calDilBadge');
@@ -9106,19 +9369,19 @@
         const hasDilOv = ov.diligenceAllow !== undefined && ov.diligenceAllow !== null && ov.diligenceAllow !== '';
         if (sum.lostDiligence) {
           calDilBadge.textContent = 'เสียสิทธิ์';
-          calDilSub.textContent = 'มีวันลา/สาย/ลืมสแกน';
+          calDilSub.textContent = 'ลา/สายเสียสิทธิ์';
         } else if (isFreshBlank) {
           calDilBadge.textContent = 'รอตั้งค่า';
-          calDilSub.textContent = 'ใส่ฐานเงินเดือนเพื่อเริ่มคำนวณ';
+          calDilSub.textContent = 'รอใส่ฐาน';
         } else if (ai && ai.active) {
           calDilBadge.textContent = ai.hasOverride ? 'แก้เดือนนี้' : `ขั้น ${ai.step}/3`;
-          calDilSub.textContent = ai.hasOverride ? 'กำหนดแยกเฉพาะเดือน' : (ai.step < 3 ? 'เดือนหน้าขยับขั้น' : 'ขั้นสูงสุดแล้ว');
+          calDilSub.textContent = ai.hasOverride ? 'แก้เฉพาะเดือน' : (ai.step < 3 ? 'เดือนหน้าขึ้นขั้น' : 'ขั้นสูงสุด');
         } else if (ai && ai.beforeStart) {
           calDilBadge.textContent = ai.hasOverride ? 'แก้เดือนนี้' : 'รอเริ่ม';
-          calDilSub.textContent = ai.hasOverride ? 'กำหนดแยกเฉพาะเดือน' : 'ยังไม่ถึงเดือนเริ่มนับ';
+          calDilSub.textContent = ai.hasOverride ? 'แก้เฉพาะเดือน' : 'ยังไม่เริ่มนับ';
         } else {
           calDilBadge.textContent = hasDilOv ? 'แก้เดือนนี้' : 'คงที่';
-          calDilSub.textContent = 'แตะเพื่อแก้เฉพาะเดือน';
+          calDilSub.textContent = 'แตะเพื่อแก้';
         }
       }
       const calFoodVal = document.getElementById('calFoodVal');
@@ -9130,16 +9393,40 @@
         const hasFoodOv = ov.foodAllow !== undefined && ov.foodAllow !== null && ov.foodAllow !== '';
         if (isFreshBlank) {
           calFoodBadge.textContent = 'รอตั้งค่า';
-          calFoodSub.textContent = 'ใส่ฐานเงินเดือนเพื่อเริ่มคำนวณ';
+          calFoodSub.textContent = 'รอใส่ฐาน';
         } else if (af && af.active && !af.hasOverride) {
           calFoodBadge.textContent = 'อัตโนมัติ';
-          calFoodSub.textContent = `8 ชม. ${af.baseDays} • OT ${af.otDays} วัน`;
+          calFoodSub.textContent = `${af.baseDays}ว.+OT ${af.otDays}`;
         } else if (af && af.active && af.hasOverride) {
           calFoodBadge.textContent = 'แก้เดือนนี้';
-          calFoodSub.innerHTML = `อัตโนมัติได้ <span class="money-sensitive">${fmtSmartMoney(af.autoTotal)} ฿</span>`;
+          calFoodSub.innerHTML = `ออโต้ <span class="money-sensitive">${fmtSmartMoney(af.autoTotal)} ฿</span>`;
         } else {
           calFoodBadge.textContent = hasFoodOv ? 'แก้เดือนนี้' : 'คงที่';
-          calFoodSub.textContent = 'แตะเพื่อแก้เฉพาะเดือน';
+          calFoodSub.textContent = 'แตะเพื่อแก้';
+        }
+      }
+      const calShiftVal = document.getElementById('calShiftVal');
+      const calShiftBadge = document.getElementById('calShiftBadge');
+      const calShiftSub = document.getElementById('calShiftSub');
+      if (calShiftVal) calShiftVal.textContent = `${fmtSmartMoney(dispShift)} ฿`;
+      if (calShiftBadge && calShiftSub) {
+        const asInfo = sum.autoShiftInfo;
+        const hasShiftOv = ov.shiftAllow !== undefined && ov.shiftAllow !== null && ov.shiftAllow !== '';
+        if (isFreshBlank) {
+          calShiftBadge.textContent = 'รอตั้งค่า';
+          calShiftSub.textContent = 'รอใส่ฐาน';
+        } else if (asInfo && asInfo.active && !asInfo.hasOverride && asInfo.rate <= 0) {
+          calShiftBadge.textContent = 'อัตโนมัติ';
+          calShiftSub.textContent = 'ตั้งเรทในตั้งค่า';
+        } else if (asInfo && asInfo.active && !asInfo.hasOverride) {
+          calShiftBadge.textContent = 'อัตโนมัติ';
+          calShiftSub.innerHTML = `ดึก ${asInfo.workNightDays}ว. × <span class="money-sensitive">${fmtMoney(asInfo.rate)}</span>`;
+        } else if (asInfo && asInfo.active && asInfo.hasOverride) {
+          calShiftBadge.textContent = 'แก้เดือนนี้';
+          calShiftSub.innerHTML = `ออโต้ <span class="money-sensitive">${fmtSmartMoney(asInfo.autoTotal)} ฿</span>`;
+        } else {
+          calShiftBadge.textContent = hasShiftOv ? 'แก้เดือนนี้' : 'คงที่';
+          calShiftSub.textContent = 'แตะเพื่อแก้';
         }
       }
 
@@ -9155,6 +9442,7 @@
           if (k === 'baseSalary' && sum.cfg[k] <= 0 && !hasOv) inp.value = '';
           else if (k === 'diligenceAllow') inp.value = (isFreshBlank && !hasOv) ? '' : displayDilInputVal;
           else if (k === 'foodAllow') inp.value = (isFreshBlank && !hasOv) ? '' : sum.effectiveFood;
+          else if (k === 'shiftAllow') inp.value = (isFreshBlank && !hasOv) ? '' : sum.effectiveShift;
           else inp.value = sum.cfg[k];
         }
         const tag = document.getElementById(`ov_${k}`);
@@ -9182,9 +9470,33 @@
         }
       }
 
+      const shiftNote = document.getElementById('shiftAutoNote');
+      if (shiftNote) {
+        const as = sum.autoShiftInfo;
+        if (isFreshBlank && as && as.active) {
+          shiftNote.style.display = 'block';
+          shiftNote.className = 'diligence-loss-banner ok';
+          shiftNote.textContent = 'รอใส่ฐานเงินเดือน (เมื่อตั้งค่าแล้วจะคำนวณค่ากะอัตโนมัติตามวันกะดึก)';
+        } else if (as && as.active && !as.hasOverride && as.rate <= 0) {
+          shiftNote.style.display = 'block';
+          shiftNote.className = 'diligence-loss-banner ok';
+          shiftNote.textContent = 'ค่ากะอัตโนมัติ: ยังไม่กรอกเรทค่ากะต่อวัน (ตั้งค่าได้ที่แท็บตั้งค่า)';
+        } else if (as && as.active && !as.hasOverride) {
+          shiftNote.style.display = 'block';
+          shiftNote.className = 'diligence-loss-banner ok';
+          shiftNote.innerHTML = `ค่ากะอัตโนมัติ: กะดึก ${as.workNightDays} วัน × ${ms(`${fmtMoney(as.rate)} ฿`)} = ${ms(`${fmtMoney(as.autoTotal)} ฿`)} (ไม่นับวันหยุดและวันลา)`;
+        } else if (as && as.active && as.hasOverride) {
+          shiftNote.style.display = 'block';
+          shiftNote.className = 'diligence-loss-banner ok';
+          shiftNote.innerHTML = `แก้เฉพาะเดือนนี้ ${ms(`${fmtMoney(as.overrideVal)} ฿`)} (คำนวณอัตโนมัติได้ ${ms(`${fmtMoney(as.autoTotal)} ฿`)} • ลบค่าออกเพื่อกลับใช้อัตโนมัติ)`;
+        } else {
+          shiftNote.style.display = 'none';
+        }
+      }
+
       // Update preset chip active highlights
       document.querySelectorAll('#shiftChips .preset-chip').forEach(ch => {
-        ch.classList.toggle('active', Number(ch.dataset.val) === Number(sum.cfg.shiftAllow));
+        ch.classList.toggle('active', !isFreshBlank && Number(ch.dataset.val) === Number(sum.effectiveShift));
       });
       document.querySelectorAll('#diligenceChips .preset-chip').forEach(ch => {
         ch.classList.toggle('active', !isFreshBlank && Number(ch.dataset.val) === Number(displayDilInputVal));
@@ -9366,7 +9678,7 @@
       const otHours = summaries.reduce((a, s) => a + s.totalOtHours, 0);
       const incomeTotal = summaries.reduce((a, s) => a + s.displayIncome, 0);
       const deductTotal = summaries.reduce((a, s) => a + s.displayDeduct, 0);
-      const shiftTotal = summaries.reduce((a, s) => a + s.cfg.shiftAllow, 0);
+      const shiftTotal = summaries.reduce((a, s) => a + (s.displayShift !== undefined ? s.displayShift : s.effectiveShift), 0);
 
       // Mid-year bonus uses effective base of midYearMonth
       const midCycle = coreCycles.find(c => c.id === state.defaults.midYearMonth) || coreCycles[5];
@@ -9468,7 +9780,7 @@
       const detailLine = document.getElementById('chartDetailLine');
       const partsList = summaries.map(s => {
         const basePart = Math.max(0, s.cfg.baseSalary);
-        const allowPart = Math.max(0, s.cfg.positionAllow + s.cfg.housingAllow + s.displayFood + s.cfg.shiftAllow + s.displayDiligence);
+        const allowPart = Math.max(0, s.cfg.positionAllow + s.cfg.housingAllow + s.displayFood + (s.displayShift !== undefined ? s.displayShift : s.effectiveShift) + s.displayDiligence);
         const otPart = Math.max(0, s.totalOtMoney);
         const bonusPart = Math.max(0, s.midYearBonus + s.yearEndBonus);
         return { basePart, allowPart, otPart, bonusPart, gross: basePart + allowPart + otPart + bonusPart };
@@ -9928,7 +10240,17 @@
         const c9Note = (afX && afX.hasOverride) ? 'แก้เฉพาะเดือน' : 'กำหนดคงที่';
         rows.push(`<row r="9">${cellStr('A9', 'ค่าอาหาร', 0)}${cellNum('B9', sum.effectiveFood, 3)}${cellStr('C9', c9Note, 0)}${cellStr('D9', 'กองทุนสำรองฯ (PVD)', 0)}${cellNum('E9', sum.cfg.pvd, 3)}</row>`);
       }
-      rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellNum('B10', sum.cfg.shiftAllow, 3)}${cellStr('C10', 'กรอกเองได้', 0)}</row>`);
+      const asX = sum.autoShiftInfo;
+      if (asX && asX.active && !asX.hasOverride) {
+        const nightAbsentExpr = LEAVE_TYPES.filter(lv => lv.blocksOt).map(lv => (
+          `COUNTIFS(C22:C${lastDayRow},"กะดึก",H22:H${lastDayRow},"${lv.name}")`
+        )).join('+');
+        const b10Formula = `(COUNTIF(C22:C${lastDayRow},"กะดึก")-(${nightAbsentExpr}))*${asX.rate}`;
+        rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellFormula('B10', b10Formula, sum.effectiveShift, 3)}${cellStr('C10', `อัตโนมัติ (กะดึก×${asX.rate} ฿ • ไม่นับหยุด/ลา)`, 0)}</row>`);
+      } else {
+        const c10Note = (asX && asX.hasOverride) ? 'แก้เฉพาะเดือน' : 'กำหนดคงที่';
+        rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellNum('B10', sum.effectiveShift, 3)}${cellStr('C10', c10Note, 0)}</row>`);
+      }
       const lossExpr = LEAVE_TYPES.filter(lv => lv.losesDiligence).map(lv => (
         lv.group === 'attendance'
           ? `COUNTIFS(H22:H${lastDayRow},"${lv.name}",F22:F${lastDayRow},0)`
@@ -10022,11 +10344,11 @@
       sums.forEach((s, idx) => {
         const r = 4 + idx;
         const sh = s.cycle.sheetName;
-        rows.push(`<row r="${r}">${cellStr(`A${r}`, s.cycle.fullLabel, 0)}${cellStr(`B${r}`, s.cycle.rangeLabel, 0)}${cellFormula(`C${r}`, `${sh}!B5`, s.cfg.baseSalary, 3)}${cellFormula(`D${r}`, `${sh}!B10`, s.cfg.shiftAllow, 3)}${cellFormula(`E${r}`, `${sh}!C15`, s.totalOtHours, 4)}${cellFormula(`F${r}`, `SUM(${sh}!B12:B14)`, s.totalOtMoney, 3)}${cellFormula(`G${r}`, `${sh}!B16`, s.totalIncome, 3)}${cellFormula(`H${r}`, `${sh}!B17`, s.totalDeduct, 3)}${cellFormula(`I${r}`, `${sh}!B18`, s.netSalary, 6)}</row>`);
+        rows.push(`<row r="${r}">${cellStr(`A${r}`, s.cycle.fullLabel, 0)}${cellStr(`B${r}`, s.cycle.rangeLabel, 0)}${cellFormula(`C${r}`, `${sh}!B5`, s.cfg.baseSalary, 3)}${cellFormula(`D${r}`, `${sh}!B10`, s.effectiveShift, 3)}${cellFormula(`E${r}`, `${sh}!C15`, s.totalOtHours, 4)}${cellFormula(`F${r}`, `SUM(${sh}!B12:B14)`, s.totalOtMoney, 3)}${cellFormula(`G${r}`, `${sh}!B16`, s.totalIncome, 3)}${cellFormula(`H${r}`, `${sh}!B17`, s.totalDeduct, 3)}${cellFormula(`I${r}`, `${sh}!B18`, s.netSalary, 6)}</row>`);
       });
 
       const totBase = sums.reduce((a, s) => a + s.cfg.baseSalary, 0);
-      const totShift = sums.reduce((a, s) => a + s.cfg.shiftAllow, 0);
+      const totShift = sums.reduce((a, s) => a + s.effectiveShift, 0);
       const totOtH = sums.reduce((a, s) => a + s.totalOtHours, 0);
       const totOtM = sums.reduce((a, s) => a + s.totalOtMoney, 0);
       const totInc = sums.reduce((a, s) => a + s.totalIncome, 0);
@@ -10221,6 +10543,66 @@
 
     const themeToggleBtn = document.getElementById('themeToggleBtn');
     const themePopover = document.getElementById('themePopover');
+    const updateBellBtn = document.getElementById('updateBellBtn');
+    const updatePopover = document.getElementById('updatePopover');
+    const updateAckBtn = document.getElementById('updateAckBtn');
+
+    function hasUnreadUpdate() {
+      return forceBellPreview || (Boolean(UPDATE_NOTICE_ID) && state.lastSeenUpdateVer !== UPDATE_NOTICE_ID);
+    }
+
+    function syncUpdateBellUI() {
+      const titleEl = document.getElementById('updatePopTitle');
+      const subEl = document.getElementById('updatePopSub');
+      const listEl = document.getElementById('updatePopList');
+      if (titleEl) titleEl.textContent = APP_UPDATE_INFO.title;
+      if (subEl) subEl.textContent = APP_UPDATE_INFO.subtitle;
+      if (listEl) {
+        listEl.innerHTML = '';
+        APP_UPDATE_INFO.items.forEach(txt => {
+          const li = document.createElement('li');
+          li.textContent = txt;
+          listEl.appendChild(li);
+        });
+      }
+      const unread = hasUnreadUpdate();
+      const popOpen = Boolean(updatePopover && updatePopover.classList.contains('open'));
+      const showBell = unread || popOpen;
+      if (updateBellBtn) {
+        updateBellBtn.hidden = !showBell;
+        updateBellBtn.classList.toggle('is-unread', unread);
+        updateBellBtn.setAttribute('aria-label', unread ? 'มีอัปเดตใหม่' : 'รายละเอียดอัปเดต');
+        updateBellBtn.setAttribute('title', unread ? 'มีอัปเดตใหม่' : 'รายละเอียดอัปเดต');
+      }
+      document.documentElement.classList.toggle('has-update-bell', showBell);
+    }
+
+    function closeUpdatePopover() {
+      if (!updatePopover || !updatePopover.classList.contains('open')) return;
+      updatePopover.classList.remove('open');
+      updatePopover.setAttribute('aria-hidden', 'true');
+      if (updateBellBtn) updateBellBtn.setAttribute('aria-expanded', 'false');
+      syncUpdateBellUI();
+    }
+
+    function openUpdatePopover() {
+      if (!updatePopover || !updateBellBtn) return;
+      closeThemePopover();
+      const rect = updateBellBtn.getBoundingClientRect();
+      updatePopover.style.top = `${Math.round(rect.bottom + 8)}px`;
+      updatePopover.style.right = `${Math.max(12, Math.round(window.innerWidth - rect.right))}px`;
+      updatePopover.classList.add('open');
+      updatePopover.setAttribute('aria-hidden', 'false');
+      updateBellBtn.setAttribute('aria-expanded', 'true');
+      forceBellPreview = false;
+      if (UPDATE_NOTICE_ID && state.lastSeenUpdateVer !== UPDATE_NOTICE_ID) {
+        state.lastSeenUpdateVer = UPDATE_NOTICE_ID;
+        saveState();
+      }
+      updateBellBtn.classList.remove('is-unread');
+      updateBellBtn.setAttribute('aria-label', 'รายละเอียดอัปเดต');
+      updateBellBtn.setAttribute('title', 'รายละเอียดอัปเดต');
+    }
 
     function closeThemePopover() {
       if (!themePopover || !themePopover.classList.contains('open')) return;
@@ -10231,12 +10613,29 @@
 
     function openThemePopover() {
       if (!themePopover || !themeToggleBtn) return;
+      closeUpdatePopover();
       const rect = themeToggleBtn.getBoundingClientRect();
       themePopover.style.top = `${Math.round(rect.bottom + 8)}px`;
       themePopover.style.right = `${Math.max(12, Math.round(window.innerWidth - rect.right))}px`;
       themePopover.classList.add('open');
       themePopover.setAttribute('aria-hidden', 'false');
       themeToggleBtn.setAttribute('aria-expanded', 'true');
+    }
+
+    if (updateBellBtn) {
+      updateBellBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (updatePopover && updatePopover.classList.contains('open')) closeUpdatePopover();
+        else openUpdatePopover();
+      });
+    }
+
+    if (updateAckBtn) {
+      updateAckBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerHaptic(6);
+        closeUpdatePopover();
+      });
     }
 
     themeToggleBtn.addEventListener('click', (e) => {
@@ -10257,16 +10656,29 @@
     });
 
     document.addEventListener('pointerdown', (e) => {
-      if (!themePopover || !themePopover.classList.contains('open')) return;
-      if (themePopover.contains(e.target) || themeToggleBtn.contains(e.target)) return;
-      closeThemePopover();
+      if (themePopover && themePopover.classList.contains('open')) {
+        if (!themePopover.contains(e.target) && !themeToggleBtn.contains(e.target)) {
+          closeThemePopover();
+        }
+      }
+      if (updatePopover && updatePopover.classList.contains('open')) {
+        if (!updatePopover.contains(e.target) && (!updateBellBtn || !updateBellBtn.contains(e.target))) {
+          closeUpdatePopover();
+        }
+      }
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeThemePopover();
+      if (e.key === 'Escape') {
+        closeThemePopover();
+        closeUpdatePopover();
+      }
     });
 
-    window.addEventListener('resize', closeThemePopover);
+    window.addEventListener('resize', () => {
+      closeThemePopover();
+      closeUpdatePopover();
+    });
 
     document.getElementById('prevMonthBtn').addEventListener('click', () => selectCycle(activeCycleIdx - 1));
     document.getElementById('nextMonthBtn').addEventListener('click', () => selectCycle(activeCycleIdx + 1));
@@ -10361,6 +10773,8 @@
         markCycleEdited(cid);
         saveState();
         renderCalendarView('', true);
+        pulseZoneCard('calHeroCard', 0);
+        pulseZoneCard('calBenefitCard', 55);
       });
     });
 
@@ -10382,7 +10796,7 @@
       const ov = state.overrides[cid];
       let removed = false;
       if (ov) {
-        for (const k of ['diligenceAllow', 'foodAllow']) {
+        for (const k of ['diligenceAllow', 'foodAllow', 'shiftAllow']) {
           if (Object.prototype.hasOwnProperty.call(ov, k)) {
             delete ov[k];
             removed = true;
@@ -10396,9 +10810,9 @@
         renderCalendarView('', true);
         pulseZoneCard('calHeroCard', 0);
         pulseZoneCard('calBenefitCard', 55);
-        showToast('รีเซ็ตเบี้ยขยันและค่าอาหารเดือนนี้กลับค่าเริ่มต้นแล้ว', true);
+        showToast('รีเซ็ตเบี้ยขยัน ค่าอาหาร และค่ากะเดือนนี้กลับค่าเริ่มต้นแล้ว', true);
       } else {
-        showToast('เบี้ยขยันและค่าอาหารเดือนนี้ใช้ค่าเริ่มต้นอยู่แล้ว', false);
+        showToast('เบี้ยขยัน ค่าอาหาร และค่ากะเดือนนี้ใช้ค่าเริ่มต้นอยู่แล้ว', false);
       }
     });
 
@@ -10407,7 +10821,7 @@
       const ov = state.overrides[cid];
       let removed = false;
       if (ov) {
-        for (const k of ['baseSalary', 'positionAllow', 'housingAllow', 'shiftAllow', 'tax', 'pvd']) {
+        for (const k of ['baseSalary', 'positionAllow', 'housingAllow', 'tax', 'pvd']) {
           if (Object.prototype.hasOwnProperty.call(ov, k)) {
             delete ov[k];
             removed = true;
@@ -10554,6 +10968,7 @@
           applyNavStyle(state.navStyle, false);
           applyPrivacyMode(state.privacyMode, false);
           applyFxLevel(state.fxLevel, false);
+          syncUpdateBellUI();
           syncShiftBadge();
           renderMonthStrip();
           renderSettingsView();
@@ -10569,7 +10984,9 @@
 
     document.getElementById('resetAllBtn').addEventListener('click', () => {
       if (!confirm('ต้องการล้างข้อมูล OT การตั้งค่า และโบนัสทั้งหมดกลับค่าเริ่มต้นใช่หรือไม่?')) return;
+      const keepSeenVer = state.lastSeenUpdateVer;
       state = createInitialState();
+      state.lastSeenUpdateVer = keepSeenVer;
       lastGradeTier = 'none';
       lastSelectedBarIdx = -1;
       displayedNet = null;
@@ -10578,6 +10995,7 @@
       applyNavStyle(state.navStyle, false);
       applyPrivacyMode(false, false);
       applyFxLevel(state.fxLevel, false);
+      syncUpdateBellUI();
       syncShiftBadge();
       renderMonthStrip();
       renderSettingsView();
@@ -10714,7 +11132,7 @@
       // Desktop convenience: ArrowLeft / ArrowRight switches months
       window.addEventListener('keydown', (e) => {
         if (activeTab !== 'calendar') return;
-        if (activeLeaveDay || (themePopover && themePopover.classList.contains('open'))) return;
+        if (activeLeaveDay || (themePopover && themePopover.classList.contains('open')) || (updatePopover && updatePopover.classList.contains('open'))) return;
         const sharePn = document.getElementById('shareCardPanel');
         if (sharePn && sharePn.classList.contains('open')) return;
         const tag = e.target && e.target.tagName;
@@ -10798,6 +11216,8 @@
     if (calDilTileEl) calDilTileEl.addEventListener('click', () => openBenefitAndFocusField('m_diligenceAllow'));
     const calFoodTileEl = document.getElementById('calFoodTile');
     if (calFoodTileEl) calFoodTileEl.addEventListener('click', () => openBenefitAndFocusField('m_foodAllow'));
+    const calShiftTileEl = document.getElementById('calShiftTile');
+    if (calShiftTileEl) calShiftTileEl.addEventListener('click', () => openBenefitAndFocusField('m_shiftAllow'));
 
     document.addEventListener('pointerdown', (e) => {
       if (!isFxFull()) return;
@@ -11016,6 +11436,46 @@
       });
     });
 
+    document.querySelectorAll('#shiftModeSegment .dil-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wantAuto = btn.dataset.shiftMode === 'auto';
+        if (Boolean(state.defaults.autoShiftEnabled) === wantAuto) return;
+        state.defaults.autoShiftEnabled = wantAuto;
+        saveState();
+        triggerHaptic(6);
+        renderSettingsView();
+        pulseZoneCard('settingsBenefitCard', 0);
+        showToast(wantAuto ? 'เปลี่ยนค่ากะเป็น อัตโนมัติ (ตามวันกะดึก) แล้ว' : 'เปลี่ยนค่ากะเป็น กำหนดคงที่ แล้ว', true);
+      });
+    });
+    document.getElementById('d_shiftRatePerDay').addEventListener('input', (e) => {
+      state.defaults.shiftRatePerDay = Math.max(0, parseFloat(e.target.value) || 0);
+      saveState();
+      document.querySelectorAll('#defShiftRateChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftRatePerDay));
+      });
+      const asNote = document.getElementById('autoShiftPreviewNote');
+      if (asNote) {
+        const sr = state.defaults.shiftRatePerDay;
+        asNote.textContent = sr > 0
+          ? `คิดเฉพาะวันทำงานกะดึกปกติ วันละ ${fmtMoney(sr)} ฿ (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)`
+          : 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุดและวันลาไม่นับ)';
+      }
+    });
+    document.getElementById('d_shiftRatePerDay').addEventListener('blur', (e) => {
+      e.target.value = state.defaults.shiftRatePerDay > 0 ? state.defaults.shiftRatePerDay : '';
+    });
+    document.querySelectorAll('#defShiftRateChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.shiftRatePerDay = Number(ch.dataset.val) || 0;
+        saveState();
+        triggerHaptic(6);
+        syncExtraSettingsUI();
+        pulseZoneCard('settingsBenefitCard', 0);
+        showToast(`ตั้งเรทค่ากะเป็น ${fmtMoney(state.defaults.shiftRatePerDay)} ฿/วัน`, true);
+      });
+    });
+
     document.querySelectorAll('#foodModeSegment .dil-mode-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const wantAuto = btn.dataset.foodMode === 'auto';
@@ -11098,6 +11558,7 @@
 
     applyPrivacyMode(state.privacyMode, false);
     applyFxLevel(state.fxLevel, false);
+    syncUpdateBellUI();
     initCalendarSwipe();
     initChromeMotion();
     switchTab(activeTab);
