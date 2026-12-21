@@ -1,7 +1,7 @@
 /* github-pages-share/sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'salary-2027-pwa-v43';
+const CACHE_NAME = 'salary-2027-pwa-v44';
 const CORE_ASSETS = [
   './',
   './index.html',
