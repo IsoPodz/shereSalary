@@ -877,6 +877,32 @@
       opacity: 1;
     }
 
+    .month-slider.is-hourglass {
+      transition: opacity 0.2s ease !important;
+      animation: monthHourglassMove 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes monthHourglassMove {
+      0%   { transform: translate3d(var(--ms-x0), 0, 0) scale(var(--ms-sx0), 1); }
+      22%  { transform: translate3d(var(--ms-x22), 0, 0) scale(0.66, 0.56); }
+      44%  { transform: translate3d(var(--ms-x44), 0, 0) scale(0.42, 0.36); }
+      70%  { transform: translate3d(var(--ms-x70), 0, 0) scale(1.07, 1.05); }
+      86%  { transform: translate3d(var(--ms-x86), 0, 0) scale(0.98, 1.01); }
+      100% { transform: translate3d(var(--ms-x100), 0, 0) scale(1, 1); }
+    }
+
+    html[data-fx="off"] .month-slider.is-hourglass {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .month-slider.is-hourglass {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     .month-pill {
       position: relative;
       z-index: 2;
@@ -3325,6 +3351,177 @@
     .leave-option.tone-loss .lo-check {
       color: var(--lv-sick);
     }
+    .leave-dur-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 13px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 2px;
+    }
+    .ldb-lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .ldb-switch {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      min-width: 146px;
+      padding: 3px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      overflow: visible;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin: 0 2px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ldb-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      border-radius: 9px;
+      background: var(--accent);
+      box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.32);
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0%, 0, 0) scale(1, 1);
+    }
+    .ldb-switch.is-half .ldb-thumb {
+      transform: translate3d(100%, 0, 0) scale(1, 1);
+    }
+    .ldb-switch.anim-to-half .ldb-thumb {
+      animation: ldbHourglassToHalf 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .ldb-switch.anim-to-full .ldb-thumb {
+      animation: ldbHourglassToFull 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ldbHourglassToHalf {
+      0%   { transform: translate3d(0%, 0, 0) scale(1, 1); border-radius: 9px; }
+      22%  { transform: translate3d(28%, 0, 0) scale(0.68, 0.56); border-radius: 14px; }
+      44%  { transform: translate3d(52%, 0, 0) scale(0.42, 0.36); border-radius: 999px; }
+      70%  { transform: translate3d(111%, 0, 0) scale(1.07, 1.04); border-radius: 9px; }
+      85%  { transform: translate3d(96%, 0, 0) scale(0.98, 1.01); border-radius: 9px; }
+      100% { transform: translate3d(100%, 0, 0) scale(1, 1); border-radius: 9px; }
+    }
+    @keyframes ldbHourglassToFull {
+      0%   { transform: translate3d(100%, 0, 0) scale(1, 1); border-radius: 9px; }
+      22%  { transform: translate3d(72%, 0, 0) scale(0.68, 0.56); border-radius: 14px; }
+      44%  { transform: translate3d(48%, 0, 0) scale(0.42, 0.36); border-radius: 999px; }
+      70%  { transform: translate3d(-11%, 0, 0) scale(1.07, 1.04); border-radius: 9px; }
+      85%  { transform: translate3d(4%, 0, 0) scale(0.98, 1.01); border-radius: 9px; }
+      100% { transform: translate3d(0%, 0, 0) scale(1, 1); border-radius: 9px; }
+    }
+    .ldb-opt {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      color: var(--text-secondary);
+      transition: color 0.22s ease;
+    }
+    .ldb-switch:not(.is-half) .ldb-opt-full,
+    .ldb-switch.is-half .ldb-opt-half {
+      color: var(--accent-fg);
+    }
+    html[data-fx="off"] .ldb-thumb {
+      animation: none !important;
+      transition: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ldb-thumb {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    .day-cell.is-half-leave {
+      padding: 2px 1px;
+      gap: 1px;
+    }
+    .day-cell.is-half-leave .day-num {
+      font-size: 0.76rem;
+    }
+    .day-cell.is-half-leave .day-sub {
+      font-size: 0.46rem;
+      line-height: 1.05;
+      padding: 1.5px 3px;
+      border-radius: 6px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      text-align: center;
+      max-width: calc(100% - 2px);
+    }
+    .day-cell.is-half-leave .day-sub.badge-lv-combo {
+      font-size: 0.42rem;
+      padding: 1.5px 2px;
+      letter-spacing: -0.025em;
+    }
+    @media (max-width: 375px) {
+      .day-cell.is-half-leave .day-sub {
+        font-size: 0.42rem;
+        padding: 1px 2px;
+      }
+      .day-cell.is-half-leave .day-sub.badge-lv-combo {
+        font-size: 0.31rem;
+        padding: 1px 1px;
+        letter-spacing: -0.04em;
+        max-width: 100%;
+      }
+    }
+    .lo-half-tag,
+    .lo-full-only-tag {
+      display: none;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .leave-option-list.is-half-mode .lo-half-tag {
+      display: inline-flex;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.28);
+    }
+    .leave-option-list.is-half-mode .lo-full-only-tag {
+      display: inline-flex;
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 350px) {
+      .leave-dur-bar {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .ldb-lbl {
+        font-size: 0.72rem;
+      }
+      .ldb-switch {
+        min-width: 132px;
+      }
+      .ldb-opt {
+        padding: 5px 8px;
+        font-size: 0.72rem;
+      }
+    }
     .sheet-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -4822,6 +5019,18 @@
       box-shadow: 0 0 0 2.5px var(--lv-late), 0 0 11px rgba(217, 119, 6, 0.32);
       border-color: var(--lv-late);
       z-index: 2;
+    }
+    .day-cell.lv-annual.ot-15 {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 2.5px var(--lv-annual), 0 0 12px rgba(2, 132, 199, 0.34);
+    }
+    .day-cell.lv-sick.ot-15 {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 2.5px var(--lv-sick), 0 0 12px rgba(225, 29, 72, 0.34);
+    }
+    .day-cell.lv-personal.ot-15 {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 2.5px var(--lv-personal), 0 0 12px rgba(234, 88, 12, 0.34);
     }
     .day-cell.lv-forgot_scan.ot-15 {
       border-color: var(--accent);
@@ -6563,7 +6772,7 @@
                     <button type="button" class="preset-chip" data-val="110">110</button>
                     <button type="button" class="preset-chip" data-val="120">120</button>
                   </div>
-                  <div class="acc-sub" id="autoShiftPreviewNote" style="margin-top:4px;">คิดเฉพาะวันทำงานกะดึกปกติ (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)</div>
+                  <div class="acc-sub" id="autoShiftPreviewNote" style="margin-top:4px;">คิดเฉพาะวันทำงานกะดึกปกติ (วันหยุด/ลาเต็มวันไม่นับ • ลาครึ่งวันนับครึ่งกะ • แก้แยกเฉพาะเดือนได้)</div>
                 </div>
               </div>
               <div class="goal-settings-body" id="settingsShiftManualBody" style="display:none;">
@@ -6587,7 +6796,7 @@
                 <button type="button" class="dil-mode-btn" data-food-mode="fixed" aria-pressed="false">กำหนดคงที่</button>
               </div>
               <div class="goal-settings-body" id="settingsAutoFoodBody">
-                <div class="acc-sub" id="autoFoodPreviewNote">8 ชม. แรก 40 ฿ + ช่วง OT 2.5 ชม. 30 ฿ (OT วันหยุด 70 ฿/วัน • วันหยุดไม่ได้ทำหรือวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)</div>
+                <div class="acc-sub" id="autoFoodPreviewNote">8 ชม. แรก 40 ฿ + ช่วง OT 2.5 ชม. 30 ฿ (OT วันหยุด 70 ฿/วัน • วันหยุดไม่ได้ทำหรือลาเต็มวันไม่นับ • ลาครึ่งวันยังได้ค่าอาหาร • แก้แยกเฉพาะเดือนได้)</div>
               </div>
               <div class="goal-settings-body" id="settingsFoodManualBody" style="display:none;">
                 <div class="field full">
@@ -6659,7 +6868,7 @@
                 <div class="form-grid">
                   <div class="field full">
                     <label for="d_annualLeaveQuota">โควตาลาพักร้อนต่อปี</label>
-                    <div class="input-wrap"><input id="d_annualLeaveQuota" type="number" inputmode="decimal" min="0" step="1" /><span class="input-suffix">วัน</span></div>
+                    <div class="input-wrap"><input id="d_annualLeaveQuota" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 6 หรือ 7.5" /><span class="input-suffix">วัน</span></div>
                     <div class="chip-row" id="defQuotaChips">
                       <button type="button" class="preset-chip" data-val="6">6</button>
                       <button type="button" class="preset-chip" data-val="8">8</button>
@@ -6667,6 +6876,7 @@
                       <button type="button" class="preset-chip" data-val="12">12</button>
                       <button type="button" class="preset-chip" data-val="15">15</button>
                     </div>
+                    <div class="acc-sub" style="margin-top:4px;">รองรับทศนิยมได้ เช่น 7.5 (7 วันเต็มกับอีกครึ่งวัน)</div>
                   </div>
                 </div>
               </div>
@@ -6786,7 +6996,7 @@
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
           <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
-            Salary Planner 2027 • v42
+            Salary Planner 2027 • v43
           </div>
         </section>
       </div>
@@ -7125,16 +7335,16 @@
     const STORAGE_KEY = 'salary_2027_share_v1';
     const UPDATE_SEEN_SESSION_KEY = 'salary_2027_seen_update_session_v1';
     const INSTALL_DISMISS_KEY = 'salary_2027_install_cloud_dismissed_v1';
-    const APP_VERSION = 'v42';
-    const UPDATE_NOTICE_ID = 'v42';
+    const APP_VERSION = 'v43';
+    const UPDATE_NOTICE_ID = 'v43';
     const APP_UPDATE_INFO = {
       title: 'มีอัปเดตใหม่',
       subtitle: 'เว็บอัปเดตเป็นเวอร์ชันล่าสุดให้อัตโนมัติแล้ว',
       items: [
-        'เพิ่มปุ่มลอยรูปเมฆและคู่มือติดตั้งลงหน้าจอโฮม รองรับ iOS, Android และลิงก์จาก LINE/Facebook',
-        'เพิ่มปุ่มติดตั้งแอปถาวรในหน้าตั้งค่า เผื่อต้องการติดตั้งภายหลัง',
-        'คิดค่ากะอัตโนมัติตามวันทำงานกะดึก พร้อมการ์ดเบี้ยขยัน • ค่ากะ • ค่าอาหารแบบ 3 ช่อง',
-        'เช็กอัปเดตใหม่อัตโนมัติเมื่อเปิดแอปกลับมาจากเบื้องหลัง'
+        'รองรับโควตาลาพักร้อนแบบทศนิยมในหน้าตั้งค่า (เช่น 7.5 วัน) พร้อมแสดงวันคงเหลือแบบเต็มวัน + ครึ่งวัน',
+        'เพิ่มการลาครึ่งวันสำหรับ ลาพักร้อน • ลาป่วย • ลากิจ (ยังติ๊ก OT 1.5 ได้ • คงค่าอาหาร 40 ฿ • นับค่ากะดึกครึ่งกะ และซิงก์กับ Excel/.ics)',
+        'เพิ่มสวิตช์สลับ เต็มวัน / ครึ่งวัน แบบแตะครั้งเดียวในหน้าจดวันลา พร้อมป้าย 2 บรรทัดชัดเจนบนปฏิทิน',
+        'เพิ่มแอนิเมชันแถบเลือกเดือนด้านบนแบบบีบ-ยืดลื่นไหล (นาฬิกาทราย + เด้งกลับ) เมื่อสลับรอบเดือน'
       ]
     };
     let forceBellPreview = false;
@@ -7247,9 +7457,9 @@
 
 
     const LEAVE_TYPES = [
-      { id: 'annual',      name: 'ลาพักร้อน',    short: 'พักร้อน', losesDiligence: false, group: 'safe',       blocksOt: true,  colorVar: 'var(--lv-annual)',      hex: '#0284c7' },
-      { id: 'sick',        name: 'ลาป่วย',       short: 'ป่วย',    losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-sick)',        hex: '#e11d48' },
-      { id: 'personal',    name: 'ลากิจ',        short: 'กิจ',     losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-personal)',    hex: '#ea580c' },
+      { id: 'annual',      name: 'ลาพักร้อน',    short: 'พักร้อน', halfShort: 'พักร้อน ครึ่งวัน', halfOtShort: 'พักร้อน ครึ่งวัน/OT', halfShortHtml: 'พักร้อน<br>ครึ่งวัน', halfOtShortHtml: 'พักร้อน<br>ครึ่งวัน/OT', losesDiligence: false, group: 'safe',       blocksOt: true,  colorVar: 'var(--lv-annual)',      hex: '#0284c7' },
+      { id: 'sick',        name: 'ลาป่วย',       short: 'ป่วย',    halfShort: 'ป่วย ครึ่งวัน',    halfOtShort: 'ป่วย ครึ่งวัน/OT',    halfShortHtml: 'ป่วย<br>ครึ่งวัน',    halfOtShortHtml: 'ป่วย<br>ครึ่งวัน/OT',    losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-sick)',        hex: '#e11d48' },
+      { id: 'personal',    name: 'ลากิจ',        short: 'กิจ',     halfShort: 'กิจ ครึ่งวัน',     halfOtShort: 'กิจ ครึ่งวัน/OT',     halfShortHtml: 'กิจ<br>ครึ่งวัน',     halfOtShortHtml: 'กิจ<br>ครึ่งวัน/OT',     losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-personal)',    hex: '#ea580c' },
       { id: 'ordination',  name: 'ลาบวช',       short: 'บวช',     losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-ordination)',  hex: '#ca8a04' },
       { id: 'maternity',   name: 'ลาคลอด',      short: 'คลอด',    losesDiligence: true,  group: 'loss_leave', blocksOt: true,  colorVar: 'var(--lv-maternity)',   hex: '#9333ea' },
       { id: 'forgot_scan', name: 'ลืมสแกนบัตร', short: 'ลืมสแกน', otShort: 'สแกน+1.5', holOtShort: 'สแกน 1+3', losesDiligence: true, group: 'attendance', blocksOt: false, colorVar: 'var(--lv-forgot-scan)', hex: '#db2777' },
@@ -7263,28 +7473,56 @@
       maternity: 120
     };
     const QUOTA_LEAVE_IDS = ['annual', 'sick', 'personal', 'ordination', 'maternity'];
+    const HALF_DAY_LEAVE_IDS = new Set(['annual', 'sick', 'personal']);
+
+    function parseLeaveCode(code) {
+      if (typeof code !== 'string' || !code) return null;
+      if (code.endsWith('_half')) {
+        const baseId = code.slice(0, -5);
+        if (!HALF_DAY_LEAVE_IDS.has(baseId) || !LEAVE_MAP[baseId]) return null;
+        return { id: baseId, isHalf: true, weight: 0.5, code };
+      }
+      if (!Object.prototype.hasOwnProperty.call(LEAVE_MAP, code)) return null;
+      return { id: code, isHalf: false, weight: 1, code };
+    }
+
+    function makeLeaveCode(leaveId, isHalf = false) {
+      if (!leaveId || !Object.prototype.hasOwnProperty.call(LEAVE_MAP, leaveId)) return null;
+      return (isHalf && HALF_DAY_LEAVE_IDS.has(leaveId)) ? `${leaveId}_half` : leaveId;
+    }
+
+    function getLeaveDisplayName(lvId, isHalf = false) {
+      const lv = lvId ? LEAVE_MAP[lvId] : null;
+      if (!lv) return '';
+      return isHalf ? `${lv.name} (ครึ่งวัน)` : lv.name;
+    }
 
     function computeAnnualLeaveQuotas(st, precomputedSummaries = null) {
       const usedById = { annual: 0, sick: 0, personal: 0, ordination: 0, maternity: 0 };
       if (Array.isArray(precomputedSummaries) && precomputedSummaries.length > 0) {
         for (const s of precomputedSummaries) {
-          for (const id of QUOTA_LEAVE_IDS) usedById[id] += (s.leaveCounts && s.leaveCounts[id]) || 0;
+          for (const id of QUOTA_LEAVE_IDS) {
+            usedById[id] = Math.round((usedById[id] + ((s.leaveCounts && s.leaveCounts[id]) || 0)) * 100) / 100;
+          }
         }
       } else {
         const coreCycles = CYCLES.slice(0, 12);
         for (const c of coreCycles) {
           for (const d of getCycleDays(c)) {
-            const lvId = getEffectiveDayLeaveId(st, d);
-            if (lvId && Object.prototype.hasOwnProperty.call(usedById, lvId)) usedById[lvId]++;
+            const lvInfo = getEffectiveDayLeave(st, d);
+            if (lvInfo && Object.prototype.hasOwnProperty.call(usedById, lvInfo.id)) {
+              usedById[lvInfo.id] = Math.round((usedById[lvInfo.id] + lvInfo.weight) * 100) / 100;
+            }
           }
         }
       }
-      const annualQuota = Math.max(0, Number(st && st.defaults && st.defaults.annualLeaveQuota) || 0);
+      const annualQuota = normalizeLeaveDays(st && st.defaults && st.defaults.annualLeaveQuota, 0);
       const list = QUOTA_LEAVE_IDS.map(id => {
         const lv = LEAVE_MAP[id];
         const quota = id === 'annual' ? annualQuota : FIXED_LEAVE_QUOTAS[id];
-        const used = usedById[id];
-        const remaining = quota - used;
+        const used = Math.round(usedById[id] * 100) / 100;
+        const rawRem = Math.round((quota - used) * 100) / 100;
+        const remaining = (Object.is(rawRem, -0) || rawRem === 0) ? 0 : rawRem;
         const pct = quota > 0 ? Math.min(100, Math.round((used / quota) * 100)) : (used > 0 ? 100 : 0);
         return {
           id,
@@ -7300,12 +7538,13 @@
         };
       });
       const byId = Object.fromEntries(list.map(item => [item.id, item]));
-      return { list, byId, totalUsed: list.reduce((a, x) => a + x.used, 0) };
+      const totalUsed = Math.round(list.reduce((a, x) => a + x.used, 0) * 100) / 100;
+      return { list, byId, totalUsed };
     }
 
     function isDayLeaveBlockingOt(st, iso) {
-      const id = st && st.leaves ? st.leaves[iso] : null;
-      return Boolean(id && LEAVE_MAP[id] && LEAVE_MAP[id].blocksOt);
+      const info = st && st.leaves ? parseLeaveCode(st.leaves[iso]) : null;
+      return Boolean(info && !info.isHalf && LEAVE_MAP[info.id] && LEAVE_MAP[info.id].blocksOt);
     }
 
     function isHolidayOtDay(st, d) {
@@ -7313,14 +7552,19 @@
       return Boolean(st && st.ot && st.ot[d.iso] === 'hol');
     }
 
-    function getEffectiveDayLeaveId(st, d) {
+    function getEffectiveDayLeave(st, d) {
       if (!st || !st.leaves || !d) return null;
-      const lvId = st.leaves[d.iso];
-      if (!lvId || !LEAVE_MAP[lvId]) return null;
+      const info = parseLeaveCode(st.leaves[d.iso]);
+      if (!info) return null;
       if (d.isHoliday) {
-        return (LEAVE_MAP[lvId].group === 'attendance' && isHolidayOtDay(st, d)) ? lvId : null;
+        return (!info.isHalf && LEAVE_MAP[info.id].group === 'attendance' && isHolidayOtDay(st, d)) ? info : null;
       }
-      return lvId;
+      return info;
+    }
+
+    function getEffectiveDayLeaveId(st, d) {
+      const info = getEffectiveDayLeave(st, d);
+      return info ? info.id : null;
     }
 
     function doesDayLeaveLoseDiligence(st, d, lvId) {
@@ -7468,7 +7712,7 @@
     }
 
 
-    function setDayLeave(st, iso, leaveId) {
+    function setDayLeave(st, iso, leaveId, isHalf = false) {
       if (!st.leaves || typeof st.leaves !== 'object') st.leaves = {};
       const parts = iso.split('-').map(Number);
       const d = getDayMeta(Date.UTC(parts[0], parts[1] - 1, parts[2]));
@@ -7476,18 +7720,23 @@
         delete st.leaves[iso];
         return { ok: true, cleared: true, day: d };
       }
-      const lv = LEAVE_MAP[leaveId];
+      const parsedInput = parseLeaveCode(leaveId);
+      const baseId = parsedInput ? parsedInput.id : leaveId;
+      const lv = LEAVE_MAP[baseId];
       if (!lv) return { ok: false, reason: 'invalid', day: d };
+      const finalHalf = Boolean((isHalf || (parsedInput && parsedInput.isHalf)) && HALF_DAY_LEAVE_IDS.has(baseId));
+      const storedCode = makeLeaveCode(baseId, finalHalf);
       if (d.isHoliday) {
-        if (lv.group === 'attendance' && isHolidayOtDay(st, d)) {
-          st.leaves[iso] = leaveId;
-          return { ok: true, leave: lv, day: d, holidayOtExempt: true };
+        if (!finalHalf && lv.group === 'attendance' && isHolidayOtDay(st, d)) {
+          st.leaves[iso] = baseId;
+          return { ok: true, leave: lv, isHalf: false, code: baseId, day: d, holidayOtExempt: true };
         }
         return { ok: false, reason: lv.group === 'attendance' ? 'holiday_no_ot' : 'holiday', day: d };
       }
-      st.leaves[iso] = leaveId;
-      if (lv.blocksOt) delete st.ot[iso]; // True leave & OT are mutually exclusive; forgot_scan/late keep OT
-      return { ok: true, leave: lv, day: d };
+      st.leaves[iso] = storedCode;
+      if (lv.blocksOt && !finalHalf) delete st.ot[iso]; // Full-day true leave & OT are mutually exclusive
+      else if (finalHalf && st.ot && st.ot[iso] === 'hol') delete st.ot[iso]; // Half-day leave allows OT 1.5, not holiday OT 1+3
+      return { ok: true, leave: lv, isHalf: finalHalf, code: storedCode, day: d };
     }
 
     function openLeaveSheet(d) {
@@ -7515,14 +7764,28 @@
               : 'พื้นหลังสีเขียว = ไม่เสียเบี้ยขยัน • สีแดง = เสียเบี้ยขยัน');
       }
       const list = document.getElementById('leaveOptionList');
-      const curLv = getEffectiveDayLeaveId(state, d) || '';
+      let curLvInfo = getEffectiveDayLeave(state, d);
+      const curLv = curLvInfo ? curLvInfo.id : '';
+      let selectedHalf = Boolean(curLvInfo && curLvInfo.isHalf);
       const quotaInfo = computeAnnualLeaveQuotas(state);
       if (list) {
         list.innerHTML = '';
+        list.classList.toggle('is-half-mode', !d.isHoliday && selectedHalf);
+
+        const refreshQuotaBadges = () => {
+          const qi = computeAnnualLeaveQuotas(state);
+          list.querySelectorAll('.lo-quota-box[data-leave-quota]').forEach(el => {
+            const q = qi.byId[el.dataset.leaveQuota];
+            if (!q) return;
+            el.classList.toggle('is-over', q.isOver);
+            el.classList.toggle('is-zero', q.isZero);
+            el.textContent = q.isOver ? `เกิน ${fmtLeaveDays(Math.abs(q.remaining))}` : `เหลือ ${fmtLeaveDays(q.remaining)}/${fmtLeaveDays(q.quota)}`;
+          });
+        };
 
         const selectLeaveOption = (lv) => {
           const prevSum = computeCycleSummary(state, CYCLES[activeCycleIdx]);
-          const res = setDayLeave(state, d.iso, lv.id);
+          const res = setDayLeave(state, d.iso, lv.id, selectedHalf);
           if (res.ok) {
             markCycleEdited(CYCLES[activeCycleIdx].id);
             saveState();
@@ -7540,7 +7803,9 @@
               ? (!loses
                   ? `บันทึก ${lv.name} (OT วันหยุด • ไม่เสียเบี้ยขยัน)`
                   : `บันทึก ${lv.name} (เสียเบี้ยขยันเดือนนี้${d.isLocked ? '' : ' • ยังติ๊ก OT วันนี้ได้'})`)
-              : `บันทึก ${lv.name} (${loses ? 'เสียเบี้ยขยันเดือนนี้' : 'ไม่เสียเบี้ยขยัน'})`;
+              : (res.isHalf
+                  ? `บันทึก ${lv.name} (ครึ่งวัน) (${loses ? 'เสียเบี้ยขยันเดือนนี้' : 'ไม่เสียเบี้ยขยัน'}${d.isLocked ? '' : ' • ยังติ๊ก OT 1.5 ได้'})`
+                  : `บันทึก ${lv.name} (${loses ? 'เสียเบี้ยขยันเดือนนี้' : 'ไม่เสียเบี้ยขยัน'})`);
             showToast(msg, !loses);
           }
         };
@@ -7559,14 +7824,17 @@
           let quotaHtml = '';
           if (q) {
             const qStateCls = q.isOver ? ' is-over' : (q.isZero ? ' is-zero' : '');
-            const qTxt = q.isOver ? `เกิน ${Math.abs(q.remaining)}` : `เหลือ ${q.remaining}/${q.quota}`;
+            const qTxt = q.isOver ? `เกิน ${fmtLeaveDays(Math.abs(q.remaining))}` : `เหลือ ${fmtLeaveDays(q.remaining)}/${fmtLeaveDays(q.quota)}`;
             quotaHtml = `<span class="lo-quota-box${qStateCls}" data-leave-quota="${lv.id}">${qTxt}</span>`;
           }
+          const modeTagHtml = HALF_DAY_LEAVE_IDS.has(lv.id)
+            ? '<span class="lo-half-tag">ครึ่งวัน</span>'
+            : ((lv.id === 'ordination' || lv.id === 'maternity') ? '<span class="lo-full-only-tag">เต็มวันเท่านั้น</span>' : '');
           const rightHtml = (quotaHtml || checkHtml) ? `<span class="lo-right">${quotaHtml}${checkHtml}</span>` : '';
           btn.innerHTML = `
-            <span class="lo-left">
+            <span class="lo-left" style="min-width:0;">
               <span class="lo-dot" style="background:${lv.colorVar};"></span>
-              <span class="lo-name">${lv.name}</span>
+              <span class="lo-name">${lv.name}</span>${modeTagHtml}
             </span>${rightHtml}`;
           btn.addEventListener('click', () => selectLeaveOption(lv));
           return btn;
@@ -7576,6 +7844,56 @@
           list.appendChild(createOptionBtn(LEAVE_MAP.forgot_scan));
           list.appendChild(createOptionBtn(LEAVE_MAP.late));
         } else {
+          // ระยะเวลาลา (เต็มวัน / ครึ่งวัน — แตะสลับเองแบบนาฬิกาทราย + เด้งกลับ)
+          const durBar = document.createElement('div');
+          durBar.id = 'leaveDurationBar';
+          durBar.className = 'leave-dur-bar';
+          durBar.innerHTML = `
+            <span class="ldb-lbl">ระยะเวลาลา</span>
+            <button type="button" id="leaveDurationToggle" class="ldb-switch${selectedHalf ? ' is-half' : ''}" role="switch" aria-checked="${selectedHalf}" aria-label="สลับระยะเวลาลา เต็มวัน หรือ ครึ่งวัน">
+              <span class="ldb-thumb" aria-hidden="true"></span>
+              <span class="ldb-opt ldb-opt-full">เต็มวัน</span>
+              <span class="ldb-opt ldb-opt-half">ครึ่งวัน</span>
+            </button>`;
+          const drawerSubRef = { el: null };
+          const switchBtn = durBar.querySelector('#leaveDurationToggle');
+          switchBtn.addEventListener('click', () => {
+            selectedHalf = !selectedHalf;
+            triggerHaptic(8);
+            switchBtn.classList.toggle('is-half', selectedHalf);
+            switchBtn.setAttribute('aria-checked', String(selectedHalf));
+            switchBtn.classList.remove('anim-to-half', 'anim-to-full');
+            if (!isFxOff()) {
+              void switchBtn.offsetWidth;
+              switchBtn.classList.add(selectedHalf ? 'anim-to-half' : 'anim-to-full');
+            }
+            list.classList.toggle('is-half-mode', selectedHalf);
+            if (curLvInfo && HALF_DAY_LEAVE_IDS.has(curLvInfo.id) && curLvInfo.isHalf !== selectedHalf) {
+              const hadOtBefore = Boolean(state.ot && state.ot[d.iso]);
+              const res = setDayLeave(state, d.iso, curLvInfo.id, selectedHalf);
+              if (res.ok) {
+                const clearedOt = hadOtBefore && !(state.ot && state.ot[d.iso]);
+                curLvInfo = { id: curLvInfo.id, isHalf: res.isHalf, weight: res.isHalf ? 0.5 : 1, code: res.code };
+                markCycleEdited(CYCLES[activeCycleIdx].id);
+                saveState();
+                renderCalendarView('', true);
+                pulseZoneCard('calHeroCard', 0);
+                pulseZoneCard('calBenefitCard', 55);
+                pulseZoneCard('slipAccordion', 110);
+                refreshQuotaBadges();
+                if (drawerSubRef.el && LEAVE_MAP[curLvInfo.id] && LEAVE_MAP[curLvInfo.id].group === 'loss_leave') {
+                  drawerSubRef.el.textContent = `เลือกอยู่: ${getLeaveDisplayName(curLvInfo.id, curLvInfo.isHalf)}`;
+                }
+                const disp = getLeaveDisplayName(curLvInfo.id, selectedHalf);
+                const suffix = selectedHalf && !d.isLocked
+                  ? ' • ยังติ๊ก OT 1.5 ได้'
+                  : (clearedOt ? ' • ล้าง OT วันนี้อัตโนมัติ' : '');
+                showToast(`เปลี่ยนเป็น ${disp} แล้ว${suffix}`, !doesDayLeaveLoseDiligence(state, d, curLvInfo.id));
+              }
+            }
+          });
+          list.appendChild(durBar);
+
           // 1. ลาพักร้อน (ไม่เสียเบี้ยขยัน)
           list.appendChild(createOptionBtn(LEAVE_MAP.annual));
 
@@ -7596,7 +7914,7 @@
           toggleBtn.type = 'button';
           toggleBtn.className = 'leave-group-toggle';
           toggleBtn.setAttribute('aria-expanded', String(hasLossSelected));
-          const subText = hasLossSelected ? `เลือกอยู่: ${LEAVE_MAP[curLv].name}` : 'ลาป่วย • ลากิจ • ลาบวช • ลาคลอด';
+          const subText = hasLossSelected ? `เลือกอยู่: ${getLeaveDisplayName(curLvInfo.id, curLvInfo.isHalf)}` : 'ลาป่วย • ลากิจ • ลาบวช • ลาคลอด';
           toggleBtn.innerHTML = `
             <span class="lo-left" style="min-width:0;">
               <span class="lo-dot" style="background:var(--lv-sick);"></span>
@@ -7610,6 +7928,7 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
               </span>
             </span>`;
+          drawerSubRef.el = toggleBtn.querySelector('.lg-sub');
           toggleBtn.addEventListener('click', () => {
             const isOpen = drawer.classList.toggle('open');
             toggleBtn.setAttribute('aria-expanded', String(isOpen));
@@ -7789,11 +8108,13 @@
       let totalLeaveDays = 0, attendanceIssueDays = 0, diligenceLossDays = 0, attendanceLossDays = 0, holidayAttSafeDays = 0;
 
       for (const d of days) {
-        const lvId = getEffectiveDayLeaveId(st, d);
+        const lvInfo = getEffectiveDayLeave(st, d);
+        const lvId = lvInfo ? lvInfo.id : null;
         const lvMeta = lvId ? LEAVE_MAP[lvId] : null;
+        const isHalfLeave = Boolean(lvInfo && lvInfo.isHalf);
         if (lvMeta) {
-          leaveCounts[lvId]++;
-          if (lvMeta.blocksOt) totalLeaveDays++;
+          leaveCounts[lvId] = Math.round((leaveCounts[lvId] + lvInfo.weight) * 100) / 100;
+          if (lvMeta.blocksOt) totalLeaveDays = Math.round((totalLeaveDays + lvInfo.weight) * 100) / 100;
           else attendanceIssueDays++;
           if (doesDayLeaveLoseDiligence(st, d, lvId)) {
             diligenceLossDays++;
@@ -7802,12 +8123,13 @@
             holidayAttSafeDays++;
           }
         }
-        const isLeaveAbsent = Boolean(lvMeta && lvMeta.blocksOt);
+        const isFullLeaveAbsent = Boolean(lvMeta && lvMeta.blocksOt && !isHalfLeave);
         const isScheduledWork = d.isLocked || (!d.isHoliday && d.dow !== 0);
-        const effectiveOt = (!d.isLocked && !isLeaveAbsent) ? (st.ot[d.iso] || null) : null;
+        const rawOt = (!d.isLocked && !isFullLeaveAbsent) ? (st.ot[d.iso] || null) : null;
+        const effectiveOt = (isHalfLeave && rawOt === 'hol') ? null : rawOt;
         if (effectiveOt === '15') workOtDays++;
         else if (effectiveOt === 'hol') holOtDays++;
-        if (isScheduledWork && !isLeaveAbsent) foodWorkBaseDays++;
+        if (isScheduledWork && !isFullLeaveAbsent) foodWorkBaseDays++;
         else if (effectiveOt === 'hol') foodHolBaseDays++;
         if (effectiveOt === '15' || effectiveOt === 'hol') foodOtDays++;
         if (d.isLocked) dayShiftDays++;
@@ -7815,7 +8137,9 @@
           if (d.shiftCol === myShift) dayShiftDays++;
           else {
             nightShiftDays++;
-            if (!isLeaveAbsent && effectiveOt !== 'hol') shiftAutoDays++;
+            if (!isFullLeaveAbsent && effectiveOt !== 'hol') {
+              shiftAutoDays = Math.round((shiftAutoDays + (isHalfLeave ? 0.5 : 1)) * 100) / 100;
+            }
           }
         }
       }
@@ -7864,7 +8188,7 @@
       };
       const autoShiftEnabled = Boolean(st && st.defaults && st.defaults.autoShiftEnabled);
       const shiftRatePerDay = Math.max(0, Number(st && st.defaults && st.defaults.shiftRatePerDay) || 0);
-      const autoShiftTotal = shiftAutoDays * shiftRatePerDay;
+      const autoShiftTotal = Math.round(shiftAutoDays * shiftRatePerDay * 100) / 100;
       const hasShiftOverride = Boolean(ovCycle && ovCycle.shiftAllow !== undefined && ovCycle.shiftAllow !== null && ovCycle.shiftAllow !== '');
       const shiftOverrideVal = hasShiftOverride ? Math.max(0, Number(ovCycle.shiftAllow) || 0) : null;
       const effectiveShift = autoShiftEnabled
@@ -7949,6 +8273,20 @@
       return Number.isFinite(n) ? Math.max(0, n) : fallback;
     }
 
+    function normalizeLeaveDays(val, fallback = 0) {
+      const n = safeNonNegNum(val, fallback);
+      const rounded = Math.round(n * 100) / 100;
+      return (Object.is(rounded, -0) || rounded === 0) ? 0 : rounded;
+    }
+
+    function fmtLeaveDays(n) {
+      const raw = Number(n);
+      if (!Number.isFinite(raw)) return '0';
+      const rounded = Math.round(raw * 100) / 100;
+      const clean = (Object.is(rounded, -0) || rounded === 0) ? 0 : rounded;
+      return String(clean);
+    }
+
     function normalizeState(parsed) {
       const fresh = createInitialState();
       if (!isPlainObject(parsed)) return fresh;
@@ -7977,7 +8315,7 @@
         yearEndBonus: safeNonNegNum(pd.yearEndBonus, DEFAULT_CONFIG.yearEndBonus),
         goalEnabled: Boolean(pd.goalEnabled),
         monthlyGoal: safeNonNegNum(pd.monthlyGoal, DEFAULT_CONFIG.monthlyGoal),
-        annualLeaveQuota: Math.round(safeNonNegNum(pd.annualLeaveQuota, DEFAULT_CONFIG.annualLeaveQuota)),
+        annualLeaveQuota: normalizeLeaveDays(pd.annualLeaveQuota, DEFAULT_CONFIG.annualLeaveQuota),
         extraTaxDeduction: safeNonNegNum(pd.extraTaxDeduction, DEFAULT_CONFIG.extraTaxDeduction),
         pvdMatchPct: safeNonNegNum(pd.pvdMatchPct, DEFAULT_CONFIG.pvdMatchPct),
         autoDiligenceEnabled: autoDilEnabled,
@@ -8019,13 +8357,15 @@
       const cleanLeaves = {};
       if (isPlainObject(parsed.leaves)) {
         for (const [iso, val] of Object.entries(parsed.leaves)) {
-          if (typeof val !== 'string' || !Object.prototype.hasOwnProperty.call(LEAVE_MAP, val)) continue;
+          const info = parseLeaveCode(val);
+          if (!info) continue;
           const d = parseValidDayMeta(iso);
           if (!d) continue;
-          const lv = LEAVE_MAP[val];
-          if (d.isHoliday && !(lv.group === 'attendance' && cleanOt[iso] === 'hol')) continue;
-          cleanLeaves[iso] = val;
-          if (lv.blocksOt) delete cleanOt[iso];
+          const lv = LEAVE_MAP[info.id];
+          if (d.isHoliday && !(!info.isHalf && lv.group === 'attendance' && cleanOt[iso] === 'hol')) continue;
+          cleanLeaves[iso] = info.code;
+          if (lv.blocksOt && !info.isHalf) delete cleanOt[iso];
+          else if (info.isHalf && cleanOt[iso] === 'hol') delete cleanOt[iso];
         }
       }
 
@@ -8582,22 +8922,24 @@
             addEvent(`hol-${ds}`, ms, ms + MS_PER_DAY, `วันหยุด: ${meta.note}`, 'Asahi Bearing ABT.058/2569');
           }
         }
-        const lvId = getEffectiveDayLeaveId(st, meta);
-        if (lvId && LEAVE_MAP[lvId]) {
-          const lv = LEAVE_MAP[lvId];
-          const loses = doesDayLeaveLoseDiligence(st, meta, lvId);
+        const lvInfo = getEffectiveDayLeave(st, meta);
+        if (lvInfo && LEAVE_MAP[lvInfo.id]) {
+          const lv = LEAVE_MAP[lvInfo.id];
+          const loses = doesDayLeaveLoseDiligence(st, meta, lvInfo.id);
           const desc = loses ? 'เสียเบี้ยขยัน' : (!lv.blocksOt ? 'ไม่เสียเบี้ยขยัน (OT วันหยุด)' : 'ไม่เสียเบี้ยขยัน');
-          addEvent(`lv-${ds}`, ms, ms + MS_PER_DAY, lv.name, desc);
+          addEvent(`lv-${ds}`, ms, ms + MS_PER_DAY, getLeaveDisplayName(lvInfo.id, lvInfo.isHalf), desc);
         }
         if (!meta.isLocked && !(!meta.isHoliday && isDayLeaveBlockingOt(st, meta.iso)) && st.ot && st.ot[meta.iso]) {
           const mk = st.ot[meta.iso];
-          addEvent(
-            `ot-${ds}`,
-            ms,
-            ms + MS_PER_DAY,
-            mk === 'hol' ? 'OT วันหยุด 1+3 (10.5 ชม.)' : 'OT 1.5 (2.5 ชม.)',
-            'บันทึกจาก 2027 Salary Planner'
-          );
+          if (!(lvInfo && lvInfo.isHalf && mk === 'hol')) {
+            addEvent(
+              `ot-${ds}`,
+              ms,
+              ms + MS_PER_DAY,
+              mk === 'hol' ? 'OT วันหยุด 1+3 (10.5 ชม.)' : 'OT 1.5 (2.5 ชม.)',
+              'บันทึกจาก 2027 Salary Planner'
+            );
+          }
         }
       }
 
@@ -8658,6 +9000,9 @@
         document.querySelectorAll('.nav-tap-ripple, .ripple').forEach(el => el.remove());
         const hn = document.getElementById('heroNet');
         if (hn) hn.classList.remove('hero-pulse');
+        const ms = document.getElementById('monthSlider');
+        if (ms) ms.classList.remove('is-hourglass');
+        if (monthSliderAnimTimer) { clearTimeout(monthSliderAnimTimer); monthSliderAnimTimer = 0; }
       }
       if (persist) saveState();
     }
@@ -9301,7 +9646,7 @@
         const incTxt = `รายรับ ${mask(fmtSmartMoney(dispInc) + ' ฿')}  •  หัก ${mask(dedStr)}`;
         ctx.fillText(incTxt, 136, 1192, W - 272);
         const lvParts = [];
-        if (sum.totalLeaveDays > 0) lvParts.push(`วันลา ${sum.totalLeaveDays} วัน`);
+        if (sum.totalLeaveDays > 0) lvParts.push(`วันลา ${fmtLeaveDays(sum.totalLeaveDays)} วัน`);
         if (sum.attendanceIssueDays > 0) lvParts.push(`สแกน/สาย ${sum.attendanceIssueDays} ครั้ง`);
         const lvTxt = lvParts.length > 0
           ? `${lvParts.join(' • ')}${sum.lostDiligence ? ' (เสียเบี้ยขยัน)' : ' (ไม่เสียเบี้ยขยัน)'}`
@@ -9325,7 +9670,7 @@
         const otHours = sums.reduce((a, s) => a + s.totalOtHours, 0);
         const dayTotal = sums.reduce((a, s) => a + s.dayShiftDays, 0);
         const nightTotal = sums.reduce((a, s) => a + s.nightShiftDays, 0);
-        const leaveTotal = sums.reduce((a, s) => a + s.totalLeaveDays, 0);
+        const leaveTotal = Math.round(sums.reduce((a, s) => a + s.totalLeaveDays, 0) * 100) / 100;
         const attTotal = sums.reduce((a, s) => a + s.attendanceIssueDays, 0);
         const midC = core.find(c => c.id === state.defaults.midYearMonth) || core[5];
         const midBonus = getEffectiveMonthConfig(state, midC.id).baseSalary * 0.5;
@@ -9422,7 +9767,7 @@
         ctx.fillText(`เดือนรับสูงสุด: ${peak.cycle.fullLabel}  (${mask(fmtSmartMoney(peak.displayTotalWithBonus) + ' ฿')})`, 136, 1222, W - 272);
         ctx.font = `700 26px ${font}`;
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText(`วันลาทั้งปี: ${leaveTotal} วัน${attTotal > 0 ? ' • สแกน/สาย ' + attTotal + ' ครั้ง' : ''}  •  OT เฉลี่ย ${fmtHours(otHours / 12)} ชม./เดือน`, 136, 1272, W - 272);
+        ctx.fillText(`วันลาทั้งปี: ${fmtLeaveDays(leaveTotal)} วัน${attTotal > 0 ? ' • สแกน/สาย ' + attTotal + ' ครั้ง' : ''}  •  OT เฉลี่ย ${fmtHours(otHours / 12)} ชม./เดือน`, 136, 1272, W - 272);
       }
 
       // Footer signature
@@ -9536,9 +9881,9 @@
       const asNote = document.getElementById('autoShiftPreviewNote');
       if (asNote) {
         if (shiftRate > 0) {
-          asNote.innerHTML = `คิดเฉพาะวันทำงานกะดึกปกติ วันละ <span class="money-sensitive">${fmtRate(shiftRate)} ฿</span> (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)`;
+          asNote.innerHTML = `คิดเฉพาะวันทำงานกะดึกปกติ วันละ <span class="money-sensitive">${fmtRate(shiftRate)} ฿</span> (วันหยุด/ลาเต็มวันไม่นับ • ลาครึ่งวันนับครึ่งกะ • แก้แยกเฉพาะเดือนได้)`;
         } else {
-          asNote.textContent = 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุดและวันลาไม่นับ)';
+          asNote.textContent = 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุด/ลาเต็มวันไม่นับ • ลาครึ่งวันนับครึ่งกะ)';
         }
       }
       const benBadge = document.getElementById('settingsBenefitBadge');
@@ -9573,7 +9918,7 @@
       }
 
       const qInp = document.getElementById('d_annualLeaveQuota');
-      if (qInp && document.activeElement !== qInp) qInp.value = state.defaults.annualLeaveQuota;
+      if (qInp && document.activeElement !== qInp) qInp.value = fmtLeaveDays(state.defaults.annualLeaveQuota);
       document.querySelectorAll('#defQuotaChips .preset-chip').forEach(ch => {
         ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.annualLeaveQuota));
       });
@@ -9584,12 +9929,17 @@
       const exSum = document.getElementById('settingsExtraSummary');
       if (!exSum) return;
       const goalTxt = state.defaults.goalEnabled ? 'เปิด' : 'ปิด';
-      exSum.textContent = `เป้า: ${goalTxt} • พักร้อน: ${state.defaults.annualLeaveQuota} วัน`;
+      exSum.textContent = `เป้า: ${goalTxt} • พักร้อน: ${fmtLeaveDays(state.defaults.annualLeaveQuota)} วัน`;
     }
 
     /* ============================================================
        5. RENDER FUNCTIONS
        ============================================================ */
+    let lastMonthSliderPos = null;
+    let lastMonthSliderIdx = -1;
+    let monthSliderAnimSeq = 0;
+    let monthSliderAnimTimer = 0;
+
     function updateMonthSlider(centerScroll = false) {
       const strip = document.getElementById('monthStrip');
       const slider = document.getElementById('monthSlider');
@@ -9599,8 +9949,76 @@
       if (!activeBtn || activeBtn.offsetWidth === 0) return;
       const x = activeBtn.offsetLeft;
       const w = activeBtn.offsetWidth;
-      slider.style.transform = `translate3d(${x}px, 0, 0)`;
-      slider.style.width = `${w}px`;
+      const sameTarget = lastMonthSliderPos !== null &&
+        lastMonthSliderIdx === activeCycleIdx &&
+        Math.abs(x - lastMonthSliderPos.x) < 1 &&
+        Math.abs(w - lastMonthSliderPos.w) < 1;
+
+      if (sameTarget && slider.classList.contains('is-hourglass') && !isFxOff()) {
+        if (centerScroll) {
+          const target = x - (strip.clientWidth - w) / 2;
+          strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+        }
+        return;
+      }
+
+      const shouldAnimate = lastMonthSliderPos !== null &&
+        lastMonthSliderIdx !== activeCycleIdx &&
+        Math.abs(x - lastMonthSliderPos.x) >= 1 &&
+        !isFxOff();
+
+      if (monthSliderAnimTimer) {
+        clearTimeout(monthSliderAnimTimer);
+        monthSliderAnimTimer = 0;
+      }
+
+      if (shouldAnimate) {
+        const fromX = lastMonthSliderPos.x;
+        const fromW = lastMonthSliderPos.w;
+        const x0 = (fromX + fromW / 2) - w / 2;
+        const sx0 = Math.max(0.5, Math.min(1.8, fromW / Math.max(1, w)));
+        const dir = x > fromX ? 1 : -1;
+        const rawOver = Math.min(10, Math.max(6, Math.round(w * 0.14)));
+        const over = (dir < 0 ? -Math.min(rawOver, Math.max(0, Math.floor(x))) : rawOver);
+        const x22 = x0 + (x - x0) * 0.30;
+        const x44 = x0 + (x - x0) * 0.52;
+        const x70 = x + over;
+        const x86 = x - Math.round(over * 0.32);
+
+        slider.style.setProperty('--ms-x0', `${x0.toFixed(1)}px`);
+        slider.style.setProperty('--ms-sx0', sx0.toFixed(3));
+        slider.style.setProperty('--ms-x22', `${x22.toFixed(1)}px`);
+        slider.style.setProperty('--ms-x44', `${x44.toFixed(1)}px`);
+        slider.style.setProperty('--ms-x70', `${x70.toFixed(1)}px`);
+        slider.style.setProperty('--ms-x86', `${x86.toFixed(1)}px`);
+        slider.style.setProperty('--ms-x100', `${x.toFixed(1)}px`);
+        slider.style.width = `${w}px`;
+        slider.style.transform = `translate3d(${x}px, 0, 0)`;
+
+        const seq = ++monthSliderAnimSeq;
+        slider.classList.remove('is-hourglass');
+        void slider.offsetWidth;
+        slider.classList.add('is-hourglass');
+        const finishAnim = () => {
+          if (monthSliderAnimSeq === seq) {
+            slider.classList.remove('is-hourglass');
+            if (monthSliderAnimTimer) {
+              clearTimeout(monthSliderAnimTimer);
+              monthSliderAnimTimer = 0;
+            }
+          }
+        };
+        slider.addEventListener('animationend', finishAnim, { once: true });
+        monthSliderAnimTimer = setTimeout(finishAnim, 600);
+      } else {
+        ++monthSliderAnimSeq;
+        slider.classList.remove('is-hourglass');
+        slider.style.transform = `translate3d(${x}px, 0, 0)`;
+        slider.style.width = `${w}px`;
+      }
+
+      lastMonthSliderPos = { x, w };
+      lastMonthSliderIdx = activeCycleIdx;
       slider.classList.add('ready');
       if (centerScroll) {
         const target = x - (strip.clientWidth - w) / 2;
@@ -9684,16 +10102,19 @@
       const seenNotes = new Set();
       const dotMap = { trad: 'var(--cal-trad-bg)', comp: 'var(--cal-comp-bg)', combine: 'var(--cal-combine-bg)', activity: 'var(--cal-activity-bg)', extra: 'var(--cal-extra-bg)' };
       for (const d of sum.days) {
-        const lvId = getEffectiveDayLeaveId(state, d);
+        const lvInfo = getEffectiveDayLeave(state, d);
+        const lvId = lvInfo ? lvInfo.id : null;
         const lvMeta = lvId ? LEAVE_MAP[lvId] : null;
+        const isHalfLv = Boolean(lvInfo && lvInfo.isHalf);
         const mark = state.ot[d.iso];
         if (lvMeta) {
-          const hasWorkComboOt = !d.isLocked && !lvMeta.blocksOt && mark === '15';
+          const allowWorkOt = !lvMeta.blocksOt || isHalfLv;
+          const hasWorkComboOt = !d.isLocked && allowWorkOt && mark === '15';
           const hasHolComboOt = !d.isLocked && !lvMeta.blocksOt && mark === 'hol';
           const loses = doesDayLeaveLoseDiligence(state, d, lvId);
           const comboTxt = hasHolComboOt ? ' + OT 1+3' : (hasWorkComboOt ? ' + OT 1.5' : '');
           const dilTxt = loses ? 'เสียเบี้ยขยัน' : (hasHolComboOt ? 'ไม่เสียเบี้ยขยัน • OT วันหยุด' : 'ไม่เสียเบี้ยขยัน');
-          notes.push({ color: lvMeta.colorVar, text: `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} — ${lvMeta.name}${comboTxt} (${dilTxt})` });
+          notes.push({ color: lvMeta.colorVar, text: `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} — ${getLeaveDisplayName(lvId, isHalfLv)}${comboTxt} (${dilTxt})` });
         }
         if ((d.type === 'trad' || d.type === 'comp' || d.type === 'combine' || d.type === 'activity' || d.iso === '2027-04-16') && !seenNotes.has(d.iso)) {
           seenNotes.add(d.iso);
@@ -9792,25 +10213,31 @@
           btn.dataset.iso = d.iso;
           if (d.isLocked) btn.classList.add('is-locked');
           if (d.iso === getTodayIsoLocal()) btn.classList.add('is-today');
-          const lvId = getEffectiveDayLeaveId(state, d);
+          const lvInfo = getEffectiveDayLeave(state, d);
+          const lvId = lvInfo ? lvInfo.id : null;
           const lvMeta = lvId ? LEAVE_MAP[lvId] : null;
+          const isHalfLv = Boolean(lvInfo && lvInfo.isHalf);
           const mark = state.ot[d.iso];
           if (lvMeta) {
             btn.classList.add(`lv-${lvId}`);
-            if (!d.isLocked && !lvMeta.blocksOt) {
+            if (isHalfLv) btn.classList.add('is-half-leave');
+            if (!d.isLocked && (!lvMeta.blocksOt || isHalfLv)) {
               if (mark === '15') btn.classList.add('ot-15');
-              else if (mark === 'hol') btn.classList.add('ot-hol');
+              else if (!isHalfLv && mark === 'hol') btn.classList.add('ot-hol');
             }
           } else if (!d.isLocked && mark === '15') btn.classList.add('ot-15');
           else if (!d.isLocked && mark === 'hol') btn.classList.add('ot-hol');
-          btn.setAttribute('aria-label', `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} ${lvMeta ? lvMeta.name : d.note}`);
+          btn.setAttribute('aria-label', `${d.day} ${TH_MONTHS_SHORT[d.m - 1]} ${lvMeta ? getLeaveDisplayName(lvId, isHalfLv) : d.note}`);
 
           let subHtml = '';
           if (lvMeta) {
-            const hasWorkComboOt = !d.isLocked && !lvMeta.blocksOt && mark === '15';
+            const hasWorkComboOt = !d.isLocked && (!lvMeta.blocksOt || isHalfLv) && mark === '15';
             const hasHolComboOt = !d.isLocked && !lvMeta.blocksOt && mark === 'hol';
             const hasComboOt = hasWorkComboOt || hasHolComboOt;
-            subHtml = `<span class="day-sub badge-lv-${lvId}${hasComboOt ? ' badge-lv-combo' : ''}">${hasHolComboOt ? lvMeta.holOtShort : (hasWorkComboOt ? lvMeta.otShort : lvMeta.short)}</span>`;
+            const lvShort = isHalfLv
+              ? (hasWorkComboOt ? lvMeta.halfOtShortHtml : lvMeta.halfShortHtml)
+              : (hasHolComboOt ? lvMeta.holOtShort : (hasWorkComboOt ? lvMeta.otShort : lvMeta.short));
+            subHtml = `<span class="day-sub badge-lv-${lvId}${hasComboOt ? ' badge-lv-combo' : ''}">${lvShort}</span>`;
           } else if (d.isLocked) {
             subHtml = `<span class="day-sub badge-lock" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-3a2 2 0 1 1 4 0v3h-4V7z"/></svg></span>`;
           } else if (mark === '15') {
@@ -9929,10 +10356,15 @@
 
       const prevCycleSum = computeCycleSummary(state, CYCLES[activeCycleIdx]);
       const prevNet = (prevCycleSum.displayNet !== undefined) ? prevCycleSum.displayNet : prevCycleSum.netSalary;
+      const curLvInfo = getEffectiveDayLeave(state, d);
+      const isHalfLv = Boolean(curLvInfo && curLvInfo.isHalf);
       const cur = state.ot[d.iso];
       let removedHolidayLeave = false;
       if (d.isFree) {
-        if (!cur) state.ot[d.iso] = '15';
+        if (isHalfLv) {
+          if (cur === '15') delete state.ot[d.iso];
+          else state.ot[d.iso] = '15';
+        } else if (!cur) state.ot[d.iso] = '15';
         else if (cur === '15') state.ot[d.iso] = 'hol';
         else delete state.ot[d.iso];
       } else if (d.isHoliday) {
@@ -9961,17 +10393,21 @@
       // Update cell classes/badge immediately for crisp animation without destroying ripple node
       const next = state.ot[d.iso];
       btn.classList.toggle('ot-15', next === '15');
-      btn.classList.toggle('ot-hol', next === 'hol');
+      btn.classList.toggle('ot-hol', !isHalfLv && next === 'hol');
       const oldSub = btn.querySelector('.day-sub');
       if (oldSub) oldSub.remove();
-      const attId = getEffectiveDayLeaveId(state, d);
-      const attMeta = (attId && LEAVE_MAP[attId] && !LEAVE_MAP[attId].blocksOt) ? LEAVE_MAP[attId] : null;
+      const attInfo = getEffectiveDayLeave(state, d);
+      const attMeta = (attInfo && LEAVE_MAP[attInfo.id] && (!LEAVE_MAP[attInfo.id].blocksOt || attInfo.isHalf)) ? LEAVE_MAP[attInfo.id] : null;
       if (attMeta) {
         const s = document.createElement('span');
-        const isHol = next === 'hol';
+        const isHol = !attInfo.isHalf && next === 'hol';
         const is15 = next === '15';
-        s.className = `day-sub badge-lv-${attId}` + ((is15 || isHol) ? ' badge-lv-combo' : '');
-        s.textContent = isHol ? attMeta.holOtShort : (is15 ? attMeta.otShort : attMeta.short);
+        s.className = `day-sub badge-lv-${attInfo.id}` + ((is15 || isHol) ? ' badge-lv-combo' : '');
+        if (attInfo.isHalf) {
+          s.innerHTML = is15 ? attMeta.halfOtShortHtml : attMeta.halfShortHtml;
+        } else {
+          s.textContent = isHol ? attMeta.holOtShort : (is15 ? attMeta.otShort : attMeta.short);
+        }
         btn.appendChild(s);
       } else if (next === '15') {
         const s = document.createElement('span');
@@ -10035,7 +10471,7 @@
         ];
         LEAVE_TYPES.forEach(lv => {
           const cnt = sum.leaveCounts[lv.id];
-          if (cnt > 0) chips.push(`<span class="stat-pill lv-pill-${lv.id} tabular">${lv.short} ${cnt}</span>`);
+          if (cnt > 0) chips.push(`<span class="stat-pill lv-pill-${lv.id} tabular">${lv.short} ${fmtLeaveDays(cnt)}</span>`);
         });
         smc.innerHTML = chips.join('');
       }
@@ -10120,7 +10556,7 @@
           calShiftSub.textContent = 'ตั้งเรทในตั้งค่า';
         } else if (asInfo && asInfo.active && !asInfo.hasOverride) {
           calShiftBadge.textContent = 'อัตโนมัติ';
-          calShiftSub.innerHTML = `ดึก ${asInfo.workNightDays}ว. × <span class="money-sensitive">${fmtRate(asInfo.rate)}</span>`;
+          calShiftSub.innerHTML = `ดึก ${fmtLeaveDays(asInfo.workNightDays)}ว. × <span class="money-sensitive">${fmtRate(asInfo.rate)}</span>`;
         } else if (asInfo && asInfo.active && asInfo.hasOverride) {
           calShiftBadge.textContent = 'แก้เดือนนี้';
           calShiftSub.innerHTML = `ออโต้ <span class="money-sensitive">${fmtSmartMoney(asInfo.autoTotal)} ฿</span>`;
@@ -10184,7 +10620,7 @@
         } else if (as && as.active && !as.hasOverride) {
           shiftNote.style.display = 'block';
           shiftNote.className = 'diligence-loss-banner ok';
-          shiftNote.innerHTML = `ค่ากะอัตโนมัติ: กะดึก ${as.workNightDays} วัน × ${ms(`${fmtRate(as.rate)} ฿`)} = ${ms(`${fmtSmartMoney(as.autoTotal)} ฿`)} (ไม่นับวันหยุดและวันลา)`;
+          shiftNote.innerHTML = `ค่ากะอัตโนมัติ: กะดึก ${fmtLeaveDays(as.workNightDays)} วัน × ${ms(`${fmtRate(as.rate)} ฿`)} = ${ms(`${fmtSmartMoney(as.autoTotal)} ฿`)} (ไม่นับวันหยุด/ลาเต็มวัน • ลาครึ่งวันนับครึ่งกะ)`;
         } else if (as && as.active && as.hasOverride) {
           shiftNote.style.display = 'block';
           shiftNote.className = 'diligence-loss-banner ok';
@@ -10206,7 +10642,7 @@
       if (dlNote) {
         const ai = sum.autoDiligenceInfo;
         const startCyc = ai ? (CYCLES.find(c => c.id === ai.startMonth) || CYCLES[0]) : CYCLES[0];
-        const annualTxt = sum.leaveCounts.annual > 0 ? ` • ลาพักร้อน ${sum.leaveCounts.annual} วัน ไม่เสียขั้น` : '';
+        const annualTxt = sum.leaveCounts.annual > 0 ? ` • ลาพักร้อน ${fmtLeaveDays(sum.leaveCounts.annual)} วัน ไม่เสียขั้น` : '';
         const holSafeTxt = sum.holidayAttSafeDays > 0 ? ` • สาย/ลืมสแกน OT วันหยุด ${sum.holidayAttSafeDays} วัน ไม่เสียเบี้ยขยัน` : '';
         if (sum.lostDiligence) {
           dlNote.style.display = 'block';
@@ -10255,7 +10691,7 @@
           dlNote.className = 'diligence-loss-banner ok';
           const parts = [];
           if (sum.holidayAttSafeDays > 0) parts.push(`สาย/ลืมสแกนใน OT วันหยุด ${sum.holidayAttSafeDays} วัน`);
-          if (sum.leaveCounts.annual > 0) parts.push(`ลาพักร้อน ${sum.leaveCounts.annual} วัน`);
+          if (sum.leaveCounts.annual > 0) parts.push(`ลาพักร้อน ${fmtLeaveDays(sum.leaveCounts.annual)} วัน`);
           dlNote.innerHTML = `${parts.join(' • ')} • ไม่เสียเบี้ยขยัน (ได้เต็ม ${ms(`${fmtSmartMoney(sum.effectiveDiligence)} ฿`)})`;
           if (dlField) dlField.classList.remove('is-diligence-lost');
         } else {
@@ -10443,13 +10879,15 @@
       if (annLvGrid && annLvTot) {
         const totalsLv = Object.fromEntries(LEAVE_TYPES.map(lv => [lv.id, 0]));
         summaries.forEach(s => {
-          LEAVE_TYPES.forEach(lv => { totalsLv[lv.id] += (s.leaveCounts[lv.id] || 0); });
+          LEAVE_TYPES.forEach(lv => {
+            totalsLv[lv.id] = Math.round((totalsLv[lv.id] + (s.leaveCounts[lv.id] || 0)) * 100) / 100;
+          });
         });
         const trueLeaves = LEAVE_TYPES.filter(lv => lv.group !== 'attendance');
         const attIssues = LEAVE_TYPES.filter(lv => lv.group === 'attendance');
-        const allLvDays = trueLeaves.reduce((a, lv) => a + totalsLv[lv.id], 0);
+        const allLvDays = Math.round(trueLeaves.reduce((a, lv) => a + totalsLv[lv.id], 0) * 100) / 100;
         const allAttDays = attIssues.reduce((a, lv) => a + totalsLv[lv.id], 0);
-        annLvTot.textContent = allAttDays > 0 ? `ลา ${allLvDays} วัน • สแกน/สาย ${allAttDays} ครั้ง` : `รวม ${allLvDays} วัน`;
+        annLvTot.textContent = allAttDays > 0 ? `ลา ${fmtLeaveDays(allLvDays)} วัน • สแกน/สาย ${allAttDays} ครั้ง` : `รวม ${fmtLeaveDays(allLvDays)} วัน`;
         const topRowItems = [
           { id: 'annual', label: 'พักร้อน' },
           { id: 'sick', label: 'ป่วย' },
@@ -10466,7 +10904,7 @@
           return `
           <div class="lv-stat-tile">
             <span class="ls-dot" style="background:${lv.colorVar};"></span>
-            <div class="ls-num">${totalsLv[item.id]}</div>
+            <div class="ls-num">${fmtLeaveDays(totalsLv[item.id])}</div>
             <div class="ls-lbl">${item.label}</div>
           </div>`;
         };
@@ -10547,7 +10985,7 @@
               : (s.yearEndBonus > 0 ? `<span class="mb-pill bonus money-sensitive">+เกรด${g.grade}</span>` : ''));
         const leaveOnlyLost = (s.diligenceLossDays - s.attendanceLossDays) > 0;
         const lvPill = s.totalLeaveDays > 0
-          ? `<span class="mb-pill ${leaveOnlyLost ? 'leave-loss' : 'leave-ok'}">ลา ${s.totalLeaveDays}</span>`
+          ? `<span class="mb-pill ${leaveOnlyLost ? 'leave-loss' : 'leave-ok'}">ลา ${fmtLeaveDays(s.totalLeaveDays)}</span>`
           : '';
         const attPill = s.attendanceIssueDays > 0
           ? `<span class="mb-pill ${s.attendanceLossDays > 0 ? 'leave-loss' : 'leave-ok'}">สแกน/สาย ${s.attendanceIssueDays}</span>`
@@ -10607,7 +11045,7 @@
         label.textContent = 'ซ่อน (ลาบวช • ลาคลอด)';
       } else {
         label.textContent = extraUsed > 0
-          ? `ดูเพิ่มเติม (ลาบวช • ลาคลอด • ใช้แล้ว ${extraUsed} วัน)`
+          ? `ดูเพิ่มเติม (ลาบวช • ลาคลอด • ใช้แล้ว ${fmtLeaveDays(extraUsed)} วัน)`
           : 'ดูเพิ่มเติม (ลาบวช • ลาคลอด)';
       }
     }
@@ -10620,16 +11058,21 @@
 
       const sumBadge = document.getElementById('planQuotaSummary');
       if (sumBadge) {
-        sumBadge.textContent = `ใช้ลาแล้ว ${quotaInfo.totalUsed} วัน`;
+        sumBadge.textContent = `ใช้ลาแล้ว ${fmtLeaveDays(quotaInfo.totalUsed)} วัน`;
       }
       const renderQuotaCard = (q) => {
         const isFeatured = q.id === 'annual';
         const stateCls = q.isOver ? ' is-over' : (q.isZero ? ' is-zero' : '');
-        const remTxt = q.isOver ? `เกิน ${Math.abs(q.remaining)} วัน` : `เหลือ ${q.remaining} วัน`;
+        const remTxt = q.isOver ? `เกิน ${fmtLeaveDays(Math.abs(q.remaining))} วัน` : `เหลือ ${fmtLeaveDays(q.remaining)} วัน`;
         const fillColor = q.isOver ? 'var(--danger)' : q.colorVar;
+        const remCents = (!q.isOver && q.remaining > 0) ? (Math.round(q.remaining * 100) % 100) : 0;
+        const wholeDays = Math.floor(q.remaining + 1e-9);
+        const halfDayHint = remCents === 50
+          ? (wholeDays > 0 ? ` • เหลือ ${wholeDays} วันเต็ม + ครึ่งวัน` : ' • เหลือครึ่งวัน')
+          : '';
         const subTxt = isFeatured
-          ? `ใช้ไป ${q.used} / ${q.quota} วัน (ตั้งค่าจำนวนวันได้ในแท็บตั้งค่า)`
-          : `ใช้ไป ${q.used} / ${q.quota} วัน`;
+          ? `ใช้ไป ${fmtLeaveDays(q.used)} / ${fmtLeaveDays(q.quota)} วัน${halfDayHint} (ตั้งค่าจำนวนวันได้ในแท็บตั้งค่า)`
+          : `ใช้ไป ${fmtLeaveDays(q.used)} / ${fmtLeaveDays(q.quota)} วัน${halfDayHint}`;
         return `
           <div class="lq-card${isFeatured ? ' featured' : ''}" data-quota-card="${q.id}">
             <div class="lq-top">
@@ -10948,17 +11391,27 @@
         const nightAbsentExpr = LEAVE_TYPES.filter(lv => lv.blocksOt).map(lv => (
           `COUNTIFS(C22:C${lastDayRow},"กะดึก",H22:H${lastDayRow},"${lv.name}")`
         )).join('+');
-        const b10Formula = `(COUNTIF(C22:C${lastDayRow},"กะดึก")-(${nightAbsentExpr})-COUNTIFS(C22:C${lastDayRow},"กะดึก",F22:F${lastDayRow},1))*${asX.rate}`;
-        rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellFormula('B10', b10Formula, sum.effectiveShift, 3)}${cellStr('C10', `อัตโนมัติ (กะดึก×${asX.rate} ฿ • ไม่นับหยุด/ลา)`, 0)}</row>`);
+        const nightHalfExpr = [...HALF_DAY_LEAVE_IDS].map(id => (
+          `COUNTIFS(C22:C${lastDayRow},"กะดึก",H22:H${lastDayRow},"${getLeaveDisplayName(id, true)}")`
+        )).join('+');
+        const b10Formula = `(COUNTIF(C22:C${lastDayRow},"กะดึก")-(${nightAbsentExpr})-(${nightHalfExpr})*0.5-COUNTIFS(C22:C${lastDayRow},"กะดึก",F22:F${lastDayRow},1))*${asX.rate}`;
+        rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellFormula('B10', b10Formula, sum.effectiveShift, 3)}${cellStr('C10', `อัตโนมัติ (กะดึก×${asX.rate} ฿ • ไม่นับหยุด/ลาเต็มวัน • ครึ่งวัน=0.5)`, 0)}</row>`);
       } else {
         const c10Note = (asX && asX.hasOverride) ? 'แก้เฉพาะเดือน' : 'กำหนดคงที่';
         rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellNum('B10', sum.effectiveShift, 3)}${cellStr('C10', c10Note, 0)}</row>`);
       }
-      const lossExpr = LEAVE_TYPES.filter(lv => lv.losesDiligence).map(lv => (
-        lv.group === 'attendance'
-          ? `COUNTIFS(H22:H${lastDayRow},"${lv.name}",F22:F${lastDayRow},0)`
-          : `COUNTIF(H22:H${lastDayRow},"${lv.name}")`
-      )).join('+');
+      const lossTerms = [];
+      LEAVE_TYPES.filter(lv => lv.losesDiligence).forEach(lv => {
+        if (lv.group === 'attendance') {
+          lossTerms.push(`COUNTIFS(H22:H${lastDayRow},"${lv.name}",F22:F${lastDayRow},0)`);
+        } else {
+          lossTerms.push(`COUNTIF(H22:H${lastDayRow},"${lv.name}")`);
+          if (HALF_DAY_LEAVE_IDS.has(lv.id)) {
+            lossTerms.push(`COUNTIF(H22:H${lastDayRow},"${getLeaveDisplayName(lv.id, true)}")`);
+          }
+        }
+      });
+      const lossExpr = lossTerms.join('+');
       const aiX = sum.autoDiligenceInfo;
       let b11Formula = `IF((${lossExpr})>0,0,${sum.cfg.diligenceAllow})`;
       let c11Note = sum.lostDiligence
@@ -11011,9 +11464,10 @@
 
       sum.days.forEach((d, idx) => {
         const r = 22 + idx;
-        const lvId = getEffectiveDayLeaveId(st, d);
-        const lvTxt = (lvId && LEAVE_MAP[lvId]) ? LEAVE_MAP[lvId].name : '';
-        const mark = (d.isLocked || (!d.isHoliday && isDayLeaveBlockingOt(st, d.iso))) ? null : st.ot[d.iso];
+        const lvInfo = getEffectiveDayLeave(st, d);
+        const lvTxt = lvInfo ? getLeaveDisplayName(lvInfo.id, lvInfo.isHalf) : '';
+        const rawMark = (d.isLocked || (!d.isHoliday && isDayLeaveBlockingOt(st, d.iso))) ? null : st.ot[d.iso];
+        const mark = (lvInfo && lvInfo.isHalf && rawMark === 'hol') ? null : rawMark;
         const sType = d.type === 'extra' ? 7 : (d.type === 'trad' ? 8 : (d.type === 'comp' ? 9 : (d.type === 'combine' ? 10 : (d.type === 'activity' ? 11 : 0))));
         const shTxt = d.isLocked ? 'กลางวัน (A+B)' : ((d.dow === 0 || d.isHoliday) ? 'หยุด' : (d.shiftCol === sum.myShift ? 'กะเช้า' : 'กะดึก'));
         rows.push(`<row r="${r}">${cellStr(`A${r}`, d.iso, 0)}${cellStr(`B${r}`, TH_DOW_SHORT[d.dow], 0)}${cellStr(`C${r}`, shTxt, 0)}${cellStr(`D${r}`, d.note, sType)}${cellNum(`E${r}`, mark === '15' ? 1 : 0, 0)}${cellNum(`F${r}`, mark === 'hol' ? 1 : 0, 0)}${cellFormula(`G${r}`, `E${r}*2.5+F${r}*10.5`, (mark === '15' ? 2.5 : (mark === 'hol' ? 10.5 : 0)), 4)}${cellStr(`H${r}`, lvTxt, 0)}</row>`);
@@ -11077,12 +11531,14 @@
       rows.push(`<row r="26">${cellStr('A26', 'สรุปวันลา & การมาทำงานทั้งปี 2027', 2)}${cellStr('B26', 'ผลต่อเบี้ยขยัน', 2)}${cellStr('C26', 'จำนวน (วัน)', 2)}</row>`);
       LEAVE_TYPES.forEach((lv, i) => {
         const rr = 27 + i;
-        const cnt = sums.reduce((a, x) => a + x.leaveCounts[lv.id], 0);
-        const fExpr = core.map(c => `COUNTIF(${c.sheetName}!H22:H52,"${lv.name}")`).join('+');
+        const cnt = Math.round(sums.reduce((a, x) => a + x.leaveCounts[lv.id], 0) * 100) / 100;
+        const fExpr = HALF_DAY_LEAVE_IDS.has(lv.id)
+          ? core.map(c => `(COUNTIF(${c.sheetName}!H22:H52,"${lv.name}")+COUNTIF(${c.sheetName}!H22:H52,"${getLeaveDisplayName(lv.id, true)}")*0.5)`).join('+')
+          : core.map(c => `COUNTIF(${c.sheetName}!H22:H52,"${lv.name}")`).join('+');
         const dilRuleTxt = lv.losesDiligence
           ? (lv.group === 'attendance' ? 'เสียเบี้ยขยัน (ยกเว้น OT วันหยุด)' : 'เสียเบี้ยขยัน')
           : 'ไม่เสียเบี้ยขยัน';
-        rows.push(`<row r="${rr}">${cellStr(`A${rr}`, lv.name, 0)}${cellStr(`B${rr}`, dilRuleTxt, 0)}${cellFormula(`C${rr}`, fExpr, cnt, 0)}</row>`);
+        rows.push(`<row r="${rr}">${cellStr(`A${rr}`, lv.name, 0)}${cellStr(`B${rr}`, dilRuleTxt, 0)}${cellFormula(`C${rr}`, fExpr, cnt, Number.isInteger(cnt) ? 0 : 4)}</row>`);
       });
 
 
@@ -11205,7 +11661,7 @@
       TRAD_HOLIDAYS, COMP_HOLIDAYS, EXTRA_HOLIDAYS, LOCKED_DAYS,
       getDayMeta, getCycleDays, computeBonusGrade, computeCycleSummary, buildXlsxBytes,
       createInitialState, normalizeState,
-      LEAVE_TYPES, FIXED_LEAVE_QUOTAS, computeAnnualLeaveQuotas, isDayLeaveBlockingOt, isHolidayOtDay, getEffectiveDayLeaveId, doesDayLeaveLoseDiligence, amountToDiligenceStep, computeAutoDiligenceChain, setDayLeave, openLeaveSheet, buildBlendedBarGradient,
+      LEAVE_TYPES, FIXED_LEAVE_QUOTAS, HALF_DAY_LEAVE_IDS, parseLeaveCode, computeAnnualLeaveQuotas, isDayLeaveBlockingOt, isHolidayOtDay, getEffectiveDayLeave, getEffectiveDayLeaveId, doesDayLeaveLoseDiligence, amountToDiligenceStep, computeAutoDiligenceChain, setDayLeave, openLeaveSheet, buildBlendedBarGradient,
       getTodayIsoLocal, findCycleIdxForIso, computeCycleCountdown,
       computeGoalProgress, calcThaiPit, computeAnnualTaxAndPvd,
       buildIcsText, renderShareCardCanvas, applyPrivacyMode, applyNavStyle,
@@ -12615,9 +13071,9 @@
       if (asNote) {
         const sr = state.defaults.shiftRatePerDay;
         if (sr > 0) {
-          asNote.innerHTML = `คิดเฉพาะวันทำงานกะดึกปกติ วันละ <span class="money-sensitive">${fmtRate(sr)} ฿</span> (วันหยุดและวันลาไม่นับ • แก้แยกเฉพาะเดือนได้)`;
+          asNote.innerHTML = `คิดเฉพาะวันทำงานกะดึกปกติ วันละ <span class="money-sensitive">${fmtRate(sr)} ฿</span> (วันหยุด/ลาเต็มวันไม่นับ • ลาครึ่งวันนับครึ่งกะ • แก้แยกเฉพาะเดือนได้)`;
         } else {
-          asNote.textContent = 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุดและวันลาไม่นับ)';
+          asNote.textContent = 'กรอกเรทค่ากะต่อวันด้านบน (คิดเฉพาะวันทำงานกะดึกปกติ • วันหยุด/ลาเต็มวันไม่นับ • ลาครึ่งวันนับครึ่งกะ)';
         }
       }
     });
@@ -12677,7 +13133,7 @@
     });
 
     document.getElementById('d_annualLeaveQuota').addEventListener('input', (e) => {
-      state.defaults.annualLeaveQuota = Math.round(safeNonNegNum(e.target.value, 0));
+      state.defaults.annualLeaveQuota = normalizeLeaveDays(e.target.value, 0);
       saveState();
       document.querySelectorAll('#defQuotaChips .preset-chip').forEach(ch => {
         ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.annualLeaveQuota));
@@ -12685,7 +13141,7 @@
       syncExtraDrawerSummary();
     });
     document.getElementById('d_annualLeaveQuota').addEventListener('blur', (e) => {
-      e.target.value = state.defaults.annualLeaveQuota;
+      e.target.value = fmtLeaveDays(state.defaults.annualLeaveQuota);
     });
     document.querySelectorAll('#defQuotaChips .preset-chip').forEach(ch => {
       ch.addEventListener('click', () => {
