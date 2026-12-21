@@ -1,7 +1,7 @@
 /* github-pages-share/sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'salary-2027-pwa-v40';
+const CACHE_NAME = 'salary-2027-pwa-v41';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -10,10 +10,29 @@ const CORE_ASSETS = [
   './icon-512.png'
 ];
 
+function stripRedirect(res) {
+  if (!res || !res.redirected) return res;
+  const bodyPromise = 'body' in res ? Promise.resolve(res.body) : res.blob();
+  return bodyPromise.then((body) => new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: new Headers(res.headers)
+  }));
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS.map((u) => new Request(u, { cache: 'no-cache' }))))
+      .then((cache) => Promise.all(
+        CORE_ASSETS.map((u) =>
+          fetch(new Request(u, { cache: 'no-cache' }))
+            .then((res) => {
+              if (!res || !res.ok) throw new Error('Precache failed: ' + u);
+              return stripRedirect(res);
+            })
+            .then((clean) => cache.put(u, clean))
+        )
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -34,32 +53,51 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/sw.js')) return;
 
   const fetchFresh = () => {
+    if (req.mode === 'navigate') {
+      return fetch(req.url, {
+        cache: 'no-cache',
+        credentials: 'same-origin',
+        redirect: 'manual'
+      });
+    }
     try {
-      return fetch(new Request(req, { cache: 'no-cache' })).catch(() => fetch(req));
+      return fetch(new Request(req, { cache: 'no-cache' }));
     } catch (e) {
       return fetch(req);
     }
   };
 
+  const matchClean = (key) => caches.match(key).then((c) => (c && !c.redirected ? c : null));
+
+  const fallbackFromCache = (originalRes) => matchClean(req).then((cached) => {
+    if (cached) return cached;
+    if (req.mode === 'navigate') {
+      return matchClean('./index.html')
+        .then((idx) => idx || matchClean('./'))
+        .then((fb) => fb || originalRes || new Response('Offline', { status: 503, statusText: 'Offline' }));
+    }
+    return originalRes || new Response('', { status: 503, statusText: 'Offline' });
+  });
+
   event.respondWith(
     fetchFresh()
       .then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
+        if (res && res.type === 'opaqueredirect') {
+          return res;
+        }
+        if (res && res.status >= 500) {
+          return fallbackFromCache(res);
+        }
+        if (res && res.status === 200 && res.type === 'basic' && !res.redirected) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
+          const cacheKey = (req.mode === 'navigate' && url.search) ? './index.html' : req;
+          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => {
-        if (cached) return cached;
-        if (req.mode === 'navigate') {
-          return caches.match('./index.html')
-            .then((idx) => idx || caches.match('./'))
-            .then((fallback) => fallback || new Response('Offline', { status: 503, statusText: 'Offline' }));
-        }
-        return new Response('', { status: 503, statusText: 'Offline' });
-      }))
+      .catch(() => fallbackFromCache(null))
   );
 });
