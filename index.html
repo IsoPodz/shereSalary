@@ -5541,10 +5541,343 @@
       width: 100%;
     }
 
+    /* ============================================================
+       FLOATING CLOUD INSTALL POPUP & INSTALL GUIDE BOTTOM SHEET
+       ============================================================ */
+    .install-cloud-wrap {
+      position: fixed;
+      right: 12px;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      transform-origin: 85% 90%;
+      transition: transform 0.28s var(--ease-spring), opacity 0.22s ease;
+    }
+    .install-cloud-wrap[hidden] {
+      display: none !important;
+    }
+    html.has-install-cloud body {
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 12px) + 114px);
+    }
+    .install-cloud-wrap.is-ducked {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0) scale(0.84);
+      pointer-events: none !important;
+    }
+    .install-cloud-wrap.is-ducked * {
+      pointer-events: none !important;
+    }
+    @media (min-width: 920px) {
+      .install-cloud-wrap {
+        bottom: calc(var(--nav-h) + 22px);
+        right: max(18px, calc((100vw - 1040px) / 2 + 18px));
+      }
+    }
+
+    .ic-thought-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin-bottom: 2px;
+      pointer-events: none;
+    }
+    .ic-thought-pill {
+      pointer-events: auto;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 5px 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-nav-scrolled);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.42);
+      box-shadow: var(--shadow-md);
+      color: var(--text);
+      transition: transform 0.18s var(--ease-spring), border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .ic-thought-pill:active {
+      transform: scale(0.96);
+    }
+    .ic-thought-trigger {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+      white-space: nowrap;
+      padding: 2px 2px 2px 0;
+      letter-spacing: -0.01em;
+    }
+    .ic-dismiss-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.16s var(--ease-spring);
+    }
+    .ic-dismiss-btn:hover,
+    .ic-dismiss-btn:focus-visible {
+      color: var(--text);
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+    .ic-dismiss-btn:active {
+      transform: scale(0.9);
+    }
+    .ic-thought-dots {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      margin: 3px 20px 1px 0;
+      pointer-events: none;
+    }
+    .ic-dot-sm {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--surface-nav-scrolled);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.42);
+      box-shadow: var(--shadow-sm);
+      margin-right: 7px;
+    }
+    .ic-dot-xs {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-nav-scrolled);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.42);
+      box-shadow: var(--shadow-sm);
+      margin-right: 2px;
+    }
+
+    .ic-cloud-btn {
+      pointer-events: auto;
+      position: relative;
+      width: 68px;
+      height: 50px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-fg);
+      filter: drop-shadow(0 6px 14px var(--accent-glow));
+      transition: transform 0.2s var(--ease-spring), filter 0.2s ease;
+    }
+    .ic-cloud-btn:active {
+      transform: scale(0.92);
+    }
+    .ic-cloud-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    html[data-fx="full"] .install-cloud-wrap:not(.is-ducked) .ic-cloud-btn {
+      animation: cloudFloatBob 3.4s ease-in-out infinite;
+    }
+    html[data-fx="full"] .install-cloud-wrap:not(.is-ducked) .ic-thought-pill {
+      animation: cloudThoughtBob 3.4s ease-in-out infinite;
+    }
+    @keyframes cloudFloatBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+    @keyframes cloudThoughtBob {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -2.5px, 0); }
+    }
+    html[data-fx="lite"] .ic-cloud-btn,
+    html[data-fx="lite"] .ic-thought-pill {
+      animation: none !important;
+    }
+    html[data-fx="off"] .ic-cloud-btn,
+    html[data-fx="off"] .ic-thought-pill {
+      animation: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    html[data-fx="off"] .ic-thought-pill,
+    html[data-fx="off"] .ic-dot-sm,
+    html[data-fx="off"] .ic-dot-xs {
+      background: var(--surface) !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    html[data-fx="off"] .install-cloud-wrap {
+      transition: none !important;
+    }
+
+    /* Permanent Settings Install Button */
+    .install-set-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .install-set-label svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+
+    /* Install Guide Bottom Sheet */
+    .ig-banner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+      line-height: 1.45;
+    }
+    .ig-banner.warn {
+      background: var(--amber-soft);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      color: var(--text);
+    }
+    .ig-banner.ok {
+      background: var(--accent-soft);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.36);
+      color: var(--text);
+    }
+    .ig-banner-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.80rem;
+      color: var(--text);
+    }
+    .ig-banner-head svg {
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ig-banner.warn .ig-banner-head svg { color: var(--amber); }
+    .ig-banner.ok .ig-banner-head svg { color: var(--accent); }
+    .ig-banner-desc {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .ig-copy-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ig-native-wrap {
+      margin-bottom: 10px;
+    }
+    .ig-native-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .ig-os-segment {
+      margin-bottom: 10px;
+    }
+    .ig-os-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .ig-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    .ig-steps[hidden] {
+      display: none !important;
+    }
+    .ig-step-card {
+      padding: 10px 11px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ig-step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+    .ig-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .ig-step-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ig-step-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ig-step-desc {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .ig-mockup {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      padding: 6px 8px;
+      overflow: hidden;
+    }
+    .ig-mockup svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ig-close-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ig-close-row .btn {
+      flex: 1;
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       #updateBellBtn .bell-svg,
-      .bell-dot::after {
+      .bell-dot::after,
+      .ic-cloud-btn,
+      .ic-thought-pill {
         animation: none !important;
         transform: none !important;
       }
@@ -6435,6 +6768,14 @@
             <span class="offline-chip" style="background:var(--blue-soft);color:var(--blue);">Google / Apple Cal</span>
           </button>
 
+          <button class="btn btn-soft export-btn-lg" id="settingsInstallAppBtn" type="button" style="margin-top:8px;">
+            <span class="install-set-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/><line x1="9.5" y1="18" x2="14.5" y2="18"/></svg>
+              <span id="settingsInstallBtnText">ติดตั้งแอปลงหน้าจอโฮม</span>
+            </span>
+            <span class="offline-chip" id="settingsInstallChip" style="background:var(--accent-soft);color:var(--accent);">iOS / Android</span>
+          </button>
+
           <div class="btn-row-2" style="margin-top:8px;">
             <button class="btn btn-soft" id="backupJsonBtn" type="button">สำรองข้อมูล (.json)</button>
             <button class="btn btn-soft" id="restoreJsonBtn" type="button">นำเข้า (.json)</button>
@@ -6445,7 +6786,7 @@
             ล้างข้อมูลทั้งหมดกลับค่าเริ่มต้น
           </button>
           <div style="margin-top:10px; text-align:center; font-size:0.7rem; color:var(--muted); opacity:0.75;">
-            Salary Planner 2027 • v41
+            Salary Planner 2027 • v42
           </div>
         </section>
       </div>
@@ -6523,6 +6864,222 @@
     </div>
   </div>
 
+  <!-- ==================== FLOATING CLOUD INSTALL POPUP ==================== -->
+  <div class="install-cloud-wrap" id="installCloudWrap" role="region" aria-label="ติดตั้งเว็บลงหน้าจอโฮม" hidden>
+    <div class="ic-thought-wrap">
+      <div class="ic-thought-pill">
+        <button type="button" class="ic-thought-trigger" id="installCloudBubbleBtn">ติดตั้งไปที่หน้าจอ</button>
+        <button type="button" class="ic-dismiss-btn" id="installCloudDismissBtn" aria-label="ปิดปุ่มติดตั้ง" title="ซ่อนปุ่มติดตั้ง">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="ic-thought-dots" aria-hidden="true">
+        <span class="ic-dot-sm"></span>
+        <span class="ic-dot-xs"></span>
+      </div>
+    </div>
+    <button type="button" class="ic-cloud-btn" id="installCloudBtn" aria-label="ติดตั้งไปที่หน้าจอโฮม" title="ติดตั้งไปที่หน้าจอโฮม">
+      <svg viewBox="0 0 88 64" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="icCloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:var(--accent-2);"/>
+            <stop offset="100%" style="stop-color:var(--accent);"/>
+          </linearGradient>
+        </defs>
+        <path d="M23 56h43c9.4 0 17-7.1 17-16 0-8.1-6.2-14.8-14.3-15.8C66.4 12.6 56.1 4 43.8 4 31.1 4 20.6 13.5 19.1 25.8 10.7 26.8 4 33.8 4 42.3 4 50 11.4 56 23 56Z" fill="url(#icCloudGrad)" stroke="rgba(255,255,255,0.42)" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M23 23c2.4-7.4 9.7-13 18.4-13.5" stroke="rgba(255,255,255,0.45)" stroke-width="2.4" stroke-linecap="round"/>
+        <g stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M44 21v17"/>
+          <path d="M37.5 32.5L44 39l6.5-6.5"/>
+          <path d="M33 43.5v2.5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-2.5"/>
+        </g>
+      </svg>
+    </button>
+  </div>
+
+  <!-- ==================== INSTALL GUIDE BOTTOM SHEET ==================== -->
+  <div class="sheet-backdrop" id="installGuideBackdrop"></div>
+  <div class="sheet-panel" id="installGuidePanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="installGuideTitle">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="sheet-title" id="installGuideTitle">วิธีติดตั้งลงหน้าจอโฮม</div>
+        <div class="sheet-sub" id="installGuideSub">เปิดใช้งานเต็มจอเหมือนแอป ใช้งานออฟไลน์ได้ 100%</div>
+      </div>
+    </div>
+
+    <div class="ig-banner ok" id="installStandaloneNotice" style="display:none;">
+      <div class="ig-banner-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>เครื่องนี้ติดตั้งลงหน้าจอโฮมเรียบร้อยแล้ว</span>
+      </div>
+      <div class="ig-banner-desc">คุณกำลังใช้งานผ่านโหมดแอปเต็มจออยู่ สามารถดูวิธีด้านล่างไว้แนะนำเพื่อนร่วมงานได้</div>
+    </div>
+
+    <div class="ig-banner warn" id="installInAppWarning" style="display:none;">
+      <div class="ig-banner-head">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span id="installInAppTitle">กำลังเปิดผ่านเบราว์เซอร์ในแอป</span>
+      </div>
+      <div class="ig-banner-desc" id="installInAppDesc">เบราว์เซอร์ในแอปไม่สามารถกดติดตั้งได้โดยตรง กรุณาคัดลอกลิงก์แล้วนำไปวางเปิดใน Safari หรือ Chrome ก่อน</div>
+      <button type="button" class="btn btn-emerald btn-sm ig-copy-btn" id="installCopyLinkBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="installCopyLinkText">คัดลอกลิงก์เว็บนี้</span>
+      </button>
+    </div>
+
+    <div class="ig-native-wrap" id="installNativeCtaWrap" style="display:none;">
+      <button type="button" class="btn btn-emerald ig-native-btn" id="installNativeTriggerBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+        <span>ติดตั้งลงหน้าจอทันที (1 แตะ)</span>
+      </button>
+    </div>
+
+    <div class="dil-mode-segment ig-os-segment" id="installOsSwitcher" role="group" aria-label="เลือกระบบมือถือ">
+      <button type="button" class="dil-mode-btn ig-os-btn active" data-install-os="ios" aria-pressed="true">iOS (Safari)</button>
+      <button type="button" class="dil-mode-btn ig-os-btn" data-install-os="android" aria-pressed="false">Android (Chrome)</button>
+    </div>
+
+    <!-- iOS 3-Step Visual Guide (100% Offline Inline SVG) -->
+    <div class="ig-steps" id="installStepsIos">
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">1</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">เปิดลิงก์นี้ด้วยแอป Safari</div>
+            <div class="ig-step-desc">ถ้าเปิดมาจาก LINE / Facebook ให้กดคัดลอกลิงก์แล้ววางใน Safari ก่อน</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 54" fill="none">
+            <rect x="6" y="8" width="268" height="38" rx="19" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <circle cx="29" cy="27" r="12" fill="var(--blue-soft)" stroke="var(--blue)" stroke-width="1.4"/>
+            <polygon points="34,22 30.8,29 24,32 27.2,25" fill="var(--blue)"/>
+            <rect x="50" y="18" width="182" height="18" rx="9" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1"/>
+            <path d="M62 28.5v-3a3 3 0 0 1 6 0v3m-7 0h8v5h-8z" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="77" y="30.5" fill="var(--text)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Safari • Salary 2027</text>
+            <path d="M254 27a6 6 0 1 1-1.8-4.2M254 21v3.5h-3.5" stroke="var(--muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">2</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">แตะปุ่ม "แชร์" ด้านล่างหน้าจอ</div>
+            <div class="ig-step-desc">ไอคอนรูปกล่องสี่เหลี่ยมที่มีลูกศรชี้ขึ้น ตรงกลางแถบด้านล่างของ Safari</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 58" fill="none">
+            <rect x="6" y="7" width="268" height="44" rx="14" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <polyline points="38,23 32,29 38,35" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="82,23 88,29 82,35" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+            <circle cx="140" cy="29" r="18" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <path d="M136 25h-2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V27a2 2 0 0 0-2-2h-2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M140 31V18m0 0l-4.2 4.2M140 18l4.2 4.2" stroke="var(--accent)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M192 22h12a2 2 0 0 1 2 2v12l-4-2.4-4 2.4-4-2.4-2 1.2V24a2 2 0 0 1 0-2z" stroke="var(--muted)" stroke-width="1.7" stroke-linejoin="round"/>
+            <rect x="238" y="23" width="11" height="11" rx="2" stroke="var(--muted)" stroke-width="1.7"/>
+            <rect x="242" y="27" width="11" height="11" rx="2" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.7"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">3</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">เลือก "เพิ่มไปยังหน้าจอโฮม" แล้วกด "เพิ่ม"</div>
+            <div class="ig-step-desc">เลื่อนเมนูลงเล็กน้อย แตะรายการรูปเครื่องหมาย + แล้วกดยืนยันมุมขวาบน</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 56" fill="none">
+            <rect x="6" y="7" width="268" height="42" rx="13" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+            <rect x="18" y="16" width="24" height="24" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+            <path d="M30 22.5v11M24.5 28h11" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+            <text x="52" y="31.5" fill="var(--text)" font-size="11.5" font-weight="700" font-family="system-ui,sans-serif">เพิ่มไปยังหน้าจอโฮม</text>
+            <rect x="212" y="16" width="52" height="24" rx="12" fill="var(--accent)"/>
+            <text x="238" y="31.5" text-anchor="middle" fill="var(--accent-fg)" font-size="11" font-weight="800" font-family="system-ui,sans-serif">เพิ่ม</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android 3-Step Visual Guide (100% Offline Inline SVG) -->
+    <div class="ig-steps" id="installStepsAndroid" hidden>
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">1</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">เปิดใน Chrome แล้วแตะจุด 3 จุด (⋮) มุมขวาบน</div>
+            <div class="ig-step-desc">ถ้าเปิดผ่าน LINE / Facebook ให้คัดลอกลิงก์ไปเปิดใน Chrome ก่อน</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 54" fill="none">
+            <rect x="6" y="7" width="268" height="40" rx="13" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <rect x="16" y="15" width="182" height="24" rx="12" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1"/>
+            <path d="M27 28v-2.6a2.6 2.6 0 0 1 5.2 0V28m-6.2 0h7.2v4.6H26z" stroke="var(--muted)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="41" y="30.5" fill="var(--text)" font-size="10.5" font-weight="700" font-family="system-ui,sans-serif">Chrome • Salary 2027</text>
+            <rect x="208" y="19" width="16" height="16" rx="4" stroke="var(--muted)" stroke-width="1.6"/>
+            <text x="216" y="30.5" text-anchor="middle" fill="var(--muted)" font-size="9.5" font-weight="800" font-family="system-ui,sans-serif">1</text>
+            <circle cx="250" cy="27" r="15" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <circle cx="250" cy="21" r="2" fill="var(--accent)"/>
+            <circle cx="250" cy="27" r="2" fill="var(--accent)"/>
+            <circle cx="250" cy="33" r="2" fill="var(--accent)"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">2</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">เลือก "ติดตั้งแอป" หรือ "เพิ่มลงในหน้าจอหลัก"</div>
+            <div class="ig-step-desc">ในเมนูของ Chrome หรือ Samsung Internet แตะรายการที่มีรูปมือถือดาวน์โหลด</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 56" fill="none">
+            <rect x="6" y="7" width="268" height="42" rx="13" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
+            <rect x="18" y="14" width="22" height="28" rx="4.5" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>
+            <path d="M29 20v9m0 0l-3.2-3.2M29 29l3.2-3.2" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="25" y1="36.5" x2="33" y2="36.5" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            <text x="50" y="26.5" fill="var(--text)" font-size="11.2" font-weight="800" font-family="system-ui,sans-serif">ติดตั้งแอป / เพิ่มลงหน้าจอหลัก</text>
+            <text x="50" y="40" fill="var(--muted)" font-size="9.5" font-weight="600" font-family="system-ui,sans-serif">Install app • Add to Home screen</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ig-step-card">
+        <div class="ig-step-head">
+          <span class="ig-step-num">3</span>
+          <div class="ig-step-copy">
+            <div class="ig-step-title">แตะปุ่ม "ติดตั้ง" เพื่อสร้างไอคอนบนหน้าจอ</div>
+            <div class="ig-step-desc">รอสักครู่ ไอคอน Salary 2027 จะปรากฏบนหน้าจอโฮม เปิดใช้งานออฟไลน์ได้เลย</div>
+          </div>
+        </div>
+        <div class="ig-mockup" aria-hidden="true">
+          <svg viewBox="0 0 280 58" fill="none">
+            <rect x="6" y="6" width="268" height="46" rx="13" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <rect x="18" y="14" width="30" height="30" rx="8" fill="var(--accent)"/>
+            <text x="33" y="34" text-anchor="middle" fill="var(--accent-fg)" font-size="14" font-weight="900" font-family="system-ui,sans-serif">฿</text>
+            <text x="58" y="26" fill="var(--text)" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">Salary 2027</text>
+            <text x="58" y="40" fill="var(--muted)" font-size="9.5" font-weight="600" font-family="system-ui,sans-serif">พร้อมใช้งานออฟไลน์</text>
+            <rect x="196" y="16" width="68" height="26" rx="13" fill="var(--accent)"/>
+            <text x="230" y="33" text-anchor="middle" fill="var(--accent-fg)" font-size="11.5" font-weight="800" font-family="system-ui,sans-serif">ติดตั้ง</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-close-row">
+      <button type="button" class="btn btn-soft" id="installGuideCloseBtn">ปิด</button>
+    </div>
+  </div>
+
   <!-- ==================== QUICK THEME POPOVER ==================== -->
   <div class="theme-popover" id="themePopover" role="dialog" aria-label="เลือกธีมสี" aria-hidden="true">
     <div class="tp-group-lbl">มาตรฐาน &amp; โทนมืด</div>
@@ -6566,18 +7123,26 @@
        1. CONSTANTS & VERIFIED 2027 CALENDAR DATASET (ABT.058/2569)
        ============================================================ */
     const STORAGE_KEY = 'salary_2027_share_v1';
-    const APP_VERSION = 'v41';
-    const UPDATE_NOTICE_ID = '';
+    const UPDATE_SEEN_SESSION_KEY = 'salary_2027_seen_update_session_v1';
+    const INSTALL_DISMISS_KEY = 'salary_2027_install_cloud_dismissed_v1';
+    const APP_VERSION = 'v42';
+    const UPDATE_NOTICE_ID = 'v42';
     const APP_UPDATE_INFO = {
       title: 'มีอัปเดตใหม่',
       subtitle: 'เว็บอัปเดตเป็นเวอร์ชันล่าสุดให้อัตโนมัติแล้ว',
       items: [
-        'คิดค่ากะอัตโนมัติตามวันทำงานกะดึก (ไม่นับวันหยุดและวันลา)',
-        'รวมเบี้ยขยัน ค่าอาหาร และค่ากะไว้ในการ์ดเดียว กางแก้เฉพาะเดือนได้ทันที',
-        'ปรับปรุงความลื่นและสีไฮไลต์แต่ละโซนการ์ด'
+        'เพิ่มปุ่มลอยรูปเมฆและคู่มือติดตั้งลงหน้าจอโฮม รองรับ iOS, Android และลิงก์จาก LINE/Facebook',
+        'เพิ่มปุ่มติดตั้งแอปถาวรในหน้าตั้งค่า เผื่อต้องการติดตั้งภายหลัง',
+        'คิดค่ากะอัตโนมัติตามวันทำงานกะดึก พร้อมการ์ดเบี้ยขยัน • ค่ากะ • ค่าอาหารแบบ 3 ช่อง',
+        'เช็กอัปเดตใหม่อัตโนมัติเมื่อเปิดแอปกลับมาจากเบื้องหลัง'
       ]
     };
     let forceBellPreview = false;
+    let forceInstallCloudPreview = false;
+    let sessionSeenUpdateVerFallback = '';
+    let installDismissFallback = false;
+    let deferredInstallPrompt = null;
+    let appInstalledRuntime = false;
     const SSO_LOCKED = 875;
     const FOOD_BASE_PER_DAY = 40;
     const FOOD_OT_PER_DAY = 30;
@@ -6928,6 +7493,7 @@
     function openLeaveSheet(d) {
       closeThemePopover();
       closeUpdatePopover();
+      closeInstallGuideSheet();
       const isHolOt = isHolidayOtDay(state, d);
       if (d.isHoliday && !isHolOt) {
         showToast(`${d.day} ${TH_MONTHS_SHORT[d.m - 1]} เป็นวันหยุด — แตะติ๊ก OT 1+3 ก่อนจึงจะจดสาย/ลืมสแกนบัตรได้`);
@@ -7078,6 +7644,7 @@
         pn.classList.add('open');
         pn.setAttribute('aria-hidden', 'false');
       }
+      syncInstallCloudDuckState();
       return true;
     }
 
@@ -7090,6 +7657,7 @@
         pn.classList.remove('open');
         pn.setAttribute('aria-hidden', 'true');
       }
+      syncInstallCloudDuckState();
     }
 
     function getEffectiveMonthConfig(st, cycleId) {
@@ -7247,7 +7815,7 @@
           if (d.shiftCol === myShift) dayShiftDays++;
           else {
             nightShiftDays++;
-            if (!isLeaveAbsent) shiftAutoDays++;
+            if (!isLeaveAbsent && effectiveOt !== 'hol') shiftAutoDays++;
           }
         }
       }
@@ -7580,6 +8148,7 @@
       const qfx = params.get('fx');
       if (qfx === 'full' || qfx === 'lite' || qfx === 'off') state.fxLevel = qfx;
       if (params.get('bell') === '1') forceBellPreview = true;
+      if (params.get('install') === '1') forceInstallCloudPreview = true;
       const qm = params.get('month');
       if (qm) {
         const idx = CYCLES.findIndex(c => c.id === qm);
@@ -8868,6 +9437,7 @@
     function openShareCardSheet(mode = 'monthly') {
       closeThemePopover();
       closeUpdatePopover();
+      closeInstallGuideSheet();
       activeShareMode = mode === 'wrapped' ? 'wrapped' : 'monthly';
       const title = document.getElementById('shareCardTitle');
       if (title) title.textContent = activeShareMode === 'wrapped' ? 'การ์ดสรุปทั้งปี 2027 Wrapped' : 'การ์ดสลิปประจำเดือน';
@@ -8892,6 +9462,7 @@
         pn.classList.add('open');
         pn.setAttribute('aria-hidden', 'false');
       }
+      syncInstallCloudDuckState();
     }
 
     function closeShareCardSheet() {
@@ -8902,6 +9473,7 @@
         pn.classList.remove('open');
         pn.setAttribute('aria-hidden', 'true');
       }
+      syncInstallCloudDuckState();
     }
 
     function syncExtraSettingsUI() {
@@ -10376,7 +10948,7 @@
         const nightAbsentExpr = LEAVE_TYPES.filter(lv => lv.blocksOt).map(lv => (
           `COUNTIFS(C22:C${lastDayRow},"กะดึก",H22:H${lastDayRow},"${lv.name}")`
         )).join('+');
-        const b10Formula = `(COUNTIF(C22:C${lastDayRow},"กะดึก")-(${nightAbsentExpr}))*${asX.rate}`;
+        const b10Formula = `(COUNTIF(C22:C${lastDayRow},"กะดึก")-(${nightAbsentExpr})-COUNTIFS(C22:C${lastDayRow},"กะดึก",F22:F${lastDayRow},1))*${asX.rate}`;
         rows.push(`<row r="10">${cellStr('A10', 'ค่ากะ', 0)}${cellFormula('B10', b10Formula, sum.effectiveShift, 3)}${cellStr('C10', `อัตโนมัติ (กะดึก×${asX.rate} ฿ • ไม่นับหยุด/ลา)`, 0)}</row>`);
       } else {
         const c10Note = (asX && asX.hasOverride) ? 'แก้เฉพาะเดือน' : 'กำหนดคงที่';
@@ -10628,6 +11200,7 @@
 
     // Expose pure engine for optional automated verification in Node
     window.__SALARY_APP__ = {
+      APP_VERSION, UPDATE_NOTICE_ID, APP_UPDATE_INFO,
       CYCLES, DEFAULT_CONFIG, SSO_LOCKED,
       TRAD_HOLIDAYS, COMP_HOLIDAYS, EXTRA_HOLIDAYS, LOCKED_DAYS,
       getDayMeta, getCycleDays, computeBonusGrade, computeCycleSummary, buildXlsxBytes,
@@ -10636,6 +11209,15 @@
       getTodayIsoLocal, findCycleIdxForIso, computeCycleCountdown,
       computeGoalProgress, calcThaiPit, computeAnnualTaxAndPvd,
       buildIcsText, renderShareCardCanvas, applyPrivacyMode, applyNavStyle,
+      isLocalPreviewHost: () => isLocalPreviewHost(),
+      getSeenUpdateVer: () => getSeenUpdateVer(),
+      hasUnreadUpdate: () => hasUnreadUpdate(),
+      openUpdatePopover: () => openUpdatePopover(),
+      closeUpdatePopover: () => closeUpdatePopover(),
+      detectInstallEnv: () => detectInstallEnv(),
+      isStandaloneApp: () => isStandaloneApp(),
+      openInstallGuideSheet: (os) => openInstallGuideSheet(os),
+      closeInstallGuideSheet: () => closeInstallGuideSheet(),
       getActiveCycleId: () => CYCLES[activeCycleIdx].id,
       resolveSwipeDelta: (dx, dy, dtMs) => resolveSwipeDelta(dx, dy, dtMs),
       simulateSwipe: (dx, dy, dtMs) => {
@@ -10677,9 +11259,51 @@
     const updateBellBtn = document.getElementById('updateBellBtn');
     const updatePopover = document.getElementById('updatePopover');
     const updateAckBtn = document.getElementById('updateAckBtn');
+    const installCloudWrap = document.getElementById('installCloudWrap');
+    const installCloudBtn = document.getElementById('installCloudBtn');
+    const installCloudBubbleBtn = document.getElementById('installCloudBubbleBtn');
+    const installCloudDismissBtn = document.getElementById('installCloudDismissBtn');
+    const installGuideBackdrop = document.getElementById('installGuideBackdrop');
+    const installGuidePanel = document.getElementById('installGuidePanel');
+    const installGuideCloseBtn = document.getElementById('installGuideCloseBtn');
+    const installCopyLinkBtn = document.getElementById('installCopyLinkBtn');
+    const installNativeTriggerBtn = document.getElementById('installNativeTriggerBtn');
+    const settingsInstallAppBtn = document.getElementById('settingsInstallAppBtn');
+
+    function isLocalPreviewHost() {
+      const proto = String(location.protocol || '').toLowerCase();
+      const host = String(location.hostname || '').toLowerCase();
+      return proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '::1' || host === '[::1]';
+    }
+
+    function getSeenUpdateVer() {
+      if (isLocalPreviewHost()) {
+        try {
+          return sessionStorage.getItem(UPDATE_SEEN_SESSION_KEY) || '';
+        } catch (e) {
+          return sessionSeenUpdateVerFallback;
+        }
+      }
+      return typeof state.lastSeenUpdateVer === 'string' ? state.lastSeenUpdateVer : '';
+    }
+
+    function markUpdateAsSeen(ver) {
+      if (!ver) return;
+      if (isLocalPreviewHost()) {
+        sessionSeenUpdateVerFallback = ver;
+        try {
+          sessionStorage.setItem(UPDATE_SEEN_SESSION_KEY, ver);
+        } catch (e) {}
+        return;
+      }
+      if (state.lastSeenUpdateVer !== ver) {
+        state.lastSeenUpdateVer = ver;
+        saveState();
+      }
+    }
 
     function hasUnreadUpdate() {
-      return forceBellPreview || (Boolean(UPDATE_NOTICE_ID) && state.lastSeenUpdateVer !== UPDATE_NOTICE_ID);
+      return forceBellPreview || (Boolean(UPDATE_NOTICE_ID) && getSeenUpdateVer() !== UPDATE_NOTICE_ID);
     }
 
     function syncUpdateBellUI() {
@@ -10714,11 +11338,13 @@
       updatePopover.setAttribute('aria-hidden', 'true');
       if (updateBellBtn) updateBellBtn.setAttribute('aria-expanded', 'false');
       syncUpdateBellUI();
+      syncInstallCloudDuckState();
     }
 
     function openUpdatePopover() {
       if (!updatePopover || !updateBellBtn) return;
       closeThemePopover();
+      closeInstallGuideSheet();
       const rect = updateBellBtn.getBoundingClientRect();
       const popW = Math.min(304, Math.max(0, window.innerWidth - 24));
       const maxRight = Math.max(12, window.innerWidth - popW - 12);
@@ -10729,13 +11355,13 @@
       updatePopover.setAttribute('aria-hidden', 'false');
       updateBellBtn.setAttribute('aria-expanded', 'true');
       forceBellPreview = false;
-      if (UPDATE_NOTICE_ID && state.lastSeenUpdateVer !== UPDATE_NOTICE_ID) {
-        state.lastSeenUpdateVer = UPDATE_NOTICE_ID;
-        saveState();
+      if (UPDATE_NOTICE_ID && getSeenUpdateVer() !== UPDATE_NOTICE_ID) {
+        markUpdateAsSeen(UPDATE_NOTICE_ID);
       }
       updateBellBtn.classList.remove('is-unread');
       updateBellBtn.setAttribute('aria-label', 'รายละเอียดอัปเดต');
       updateBellBtn.setAttribute('title', 'รายละเอียดอัปเดต');
+      syncInstallCloudDuckState();
     }
 
     function closeThemePopover() {
@@ -10743,11 +11369,13 @@
       themePopover.classList.remove('open');
       themePopover.setAttribute('aria-hidden', 'true');
       if (themeToggleBtn) themeToggleBtn.setAttribute('aria-expanded', 'false');
+      syncInstallCloudDuckState();
     }
 
     function openThemePopover() {
       if (!themePopover || !themeToggleBtn) return;
       closeUpdatePopover();
+      closeInstallGuideSheet();
       const rect = themeToggleBtn.getBoundingClientRect();
       const popW = Math.min(296, Math.max(0, window.innerWidth - 24));
       const maxRight = Math.max(12, window.innerWidth - popW - 12);
@@ -10757,7 +11385,341 @@
       themePopover.classList.add('open');
       themePopover.setAttribute('aria-hidden', 'false');
       themeToggleBtn.setAttribute('aria-expanded', 'true');
+      syncInstallCloudDuckState();
     }
+
+    /* ============================================================
+       FLOATING CLOUD INSTALL POPUP & INSTALL GUIDE CONTROLLER
+       ============================================================ */
+    function isStandaloneApp() {
+      if (appInstalledRuntime) return true;
+      try {
+        if (window.navigator && window.navigator.standalone === true) return true;
+        if (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches
+        )) return true;
+        if (document.referrer && document.referrer.startsWith('android-app://')) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function detectInstallEnv() {
+      const ua = String((navigator && navigator.userAgent) || '');
+      const platform = String((navigator && navigator.platform) || '');
+      const touchPts = Number((navigator && navigator.maxTouchPoints) || 0);
+      const isIOS = /iPad|iPhone|iPod/i.test(ua) || (platform === 'MacIntel' && touchPts > 1);
+      const isAndroid = /Android/i.test(ua);
+      let inAppName = '';
+      if (/\bLine\//i.test(ua)) inAppName = 'LINE';
+      else if (/\bMessenger|FBAN\/Messenger|FB_IAB\/Orca-Android|FBAN\/Orca-Android|FBAN\/LightSpeed/i.test(ua)) inAppName = 'Messenger';
+      else if (/\bFBAN|\bFBAV|\bFB_IAB/i.test(ua)) inAppName = 'Facebook';
+      else if (/\bInstagram/i.test(ua)) inAppName = 'Instagram';
+      else if (/\bTikTok|BytedanceWebview|musical_ly/i.test(ua)) inAppName = 'TikTok';
+      else if (/;\s*wv\)/i.test(ua)) inAppName = 'เบราว์เซอร์ในแอป';
+      const isInApp = Boolean(inAppName);
+      const isLocalFile = String(location.protocol || '').toLowerCase() === 'file:';
+      return {
+        isIOS,
+        isAndroid,
+        isInApp,
+        inAppName,
+        isLocalFile,
+        defaultOs: isIOS ? 'ios' : 'android'
+      };
+    }
+
+    function isInstallCloudDismissed() {
+      if (forceInstallCloudPreview) return false;
+      try {
+        return localStorage.getItem(INSTALL_DISMISS_KEY) === '1';
+      } catch (e) {
+        return installDismissFallback;
+      }
+    }
+
+    function setInstallCloudDismissed(val) {
+      installDismissFallback = Boolean(val);
+      try {
+        if (val) localStorage.setItem(INSTALL_DISMISS_KEY, '1');
+        else localStorage.removeItem(INSTALL_DISMISS_KEY);
+      } catch (e) {}
+    }
+
+    function isAnyOverlayOpen() {
+      const ids = ['leaveSheetPanel', 'shareCardPanel', 'installGuidePanel', 'themePopover', 'updatePopover'];
+      return ids.some(id => {
+        const el = document.getElementById(id);
+        return Boolean(el && el.classList.contains('open'));
+      });
+    }
+
+    function syncInstallCloudDuckState() {
+      if (!installCloudWrap) return;
+      installCloudWrap.classList.toggle('is-ducked', isAnyOverlayOpen());
+    }
+
+    function syncInstallUI() {
+      const standalone = isStandaloneApp();
+      const dismissed = isInstallCloudDismissed();
+      const env = detectInstallEnv();
+      const showCloud = !standalone && !dismissed;
+      if (installCloudWrap) {
+        installCloudWrap.hidden = !showCloud;
+      }
+      document.documentElement.classList.toggle('has-install-cloud', showCloud);
+      syncInstallCloudDuckState();
+
+      const btnTxt = document.getElementById('settingsInstallBtnText');
+      const chipEl = document.getElementById('settingsInstallChip');
+      if (btnTxt) {
+        btnTxt.textContent = standalone ? 'ติดตั้งแอปลงหน้าจอโฮมแล้ว' : 'ติดตั้งแอปลงหน้าจอโฮม';
+      }
+      const canNativeInstall = !standalone && !env.isInApp && !env.isIOS && Boolean(deferredInstallPrompt);
+      if (chipEl) {
+        if (standalone) chipEl.textContent = 'พร้อมใช้งาน ✓';
+        else if (canNativeInstall) chipEl.textContent = 'แตะติดตั้งทันที';
+        else if (env.isInApp) chipEl.textContent = `วิธีเปิดจาก ${env.inAppName}`;
+        else chipEl.textContent = env.isIOS ? 'วิธีติดตั้ง iOS' : 'iOS / Android';
+      }
+
+      const nativeWrap = document.getElementById('installNativeCtaWrap');
+      if (nativeWrap) {
+        nativeWrap.style.display = canNativeInstall ? 'block' : 'none';
+      }
+      const standaloneNotice = document.getElementById('installStandaloneNotice');
+      if (standaloneNotice) {
+        standaloneNotice.style.display = standalone ? 'flex' : 'none';
+      }
+    }
+
+    let activeInstallGuideOs = 'ios';
+    function setInstallGuideOs(os) {
+      activeInstallGuideOs = (os === 'ios') ? 'ios' : 'android';
+      document.querySelectorAll('#installOsSwitcher .ig-os-btn').forEach(btn => {
+        const on = btn.dataset.installOs === activeInstallGuideOs;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const iosSteps = document.getElementById('installStepsIos');
+      const andSteps = document.getElementById('installStepsAndroid');
+      if (iosSteps) iosSteps.hidden = activeInstallGuideOs !== 'ios';
+      if (andSteps) andSteps.hidden = activeInstallGuideOs !== 'android';
+    }
+
+    function openInstallGuideSheet(preferredOs = '') {
+      closeThemePopover();
+      closeUpdatePopover();
+      closeLeaveSheet();
+      closeShareCardSheet();
+      const env = detectInstallEnv();
+      const targetOs = (preferredOs === 'ios' || preferredOs === 'android') ? preferredOs : env.defaultOs;
+      setInstallGuideOs(targetOs);
+
+      const inAppBox = document.getElementById('installInAppWarning');
+      const inAppTitle = document.getElementById('installInAppTitle');
+      const inAppDesc = document.getElementById('installInAppDesc');
+      if (inAppBox) {
+        if (env.isInApp) {
+          inAppBox.style.display = 'flex';
+          if (inAppTitle) inAppTitle.textContent = `กำลังเปิดผ่าน ${env.inAppName} — ต้องเปิดในเบราว์เซอร์หลักก่อน`;
+          if (inAppDesc) {
+            inAppDesc.textContent = env.isIOS
+              ? 'เบราว์เซอร์ในแอปไม่สามารถกดติดตั้งได้โดยตรง แตะ "คัดลอกลิงก์" ด้านล่าง แล้วนำไปวางเปิดใน Safari'
+              : 'เบราว์เซอร์ในแอปไม่สามารถกดติดตั้งได้โดยตรง แตะ "คัดลอกลิงก์" ด้านล่าง แล้วนำไปวางเปิดใน Chrome';
+          }
+        } else {
+          inAppBox.style.display = 'none';
+        }
+      }
+
+      const copyTextEl = document.getElementById('installCopyLinkText');
+      if (copyTextEl) copyTextEl.textContent = 'คัดลอกลิงก์เว็บนี้';
+
+      syncInstallUI();
+      if (installGuideBackdrop) installGuideBackdrop.classList.add('open');
+      if (installGuidePanel) {
+        installGuidePanel.classList.add('open');
+        installGuidePanel.setAttribute('aria-hidden', 'false');
+        installGuidePanel.scrollTop = 0;
+      }
+      syncInstallCloudDuckState();
+    }
+
+    function closeInstallGuideSheet() {
+      if (installGuideBackdrop) installGuideBackdrop.classList.remove('open');
+      if (installGuidePanel) {
+        installGuidePanel.classList.remove('open');
+        installGuidePanel.setAttribute('aria-hidden', 'true');
+      }
+      syncInstallCloudDuckState();
+    }
+
+    async function triggerInstallAction() {
+      triggerHaptic(8);
+      const env = detectInstallEnv();
+      if (!isStandaloneApp() && !env.isInApp && !env.isIOS && deferredInstallPrompt) {
+        const promptEv = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        syncInstallUI();
+        try {
+          await promptEv.prompt();
+          const choice = await promptEv.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            closeInstallGuideSheet();
+            showToast('กำลังติดตั้ง Salary 2027 ลงหน้าจอโฮม...', true);
+          } else {
+            showToast('ยกเลิกการติดตั้ง — แตะอีกครั้งเพื่อดูคู่มือติดตั้ง', false);
+          }
+          return;
+        } catch (e) {
+          /* Fall back to visual install guide sheet */
+        }
+      }
+      openInstallGuideSheet();
+    }
+
+    function getCleanShareUrl() {
+      try {
+        const u = new URL(window.location.href);
+        if (u.protocol === 'https:' || u.protocol === 'http:') {
+          u.searchParams.delete('bell');
+          u.searchParams.delete('install');
+          return u.toString();
+        }
+      } catch (e) {}
+      return String(window.location.href || '');
+    }
+
+    async function copyInstallLink() {
+      const url = getCleanShareUrl();
+      const env = detectInstallEnv();
+      let copied = false;
+      if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        try {
+          await navigator.clipboard.writeText(url);
+          copied = true;
+        } catch (e) {}
+      }
+      if (!copied) {
+        const ta = document.createElement('textarea');
+        try {
+          ta.value = url;
+          ta.setAttribute('aria-hidden', 'true');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.left = '0';
+          ta.style.width = '1px';
+          ta.style.height = '1px';
+          ta.style.padding = '0';
+          ta.style.border = '0';
+          ta.style.opacity = '0';
+          ta.style.fontSize = '16px';
+          document.body.appendChild(ta);
+          if (env.isIOS) {
+            ta.contentEditable = 'true';
+            ta.readOnly = false;
+            try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+            const range = document.createRange();
+            range.selectNodeContents(ta);
+            const sel = window.getSelection();
+            if (sel) {
+              sel.removeAllRanges();
+              sel.addRange(range);
+            }
+            ta.setSelectionRange(0, url.length);
+          } else {
+            ta.readOnly = true;
+            try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); }
+            ta.select();
+            ta.setSelectionRange(0, url.length);
+          }
+          copied = document.execCommand('copy');
+        } catch (e) {
+        } finally {
+          ta.remove();
+        }
+      }
+      const copyTextEl = document.getElementById('installCopyLinkText');
+      if (copied) {
+        if (copyTextEl) copyTextEl.textContent = 'คัดลอกลิงก์แล้ว ✓';
+        const targetBrowser = env.isIOS ? 'Safari' : (env.isAndroid ? 'Chrome' : 'Safari หรือ Chrome');
+        showToast(`คัดลอกลิงก์แล้ว — นำไปวางเปิดใน ${targetBrowser} ได้เลย`, true);
+      } else {
+        showToast('คัดลอกอัตโนมัติไม่สำเร็จ กรุณาคัดลอกลิงก์จากแถบที่อยู่ด้านบน');
+      }
+    }
+
+    if (installCloudBtn) {
+      installCloudBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerInstallAction();
+      });
+    }
+    if (installCloudBubbleBtn) {
+      installCloudBubbleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerInstallAction();
+      });
+    }
+    if (installCloudDismissBtn) {
+      installCloudDismissBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerHaptic(6);
+        forceInstallCloudPreview = false;
+        setInstallCloudDismissed(true);
+        syncInstallUI();
+        showToast('ซ่อนปุ่มติดตั้งแล้ว — ติดตั้งทีหลังได้ในหน้าตั้งค่า', false);
+      });
+    }
+    if (settingsInstallAppBtn) {
+      settingsInstallAppBtn.addEventListener('click', () => triggerInstallAction());
+    }
+    if (installNativeTriggerBtn) {
+      installNativeTriggerBtn.addEventListener('click', () => triggerInstallAction());
+    }
+    if (installCopyLinkBtn) {
+      installCopyLinkBtn.addEventListener('click', () => {
+        triggerHaptic(6);
+        copyInstallLink();
+      });
+    }
+    if (installGuideBackdrop) {
+      installGuideBackdrop.addEventListener('click', closeInstallGuideSheet);
+    }
+    if (installGuideCloseBtn) {
+      installGuideCloseBtn.addEventListener('click', closeInstallGuideSheet);
+    }
+    document.querySelectorAll('#installOsSwitcher .ig-os-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        triggerHaptic(6);
+        setInstallGuideOs(btn.dataset.installOs);
+      });
+    });
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      syncInstallUI();
+    });
+
+    window.addEventListener('appinstalled', () => {
+      appInstalledRuntime = true;
+      deferredInstallPrompt = null;
+      closeInstallGuideSheet();
+      syncInstallUI();
+      showToast('ติดตั้ง Salary 2027 ลงหน้าจอโฮมเรียบร้อยแล้ว!', true);
+    });
+
+    try {
+      if (window.matchMedia) {
+        const dmMq = window.matchMedia('(display-mode: standalone)');
+        const onDmChange = () => syncInstallUI();
+        if (typeof dmMq.addEventListener === 'function') dmMq.addEventListener('change', onDmChange);
+        else if (typeof dmMq.addListener === 'function') dmMq.addListener(onDmChange);
+      }
+    } catch (e) {}
 
     if (updateBellBtn) {
       updateBellBtn.addEventListener('click', (e) => {
@@ -11133,7 +12095,9 @@
             showToast('ไฟล์ .json ไม่ใช่ไฟล์สำรองของ Salary Planner');
             return;
           }
+          const keepSeenVer = state.lastSeenUpdateVer;
           state = normalizeState(parsed);
+          state.lastSeenUpdateVer = keepSeenVer;
           activeCycleIdx = resolveInitialCycleIdx(state);
           lastGradeTier = 'none';
           lastSelectedBarIdx = -1;
@@ -11318,6 +12282,7 @@
         if (activeLeaveDay || (themePopover && themePopover.classList.contains('open')) || (updatePopover && updatePopover.classList.contains('open'))) return;
         const sharePn = document.getElementById('shareCardPanel');
         if (sharePn && sharePn.classList.contains('open')) return;
+        if (installGuidePanel && installGuidePanel.classList.contains('open')) return;
         const tag = e.target && e.target.tagName;
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (e.key === 'ArrowRight' && activeCycleIdx < CYCLES.length - 1) selectCycle(activeCycleIdx + 1);
@@ -11349,6 +12314,7 @@
       if (e.key === 'Escape') {
         if (activeLeaveDay) closeLeaveSheet();
         closeShareCardSheet();
+        closeInstallGuideSheet();
       }
     });
 
@@ -11752,37 +12718,110 @@
     applyPrivacyMode(state.privacyMode, false);
     applyFxLevel(state.fxLevel, false);
     syncUpdateBellUI();
+    syncInstallUI();
     initCalendarSwipe();
     initChromeMotion();
     switchTab(activeTab);
 
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-      const hadController = !!navigator.serviceWorker.controller;
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '::1' || location.hostname === '[::1]')) {
+      const hadInitialController = !!navigator.serviceWorker.controller;
+      let hasController = hadInitialController;
+      let firstInstallToastShown = false;
       let swReloaded = false;
+      const SW_UPDATE_MIN_INTERVAL_MS = 5 * 60 * 1000;
+      let swRegistration = null;
+      let lastSwUpdateCheckAt = 0;
+
+      const runSwUpdate = (reg, stamp) => {
+        if (!reg) return;
+        lastSwUpdateCheckAt = stamp;
+        reg.update()
+          .then(() => {
+            lastSwUpdateCheckAt = Date.now();
+          })
+          .catch(() => {
+            if (navigator.onLine === false && lastSwUpdateCheckAt === stamp) {
+              lastSwUpdateCheckAt = 0;
+            }
+          });
+      };
+
+      const checkSwUpdateThrottled = () => {
+        if (document.visibilityState !== 'visible') return;
+        if (navigator.onLine === false) return;
+        const now = Date.now();
+        if (now - lastSwUpdateCheckAt < SW_UPDATE_MIN_INTERVAL_MS) return;
+        if (swRegistration) {
+          runSwUpdate(swRegistration, now);
+        } else if (typeof navigator.serviceWorker.getRegistration === 'function') {
+          navigator.serviceWorker.getRegistration('./')
+            .then((reg) => {
+              if (!reg) return;
+              swRegistration = reg;
+              const checkNow = Date.now();
+              if (checkNow - lastSwUpdateCheckAt < SW_UPDATE_MIN_INTERVAL_MS) return;
+              runSwUpdate(reg, checkNow);
+            })
+            .catch(() => {});
+        }
+      };
+
+      if (typeof navigator.serviceWorker.getRegistration === 'function') {
+        navigator.serviceWorker.getRegistration('./')
+          .then((reg) => {
+            if (reg && !swRegistration) {
+              swRegistration = reg;
+            }
+          })
+          .catch(() => {});
+      }
+
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (hadController && !swReloaded) {
+        if (hasController && !swReloaded) {
           swReloaded = true;
           window.location.reload();
+        } else {
+          hasController = true;
         }
       });
-      window.addEventListener('load', () => {
+
+      document.addEventListener('visibilitychange', checkSwUpdateThrottled);
+      window.addEventListener('pageshow', (e) => {
+        if (e && e.persisted) checkSwUpdateThrottled();
+      });
+
+      const registerServiceWorker = () => {
+        const bootStamp = navigator.onLine !== false ? Date.now() : 0;
+        if (bootStamp) lastSwUpdateCheckAt = bootStamp;
         navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
           .then((reg) => {
-            reg.update().catch(() => {});
-            if (!hadController) {
+            swRegistration = reg;
+            if (navigator.onLine !== false) {
+              runSwUpdate(reg, bootStamp || Date.now());
+            } else if (bootStamp && lastSwUpdateCheckAt === bootStamp) {
+              lastSwUpdateCheckAt = 0;
+            }
+            if (!hadInitialController) {
               reg.addEventListener('updatefound', () => {
                 const nw = reg.installing;
                 if (!nw) return;
                 nw.addEventListener('statechange', () => {
-                  if (nw.state === 'activated' && !hadController) {
+                  if (nw.state === 'activated' && !hadInitialController && !firstInstallToastShown) {
+                    firstInstallToastShown = true;
                     showToast('พร้อมใช้งานออฟไลน์แล้ว (เพิ่มลงหน้าจอโฮมได้เลย)', true);
                   }
                 });
               });
             }
           })
-          .catch(() => {});
-      });
+          .catch(() => {
+            if (bootStamp && lastSwUpdateCheckAt === bootStamp) {
+              lastSwUpdateCheckAt = 0;
+            }
+          });
+      };
+      if (document.readyState === 'complete') registerServiceWorker();
+      else window.addEventListener('load', registerServiceWorker);
     }
   })();
   </script>
