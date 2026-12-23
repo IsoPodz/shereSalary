@@ -93,10 +93,11 @@
       --shadow-hero: 0 12px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
       /* Brand & Status Accents */
-      --accent: #059669;
-      --accent-rgb: 5, 150, 105;
+      --accent: #047857;
+      --accent-rgb: 4, 120, 87;
       --accent-2: #34d399;
       --accent-fg: #ffffff;
+      --accent-text: #065f46;
       --accent-soft: rgba(16, 185, 129, 0.12);
       --accent-glow: rgba(16, 185, 129, 0.36);
       --hero-net-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.09));
@@ -140,13 +141,13 @@
 
       /* Grade Colors */
       --grade-a: #059669;
-      --grade-a-bg: linear-gradient(135deg, #10b981, #eab308);
+      --grade-a-bg: linear-gradient(135deg, #047857, #a16207);
       --grade-b: #0284c7;
-      --grade-b-bg: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --grade-b-bg: linear-gradient(135deg, #0369a1, #1d4ed8);
       --grade-c: #d97706;
-      --grade-c-bg: linear-gradient(135deg, #f59e0b, #ea580c);
+      --grade-c-bg: linear-gradient(135deg, #b45309, #c2410c);
       --grade-d: #dc2626;
-      --grade-d-bg: linear-gradient(135deg, #ef4444, #be123c);
+      --grade-d-bg: linear-gradient(135deg, #b91c1c, #9f1239);
 
       /* Layout */
       --nav-h: 68px;
@@ -198,7 +199,8 @@
       --accent: #10b981;
       --accent-rgb: 16, 185, 129;
       --accent-2: #34d399;
-      --accent-fg: #ffffff;
+      --accent-fg: #052e16;
+      --accent-text: #34d399;
       --accent-soft: rgba(16, 185, 129, 0.18);
       --accent-glow: rgba(16, 185, 129, 0.48);
       --hero-net-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(4, 120, 87, 0.16));
@@ -259,7 +261,8 @@
       --accent: #10b981;
       --accent-rgb: 16, 185, 129;
       --accent-2: #34d399;
-      --accent-fg: #ffffff;
+      --accent-fg: #052e16;
+      --accent-text: #065f46;
       --accent-soft: rgba(16, 185, 129, 0.14);
       --accent-glow: rgba(16, 185, 129, 0.36);
       --hero-net-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.20), rgba(52, 211, 153, 0.08));
@@ -289,6 +292,7 @@
       --accent-rgb: 124, 58, 237;
       --accent-2: #a78bfa;
       --accent-fg: #ffffff;
+      --accent-text: #5b21b6;
       --accent-soft: rgba(124, 58, 237, 0.13);
       --accent-glow: rgba(124, 58, 237, 0.34);
       --hero-net-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(167, 139, 250, 0.08));
@@ -318,6 +322,7 @@
       --accent-rgb: 219, 39, 119;
       --accent-2: #f472b6;
       --accent-fg: #ffffff;
+      --accent-text: #9d174d;
       --accent-soft: rgba(219, 39, 119, 0.12);
       --accent-glow: rgba(219, 39, 119, 0.34);
       --hero-net-bg: linear-gradient(135deg, rgba(219, 39, 119, 0.17), rgba(244, 114, 182, 0.08));
@@ -343,10 +348,11 @@
       --muted: #8a6c5d;
       --border: rgba(53, 35, 27, 0.10);
       --border-strong: rgba(53, 35, 27, 0.18);
-      --accent: #e06b3c;
-      --accent-rgb: 224, 107, 60;
+      --accent: #c2410c;
+      --accent-rgb: 194, 65, 12;
       --accent-2: #fb923c;
       --accent-fg: #ffffff;
+      --accent-text: #9a3412;
       --accent-soft: rgba(224, 107, 60, 0.13);
       --accent-glow: rgba(224, 107, 60, 0.34);
       --amber: #ca8a04;
@@ -380,9 +386,36 @@
       --accent: #10b981;
       --accent-rgb: 16, 185, 129;
       --accent-2: #34d399;
-      --accent-fg: #ffffff;
+      --accent-fg: #052e16;
+      --accent-text: #34d399;
       --accent-soft: rgba(16, 185, 129, 0.18);
       --accent-glow: rgba(16, 185, 129, 0.46);
+    }
+
+    html[data-theme="dark"] .btn-emerald .offline-chip,
+    html[data-theme="amoled"] .btn-emerald .offline-chip,
+    html[data-theme="matcha"] .btn-emerald .offline-chip {
+      background: rgba(255, 255, 255, 0.24);
+      color: #052e16;
+    }
+
+    html[data-theme="dark"] .month-pill.active.has-bonus::after,
+    html[data-theme="amoled"] .month-pill.active.has-bonus::after,
+    html[data-theme="matcha"] .month-pill.active.has-bonus::after {
+      background: #052e16;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="dark"] .month-pill.active.is-next-year,
+    html[data-theme="amoled"] .month-pill.active.is-next-year,
+    html[data-theme="matcha"] .month-pill.active.is-next-year {
+      border-color: rgba(5, 46, 22, 0.45);
+    }
+
+    html[data-theme="dark"] .switch.on::after,
+    html[data-theme="amoled"] .switch.on::after,
+    html[data-theme="matcha"] .switch.on::after {
+      background: #052e16;
     }
 
     html[data-theme="carbon"] {
@@ -405,6 +438,7 @@
       --accent-rgb: 245, 158, 11;
       --accent-2: #fbbf24;
       --accent-fg: #181208;
+      --accent-text: #f59e0b;
       --accent-soft: rgba(245, 158, 11, 0.18);
       --accent-glow: rgba(245, 158, 11, 0.44);
       --amber: #ff7a3d;
@@ -432,6 +466,14 @@
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
     }
 
+    html[data-theme="carbon"] .month-pill.active.is-next-year {
+      border-color: rgba(24, 18, 8, 0.45);
+    }
+
+    html[data-theme="carbon"] .switch.on::after {
+      background: #181208;
+    }
+
     html[data-theme="obsidian"] {
       --bg: #070709;
       --bg-grad: radial-gradient(circle at 14% 0%, rgba(228, 228, 231, 0.08), transparent 46%),
@@ -452,6 +494,7 @@
       --accent-rgb: 228, 228, 231;
       --accent-2: #ffffff;
       --accent-fg: #09090b;
+      --accent-text: #e4e4e7;
       --accent-soft: rgba(228, 228, 231, 0.14);
       --accent-glow: rgba(228, 228, 231, 0.30);
       --hero-net-bg: linear-gradient(135deg, rgba(228, 228, 231, 0.16), rgba(113, 113, 122, 0.08));
@@ -474,6 +517,10 @@
     html[data-theme="obsidian"] .month-pill.active.has-bonus::after {
       background: #09090b;
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="obsidian"] .month-pill.active.is-next-year {
+      border-color: rgba(9, 9, 11, 0.45);
     }
 
     html[data-theme="obsidian"] .switch.on::after {
@@ -500,6 +547,7 @@
       --accent-rgb: 216, 181, 116;
       --accent-2: #f0dbb0;
       --accent-fg: #18130b;
+      --accent-text: #d8b574;
       --accent-soft: rgba(216, 181, 116, 0.16);
       --accent-glow: rgba(216, 181, 116, 0.42);
       --amber: #e69d5c;
@@ -527,6 +575,10 @@
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
     }
 
+    html[data-theme="obsidianGold"] .month-pill.active.is-next-year {
+      border-color: rgba(24, 19, 11, 0.45);
+    }
+
     html[data-theme="obsidianGold"] .switch.on::after {
       background: #18130b;
     }
@@ -551,6 +603,7 @@
       --accent-rgb: 148, 104, 29;
       --accent-2: #d4af63;
       --accent-fg: #ffffff;
+      --accent-text: #785314;
       --accent-soft: rgba(196, 155, 76, 0.16);
       --accent-glow: rgba(180, 138, 56, 0.36);
       --hero-net-bg: linear-gradient(135deg, rgba(212, 175, 99, 0.24), rgba(184, 140, 58, 0.09));
@@ -757,7 +810,7 @@
     }
 
     .ticker-month {
-      color: var(--accent);
+      color: var(--accent-text);
       flex-shrink: 0;
     }
 
@@ -897,7 +950,7 @@
     html[data-fx="full"] #fxToggleBtn {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     html[data-fx="lite"] #fxToggleBtn {
       background: var(--amber-soft);
@@ -996,7 +1049,7 @@
       bottom: 4px;
       left: 0;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: var(--accent);
       box-shadow: 0 4px 14px var(--accent-glow);
       transform: translate3d(0, 0, 0);
       width: 48px;
@@ -1181,7 +1234,7 @@
     .hero-unit {
       font-size: 1.05rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .hero-pulse {
@@ -1190,7 +1243,7 @@
 
     @keyframes heroPulse {
       0% { transform: scale(1); }
-      45% { transform: scale(1.03); color: var(--accent); }
+      45% { transform: scale(1.03); color: var(--accent-text); }
       100% { transform: scale(1); }
     }
 
@@ -1216,7 +1269,7 @@
     .stat-pill.ot {
       background: var(--accent-soft);
       border-color: rgba(var(--accent-rgb), 0.30);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .stat-pill.day {
@@ -2011,7 +2064,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .slip-line.accent .val { color: var(--accent); }
+    .slip-line.accent .val { color: var(--accent-text); }
     .slip-line.deduct .val { color: var(--danger); }
 
     .accordion-body {
@@ -2100,7 +2153,8 @@
       grid-column: 1 / -1;
     }
 
-    .field label {
+    .field label,
+    .field .field-label {
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--text-secondary);
@@ -2328,7 +2382,7 @@
     .bonus-big-val {
       font-size: 1.32rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-text);
       font-variant-numeric: tabular-nums;
     }
 
@@ -2401,7 +2455,7 @@
     .grade-meta .g-ratio {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-text);
       margin-top: 1px;
     }
 
@@ -2430,7 +2484,7 @@
       font-weight: 900;
       line-height: 1.05;
       letter-spacing: -0.02em;
-      color: var(--accent);
+      color: var(--accent-text);
       font-variant-numeric: tabular-nums;
     }
 
@@ -2512,6 +2566,31 @@
       }
       .grade-months-box .gm-val {
         font-size: 1.25rem;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .grade-display {
+        gap: 7px;
+        padding: 8px 9px;
+      }
+      .grade-badge {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        font-size: 1.45rem;
+      }
+      .grade-meta .g-title {
+        font-size: 0.88rem;
+      }
+      .grade-months-box {
+        min-width: 52px;
+        min-height: 44px;
+        padding: 4px 7px;
+        border-radius: 11px;
+      }
+      .grade-months-box .gm-val {
+        font-size: 1.12rem;
       }
     }
 
@@ -2630,7 +2709,7 @@
     }
 
     .bar-col.selected .bar-lbl {
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* Monthly compact 3-column box grid */
@@ -2707,7 +2786,7 @@
     .mr-tag.bonus {
       background: var(--accent-soft);
       border-color: transparent;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .mr-right {
@@ -2788,6 +2867,11 @@
       color: #ffffff;
       padding: 2px 8px;
       border-radius: 999px;
+    }
+
+    .btn-emerald .offline-chip {
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--accent-fg);
     }
 
     .btn-row-2 {
@@ -2995,7 +3079,7 @@
     }
 
     .nav-btn.active {
-      color: var(--accent);
+      color: var(--accent-text);
       opacity: 1;
     }
 
@@ -3031,7 +3115,7 @@
 
     html[data-nav-style="C"] .nav-btn.active {
       flex: 2.15 1 0%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: var(--accent);
       color: var(--accent-fg);
       border-color: rgba(255, 255, 255, 0.22);
       box-shadow: 0 6px 18px var(--accent-glow);
@@ -3384,9 +3468,9 @@
 
     /* Leave Tracking Colors & Long-Press Support */
     :root {
-      --lv-annual: #0284c7;
+      --lv-annual: #0369a1;
       --lv-sick: #e11d48;
-      --lv-personal: #ea580c;
+      --lv-personal: #c2410c;
       --lv-ordination: #ca8a04;
       --lv-maternity: #9333ea;
       --lv-forgot-scan: #db2777;
@@ -3583,6 +3667,7 @@
       border-radius: 999px;
       background: var(--border-strong);
       margin: 0 auto 12px;
+      flex-shrink: 0;
     }
     .sheet-head {
       display: flex;
@@ -3690,7 +3775,7 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .lo-right {
       display: inline-flex;
@@ -3870,7 +3955,7 @@
     .leave-option-list.is-half-mode .lo-half-tag {
       display: inline-flex;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       border: 1px solid rgba(var(--accent-rgb), 0.28);
     }
     .leave-option-list.is-half-mode .lo-full-only-tag {
@@ -4111,7 +4196,7 @@
     .hero-ot-money {
       font-size: 1.12rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-text);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
     }
@@ -4268,7 +4353,7 @@
     }
     .mb-pill.ot {
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .mb-pill.bonus {
       background: var(--amber-soft);
@@ -4411,7 +4496,7 @@
     .theme-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* Privacy Blur Mode */
@@ -5029,7 +5114,7 @@
       font-weight: 800;
       background: var(--accent-soft);
       border: 1px solid rgba(var(--accent-rgb), 0.36);
-      color: var(--accent);
+      color: var(--accent-text);
       white-space: nowrap;
       transition: transform 0.16s var(--ease-spring), background-color 0.2s ease;
     }
@@ -5071,7 +5156,7 @@
     }
     .save-card-box:hover {
       border-color: var(--accent);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .save-card-box:active {
       transform: scale(0.9);
@@ -5292,6 +5377,9 @@
       margin-top: 2px;
     }
     .dil-mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 8px 8px;
       border-radius: 9px;
       font-size: 0.76rem;
@@ -5304,6 +5392,15 @@
       text-overflow: ellipsis;
       transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.16s var(--ease-spring);
       touch-action: manipulation;
+    }
+    @media (max-width: 420px) {
+      .dil-mode-btn {
+        font-size: 0.7rem;
+        padding: 7px 6px;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
     }
     .dil-mode-btn:active {
       transform: scale(0.96);
@@ -5385,7 +5482,7 @@
       box-shadow: inset 0 0 0 1.5px var(--amber), 0 0 0 2.5px var(--lv-late), 0 0 12px rgba(217, 119, 6, 0.34);
     }
     .day-sub.badge-lv-forgot_scan { background: var(--lv-forgot-scan); color: #ffffff; animation: badgePop 0.24s var(--ease-spring); }
-    .day-sub.badge-lv-late { background: var(--lv-late); color: #ffffff; animation: badgePop 0.24s var(--ease-spring); }
+    .day-sub.badge-lv-late { background: var(--lv-late); color: #111827; animation: badgePop 0.24s var(--ease-spring); }
     html[data-theme-mode="dark"] .day-sub.badge-lv-forgot_scan,
     html[data-theme-mode="dark"] .day-sub.badge-lv-late {
       color: #0b1120;
@@ -5652,7 +5749,7 @@
     .tp-item.active {
       border-color: var(--accent);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .tp-dot {
       position: relative;
@@ -6097,7 +6194,7 @@
       line-height: 1.4;
     }
     .up-list li::marker {
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .up-ack-btn {
       width: 100%;
@@ -6290,7 +6387,7 @@
     }
     .install-set-label svg {
       flex-shrink: 0;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     /* Install Guide Bottom Sheet */
@@ -6327,7 +6424,7 @@
       margin-top: 1px;
     }
     .ig-banner.warn .ig-banner-head svg { color: var(--amber); }
-    .ig-banner.ok .ig-banner-head svg { color: var(--accent); }
+    .ig-banner.ok .ig-banner-head svg { color: var(--accent-text); }
     .ig-banner-desc {
       color: var(--text-secondary);
       font-weight: 600;
@@ -6435,7 +6532,7 @@
     }
 
     /* ============================================================
-       WELCOME GUIDE BOTTOM SHEET (4-SLIDE INTERACTIVE ONBOARDING)
+       WELCOME GUIDE BOTTOM SHEET (5-SLIDE INTERACTIVE ONBOARDING)
        ============================================================ */
     #welcomeGuidePanel {
       display: flex;
@@ -6455,7 +6552,7 @@
     .wg-step-pill {
       font-size: 0.7rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-text);
       background: var(--accent-soft);
       padding: 3px 10px;
       border-radius: 999px;
@@ -6590,14 +6687,14 @@
     .wg-shift-btn.active {
       border-color: var(--accent);
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .wg-gesture-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
-    @media (max-width: 330px) {
+    @media (max-width: 375px) {
       .wg-gesture-grid {
         grid-template-columns: 1fr;
       }
@@ -6620,9 +6717,10 @@
       border-color: var(--amber);
     }
     .wg-gc-tile {
-      width: 46px;
+      min-width: 48px;
+      width: auto;
       min-height: 48px;
-      padding: 4px 3px;
+      padding: 4px 5px;
       border-radius: 11px;
       display: flex;
       flex-direction: column;
@@ -6660,7 +6758,7 @@
     }
     .wg-gesture-card.tone-amber .wg-gc-pill {
       background: var(--amber);
-      color: #ffffff;
+      color: #111827;
     }
     .wg-gc-copy {
       min-width: 0;
@@ -6673,7 +6771,7 @@
       font-size: 0.8rem;
       font-weight: 800;
       line-height: 1.2;
-      color: var(--accent);
+      color: var(--accent-text);
       word-break: break-word;
     }
     .wg-gesture-card.tone-amber .wg-gc-title {
@@ -6707,7 +6805,7 @@
     }
     .wg-offline-note svg {
       flex-shrink: 0;
-      color: var(--accent);
+      color: var(--accent-text);
     }
     .wg-feature-list {
       display: flex;
@@ -6728,7 +6826,7 @@
       height: 28px;
       border-radius: 9px;
       background: var(--accent-soft);
-      color: var(--accent);
+      color: var(--accent-text);
       display: grid;
       place-items: center;
       flex-shrink: 0;
@@ -6778,7 +6876,7 @@
       color: var(--text);
     }
     .wg-mini-head svg {
-      color: var(--accent);
+      color: var(--accent-text);
       flex-shrink: 0;
     }
     .wg-mini-desc {
@@ -7304,7 +7402,7 @@
             </div>
             <div class="kpi-mini">
               <div class="k-lbl">OT รวมทั้งปี</div>
-              <div class="k-val money-sensitive" style="color:var(--accent);" id="annOtTotal">0 ฿</div>
+              <div class="k-val money-sensitive" style="color:var(--accent-text);" id="annOtTotal">0 ฿</div>
               <div class="k-lbl tabular" id="annOtHours">0 ชม.</div>
             </div>
             <div class="kpi-mini">
@@ -7717,7 +7815,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/><line x1="9.5" y1="18" x2="14.5" y2="18"/></svg>
               <span id="settingsInstallBtnText">ติดตั้งแอปลงหน้าจอโฮม</span>
             </span>
-            <span class="offline-chip" id="settingsInstallChip" style="background:var(--accent-soft);color:var(--accent);">iOS / Android</span>
+            <span class="offline-chip" id="settingsInstallChip" style="background:var(--accent-soft);color:var(--accent-text);">iOS / Android</span>
           </button>
 
           <button class="btn btn-soft export-btn-lg" id="settingsWelcomeGuideBtn" type="button" style="margin-top:8px;">
@@ -8039,11 +8137,11 @@
     <div class="wg-top-bar">
       <span class="wg-step-pill" id="wgStepBadge">ขั้นตอน 1 / 5</span>
       <div class="wg-dots" id="wgDots" role="tablist" aria-label="ขั้นตอนคู่มือเริ่มต้นใช้งาน">
-        <button type="button" class="wg-dot active" data-wg-dot="0" aria-label="ขั้นตอนที่ 1" aria-selected="true"></button>
-        <button type="button" class="wg-dot" data-wg-dot="1" aria-label="ขั้นตอนที่ 2" aria-selected="false"></button>
-        <button type="button" class="wg-dot" data-wg-dot="2" aria-label="ขั้นตอนที่ 3" aria-selected="false"></button>
-        <button type="button" class="wg-dot" data-wg-dot="3" aria-label="ขั้นตอนที่ 4" aria-selected="false"></button>
-        <button type="button" class="wg-dot" data-wg-dot="4" aria-label="ขั้นตอนที่ 5" aria-selected="false"></button>
+        <button type="button" class="wg-dot active" role="tab" data-wg-dot="0" aria-label="ขั้นตอนที่ 1" aria-selected="true"></button>
+        <button type="button" class="wg-dot" role="tab" data-wg-dot="1" aria-label="ขั้นตอนที่ 2" aria-selected="false"></button>
+        <button type="button" class="wg-dot" role="tab" data-wg-dot="2" aria-label="ขั้นตอนที่ 3" aria-selected="false"></button>
+        <button type="button" class="wg-dot" role="tab" data-wg-dot="3" aria-label="ขั้นตอนที่ 4" aria-selected="false"></button>
+        <button type="button" class="wg-dot" role="tab" data-wg-dot="4" aria-label="ขั้นตอนที่ 5" aria-selected="false"></button>
       </div>
       <button type="button" class="wg-skip-btn" id="wgSkipBtn">ข้าม</button>
     </div>
@@ -8063,8 +8161,8 @@
 
         <div class="wg-setup-card">
           <div class="field full">
-            <label>กะที่ทำอยู่ (ปรับปฏิทินเช้า/ดึกอัตโนมัติ)</label>
-            <div class="wg-shift-row" id="wgShiftChips" role="group" aria-label="เลือกกะที่ทำอยู่">
+            <span class="field-label" id="wgShiftLabel">กะที่ทำอยู่ (ปรับปฏิทินเช้า/ดึกอัตโนมัติ)</span>
+            <div class="wg-shift-row" id="wgShiftChips" role="group" aria-labelledby="wgShiftLabel">
               <button type="button" class="wg-shift-btn active" data-wg-shift="A" aria-pressed="true">
                 <span>กะ A</span>
                 <small>สัปดาห์ A = กะเช้า</small>
@@ -8150,8 +8248,8 @@
                     </div>
                   </div>
                   <div class="field full">
-                    <label>ขั้นเริ่มต้นของเดือนนั้น (กรณีไม่เสียเบี้ยขยัน)</label>
-                    <div class="chip-row money-chips" id="wgAutoDilStartChips">
+                    <span class="field-label" id="wgAutoDilStartLabel">ขั้นเริ่มต้นของเดือนนั้น (กรณีไม่เสียเบี้ยขยัน)</span>
+                    <div class="chip-row money-chips" id="wgAutoDilStartChips" role="group" aria-labelledby="wgAutoDilStartLabel">
                       <button type="button" class="preset-chip" data-val="400">400 (ขั้น 1)</button>
                       <button type="button" class="preset-chip" data-val="700">700 (ขั้น 2)</button>
                       <button type="button" class="preset-chip" data-val="1000">1,000 (ขั้น 3 เต็ม)</button>
@@ -8805,28 +8903,31 @@
           range: '',
           tier: 'none',
           ratio: 0,
+          ratioShort: '',
           monthsShort: ''
         };
       }
       const ratio = b / s;
       const monthsShort = (Math.floor(ratio * 10 + 1e-9) / 10).toFixed(1);
-      if (ratio >= 3.0) {
+      const ratioShort = (Math.floor(ratio * 100 + 1e-9) / 100).toFixed(2);
+      if (ratio + 1e-9 >= 3.0) {
         return {
           grade: 'A',
           label: 'เกรด A',
           range: ratio > 3.5 ? 'เกินเกณฑ์ 3.5 เดือน (ดีเยี่ยม)' : 'ช่วง 3.0 – 3.5 เดือน',
           tier: 'A',
           ratio,
+          ratioShort,
           monthsShort
         };
       }
-      if (ratio >= 2.0) {
-        return { grade: 'B', label: 'เกรด B', range: 'ช่วง 2.0 – 2.9 เดือน', tier: 'B', ratio, monthsShort };
+      if (ratio + 1e-9 >= 2.0) {
+        return { grade: 'B', label: 'เกรด B', range: 'ช่วง 2.0 – 2.9 เดือน', tier: 'B', ratio, ratioShort, monthsShort };
       }
-      if (ratio >= 1.0) {
-        return { grade: 'C', label: 'เกรด C', range: 'ช่วง 1.0 – 1.9 เดือน', tier: 'C', ratio, monthsShort };
+      if (ratio + 1e-9 >= 1.0) {
+        return { grade: 'C', label: 'เกรด C', range: 'ช่วง 1.0 – 1.9 เดือน', tier: 'C', ratio, ratioShort, monthsShort };
       }
-      return { grade: 'D', label: 'เกรด D', range: 'น้อยกว่า 1.0 เดือน', tier: 'D', ratio, monthsShort };
+      return { grade: 'D', label: 'เกรด D', range: 'น้อยกว่า 1.0 เดือน', tier: 'D', ratio, ratioShort, monthsShort };
     }
 
 
@@ -8863,6 +8964,7 @@
     function openLeaveSheet(d) {
       closeThemePopover();
       closeUpdatePopover();
+      closeShareCardSheet();
       closeInstallGuideSheet();
       closeWelcomeGuideSheet(false);
       if (isShiftRestLockedDay(state, d)) {
@@ -9578,7 +9680,13 @@
     }
 
     const hadStoredStateOnBoot = (() => {
-      try { return Boolean(localStorage.getItem(STORAGE_KEY)); } catch (e) { return false; }
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        return isPlainObject(JSON.parse(raw));
+      } catch (e) {
+        return false;
+      }
     })();
     let state = loadState();
     let activeTab = 'calendar';
@@ -10750,7 +10858,7 @@
         const kw = (W - 184 - 40) / 3;
         const kpis = [
           ['OT รวมทั้งปี', `${fmtHours(otHours)} ชม.`, mask(`${fmtSmartMoney(otTotal)} ฿`), '#34d399'],
-          ['โบนัสรวม', hideMoney ? 'เกรด •' : `เกรด ${g.grade}`, mask(`${fmtSmartMoney(totalBonus)} ฿`), '#fde047'],
+          ['โบนัสรวม', hideMoney ? 'เกรด •' : (g.tier !== 'none' ? `เกรด ${g.grade}` : (yeBonus > 0 ? 'รอฐาน ธ.ค.' : '-')), mask(`${fmtSmartMoney(totalBonus)} ฿`), '#fde047'],
           ['เข้ากะเช้า / ดึก', `เช้า ${dayTotal}`, `ดึก ${nightTotal} วัน`, '#38bdf8']
         ];
         kpis.forEach((kp, i) => {
@@ -10831,6 +10939,7 @@
     function openShareCardSheet(mode = 'monthly') {
       closeThemePopover();
       closeUpdatePopover();
+      closeLeaveSheet();
       closeInstallGuideSheet();
       closeWelcomeGuideSheet(false);
       activeShareMode = mode === 'wrapped' ? 'wrapped' : 'monthly';
@@ -11134,15 +11243,17 @@
       const totWithBon = (sum.displayTotalWithBonus !== undefined) ? sum.displayTotalWithBonus : sum.totalWithBonus;
       if (hasMid && hasYe) {
         const g = computeBonusGrade(sum.yearEndBonus, sum.cfg.baseSalary);
+        const yeLbl = g.tier !== 'none' ? `เกรด ${g.grade}` : 'รอฐาน ธ.ค.';
         heroBonusLine.style.display = 'flex';
-        heroBonusLine.innerHTML = `<span>+ โบนัสกลางปี &amp; ปลายปี (เกรด ${g.grade})</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus + sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(totWithBon)} ฿</span>`;
+        heroBonusLine.innerHTML = `<span>+ โบนัสกลางปี &amp; ปลายปี (${yeLbl})</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus + sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(totWithBon)} ฿</span>`;
       } else if (hasMid) {
         heroBonusLine.style.display = 'flex';
         heroBonusLine.innerHTML = `<span>+ โบนัสกลางปี (0.5×ฐาน)</span><span class="tabular">+${fmtSmartMoney(sum.midYearBonus)} ฿ → รวม ${fmtSmartMoney(totWithBon)} ฿</span>`;
       } else if (hasYe) {
         const g = computeBonusGrade(sum.yearEndBonus, sum.cfg.baseSalary);
+        const yeLbl = g.tier !== 'none' ? `เกรด ${g.grade}` : 'รอฐาน ธ.ค.';
         heroBonusLine.style.display = 'flex';
-        heroBonusLine.innerHTML = `<span>+ โบนัสปลายปี (เกรด ${g.grade})</span><span class="tabular">+${fmtSmartMoney(sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(totWithBon)} ฿</span>`;
+        heroBonusLine.innerHTML = `<span>+ โบนัสปลายปี (${yeLbl})</span><span class="tabular">+${fmtSmartMoney(sum.yearEndBonus)} ฿ → รวม ${fmtSmartMoney(totWithBon)} ฿</span>`;
       } else {
         heroBonusLine.style.display = 'none';
       }
@@ -11805,6 +11916,10 @@
       const isDecMonth = sum.cycle.id === '2027-12';
       if (isDecMonth) {
         const g = computeBonusGrade(state.defaults.yearEndBonus, sum.cfg.baseSalary);
+        const fmtYeHeadMeta = (gr, amt) => gr.tier !== 'none'
+          ? `(เกรด ${gr.grade} • ${gr.ratioShort} เท่า)`
+          : (amt > 0 ? '(รอฐาน ธ.ค.)' : '');
+        const yeMetaHtml = fmtYeHeadMeta(g, state.defaults.yearEndBonus);
         const midFlag = isMidMonth ? '1' : '0';
         const existingInline = document.getElementById('m_yearEndBonusInline');
         if (existingInline && wrap.dataset.decMid === midFlag) {
@@ -11812,7 +11927,7 @@
           const midHead = wrap.querySelector('.b-mid-head');
           if (midHead) midHead.innerHTML = `<span>โบนัสกลางปี (0.5 × ฐาน <span class="money-sensitive">${fmtSmartMoney(sum.cfg.baseSalary)}</span>)</span><span class="tabular money-sensitive">+${fmtSmartMoney(sum.midYearBonus)} ฿</span>`;
           const yeHead = wrap.querySelector('.b-ye-head');
-          if (yeHead) yeHead.innerHTML = `<span>โบนัสปลายปี <span class="money-sensitive">(เกรด ${g.grade}${g.ratio > 0 ? ` • ${g.ratio.toFixed(2)} เท่า` : ''})</span></span><span class="tabular money-sensitive">+${fmtSmartMoney(sum.yearEndBonus)} ฿</span>`;
+          if (yeHead) yeHead.innerHTML = `<span>โบนัสปลายปี${yeMetaHtml ? ` <span class="money-sensitive">${yeMetaHtml}</span>` : ''}</span><span class="tabular money-sensitive">+${fmtSmartMoney(sum.yearEndBonus)} ฿</span>`;
           if (document.activeElement !== existingInline) {
             existingInline.value = state.defaults.yearEndBonus || '';
           }
@@ -11827,7 +11942,7 @@
           wrap.innerHTML = `
             <div class="bonus-inline-banner">
               ${midRowHtml}
-              <div class="b-head b-ye-head"><span>โบนัสปลายปี <span class="money-sensitive">(เกรด ${g.grade}${g.ratio > 0 ? ` • ${g.ratio.toFixed(2)} เท่า` : ''})</span></span><span class="tabular money-sensitive">+${fmtSmartMoney(sum.yearEndBonus)} ฿</span></div>
+              <div class="b-head b-ye-head"><span>โบนัสปลายปี${yeMetaHtml ? ` <span class="money-sensitive">${yeMetaHtml}</span>` : ''}</span><span class="tabular money-sensitive">+${fmtSmartMoney(sum.yearEndBonus)} ฿</span></div>
               <div class="field" style="margin:4px 0;">
                 <label for="m_yearEndBonusInline">กรอกยอดโบนัสปลายปี (ซิงค์กับหน้าสรุปทั้งปี)</label>
                 <div class="input-wrap"><input id="m_yearEndBonusInline" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" value="${state.defaults.yearEndBonus || ''}" placeholder="กรอกยอดโบนัสปลายปี" /><span class="input-suffix">฿</span></div>
@@ -11843,8 +11958,9 @@
               saveState();
               const updated = computeCycleSummary(state, sum.cycle);
               const ug = computeBonusGrade(val, updated.cfg.baseSalary);
+              const uMeta = fmtYeHeadMeta(ug, val);
               const yeHead = wrap.querySelector('.b-ye-head');
-              if (yeHead) yeHead.innerHTML = `<span>โบนัสปลายปี <span class="money-sensitive">(เกรด ${ug.grade}${ug.ratio > 0 ? ` • ${ug.ratio.toFixed(2)} เท่า` : ''})</span></span><span class="tabular money-sensitive">+${fmtSmartMoney(updated.yearEndBonus)} ฿</span>`;
+              if (yeHead) yeHead.innerHTML = `<span>โบนัสปลายปี${uMeta ? ` <span class="money-sensitive">${uMeta}</span>` : ''}</span><span class="tabular money-sensitive">+${fmtSmartMoney(updated.yearEndBonus)} ฿</span>`;
               const totEl = wrap.querySelector('.b-total');
               if (totEl) totEl.innerHTML = `<span>รวมรับจริงเดือน ธ.ค.</span><span class="tabular money-sensitive">${fmtSmartMoney(updated.displayTotalWithBonus)} ฿</span>`;
               renderHeroBonusLine(updated);
@@ -11963,11 +12079,12 @@
       document.getElementById('gradeLabel').textContent = g.label;
       document.getElementById('gradeRatio').textContent = g.tier === 'none'
         ? (yeBonus > 0 && decCfg.baseSalary <= 0 ? 'กรอกฐานเงินเดือนเพื่อคำนวณเกรด' : 'กรอกยอดเพื่อหารกับฐานเงินเดือน')
-        : `${g.ratio.toFixed(2)} เท่าของฐานเงินเดือน`;
+        : `${g.ratioShort} เท่าของฐานเงินเดือน`;
       const monthsBox = document.getElementById('gradeMonthsBox');
       const monthsVal = document.getElementById('gradeMonthsVal');
       if (monthsBox && monthsVal) {
         if (g.tier === 'none') {
+          monthsVal.textContent = '';
           monthsBox.hidden = true;
           monthsBox.className = 'grade-months-box money-sensitive';
         } else {
@@ -12087,11 +12204,12 @@
         const dots = [];
         if (s.midYearBonus > 0 || s.yearEndBonus > 0) dots.push('<span class="mb-dot" style="background:#f59e0b;" title="มีโบนัส"></span>');
         if (s.totalLeaveDays > 0 || s.attendanceIssueDays > 0) dots.push(`<span class="mb-dot" style="background:${s.lostDiligence ? 'var(--lv-sick)' : 'var(--lv-annual)'};" title="มีวันลา/การมาทำงาน"></span>`);
+        const yeTag = g.tier !== 'none' ? `เกรด${g.grade}` : 'ปลายปี';
         const bonusPill = (s.midYearBonus > 0 && s.yearEndBonus > 0)
-          ? `<span class="mb-pill bonus money-sensitive">+กลางปี+เกรด${g.grade}</span>`
+          ? `<span class="mb-pill bonus money-sensitive">+กลางปี+${yeTag}</span>`
           : (s.midYearBonus > 0
               ? '<span class="mb-pill bonus money-sensitive">+กลางปี</span>'
-              : (s.yearEndBonus > 0 ? `<span class="mb-pill bonus money-sensitive">+เกรด${g.grade}</span>` : ''));
+              : (s.yearEndBonus > 0 ? `<span class="mb-pill bonus money-sensitive">+${yeTag}</span>` : ''));
         const leaveOnlyLost = (s.diligenceLossDays - s.attendanceLossDays) > 0;
         const lvPill = s.totalLeaveDays > 0
           ? `<span class="mb-pill ${leaveOnlyLost ? 'leave-loss' : 'leave-ok'}">ลา ${fmtLeaveDays(s.totalLeaveDays)}</span>`
@@ -12466,7 +12584,37 @@
       return `<c r="${ref}"${tAttr} s="${s}"><f>${escXml(formula)}</f>${vTag}</c>`;
     }
 
-    function buildMonthSheetXml(st, cycle, cycleIdx = 0, precomputedAutoMap = null) {
+    function computeXlsxDilValues(st, core, autoMap) {
+      const vals = [];
+      const startAmt = [400, 700, 1000].includes(Number(st.defaults.autoDiligenceStartAmount))
+        ? Number(st.defaults.autoDiligenceStartAmount) : 1000;
+      for (let i = 0; i < core.length; i++) {
+        const sum = computeCycleSummary(st, core[i], autoMap);
+        const aiX = sum.autoDiligenceInfo;
+        const hasBase = sum.cfg.baseSalary > 0;
+        if (aiX && aiX.active) {
+          if (aiX.hasOverride) {
+            vals.push(sum.lostDiligence ? 0 : aiX.overrideVal);
+          } else if (!hasBase || sum.lostDiligence) {
+            vals.push(0);
+          } else if (i === aiX.startIdx) {
+            vals.push(startAmt);
+          } else if (i > aiX.startIdx) {
+            const prev = vals[i - 1] || 0;
+            vals.push(prev <= 0 ? 400 : (prev < 700 ? 700 : 1000));
+          } else {
+            vals.push(sum.effectiveDiligence);
+          }
+        } else if (aiX && aiX.beforeStart) {
+          vals.push(sum.lostDiligence ? 0 : (aiX.hasOverride ? aiX.overrideVal : 0));
+        } else {
+          vals.push(sum.lostDiligence ? 0 : sum.cfg.diligenceAllow);
+        }
+      }
+      return vals;
+    }
+
+    function buildMonthSheetXml(st, cycle, cycleIdx = 0, precomputedAutoMap = null, precomputedXlsxDil = null) {
       const sum = computeCycleSummary(st, cycle, precomputedAutoMap);
       const lastDayRow = 21 + sum.days.length;
       const rows = [];
@@ -12478,14 +12626,18 @@
       rows.push(`<row r="5">${cellStr('A5', 'ฐานเงินเดือน (จ่ายเต็มฐาน)', 0)}${cellNum('B5', sum.cfg.baseSalary, 3)}${cellStr('C5', 'เต็มฐานทุกเดือน', 0)}</row>`);
       rows.push(`<row r="6">${cellStr('A6', 'ค่าแรงรายวัน (ฐาน÷30)', 0)}${cellFormula('B6', 'B5/30', sum.dailyRate, 3)}${cellStr('C6', 'บาท/วัน', 0)}${cellStr('D6', 'รายการหัก', 2)}${cellStr('E6', 'บาท', 2)}</row>`);
       rows.push(`<row r="7">${cellStr('A7', 'ค่าตำแหน่ง', 0)}${cellNum('B7', sum.cfg.positionAllow, 3)}${cellStr('C7', '', 0)}${cellStr('D7', 'ภาษี', 0)}${cellNum('E7', sum.cfg.tax, 3)}</row>`);
-      rows.push(`<row r="8">${cellStr('A8', 'ค่าเช่าบ้าน', 0)}${cellNum('B8', sum.cfg.housingAllow, 3)}${cellStr('C8', '', 0)}${cellStr('D8', 'ประกันสังคม (ล็อค)', 0)}${cellNum('E8', SSO_LOCKED, 3)}</row>`);
+      const hasBaseXlsx = sum.cfg.baseSalary > 0;
+      const ssoXlsx = hasBaseXlsx ? SSO_LOCKED : 0;
+      rows.push(`<row r="8">${cellStr('A8', 'ค่าเช่าบ้าน', 0)}${cellNum('B8', sum.cfg.housingAllow, 3)}${cellStr('C8', '', 0)}${cellStr('D8', 'ประกันสังคม (ล็อค)', 0)}${cellFormula('E8', `IF(B5>0,${SSO_LOCKED},0)`, ssoXlsx, 3)}</row>`);
       const afX = sum.autoFoodInfo;
+      let foodXlsx = sum.effectiveFood;
       if (afX && afX.active && !afX.hasOverride) {
         const absentLeaveExpr = LEAVE_TYPES.filter(lv => lv.blocksOt).map(lv => (
           `COUNTIFS(C22:C${lastDayRow},"<>หยุด*",H22:H${lastDayRow},"${lv.name}")`
         )).join('+');
-        const b9Formula = `(COUNTIF(C22:C${lastDayRow},"<>หยุด*")-(${absentLeaveExpr})+COUNTIFS(C22:C${lastDayRow},"หยุด*",F22:F${lastDayRow},1))*${FOOD_BASE_PER_DAY}+SUM(E22:F${lastDayRow})*${FOOD_OT_PER_DAY}`;
-        rows.push(`<row r="9">${cellStr('A9', 'ค่าอาหาร', 0)}${cellFormula('B9', b9Formula, sum.effectiveFood, 3)}${cellStr('C9', `อัตโนมัติ (8ชม.×${FOOD_BASE_PER_DAY} + OT×${FOOD_OT_PER_DAY})`, 0)}${cellStr('D9', 'กองทุนสำรองฯ (PVD)', 0)}${cellNum('E9', sum.cfg.pvd, 3)}</row>`);
+        const b9Formula = `IF(B5>0,(COUNTIF(C22:C${lastDayRow},"<>หยุด*")-(${absentLeaveExpr})+COUNTIFS(C22:C${lastDayRow},"หยุด*",F22:F${lastDayRow},1))*${FOOD_BASE_PER_DAY}+SUM(E22:F${lastDayRow})*${FOOD_OT_PER_DAY},0)`;
+        foodXlsx = hasBaseXlsx ? sum.effectiveFood : 0;
+        rows.push(`<row r="9">${cellStr('A9', 'ค่าอาหาร', 0)}${cellFormula('B9', b9Formula, foodXlsx, 3)}${cellStr('C9', `อัตโนมัติ (8ชม.×${FOOD_BASE_PER_DAY} + OT×${FOOD_OT_PER_DAY})`, 0)}${cellStr('D9', 'กองทุนสำรองฯ (PVD)', 0)}${cellNum('E9', sum.cfg.pvd, 3)}</row>`);
       } else {
         const c9Note = (afX && afX.hasOverride) ? 'แก้เฉพาะเดือน' : 'กำหนดคงที่';
         rows.push(`<row r="9">${cellStr('A9', 'ค่าอาหาร', 0)}${cellNum('B9', sum.effectiveFood, 3)}${cellStr('C9', c9Note, 0)}${cellStr('D9', 'กองทุนสำรองฯ (PVD)', 0)}${cellNum('E9', sum.cfg.pvd, 3)}</row>`);
@@ -12517,6 +12669,8 @@
       });
       const lossExpr = lossTerms.join('+');
       const aiX = sum.autoDiligenceInfo;
+      const xlsxDilArr = precomputedXlsxDil || computeXlsxDilValues(st, CYCLES.slice(0, 12), precomputedAutoMap);
+      let dilXlsx = Number.isFinite(xlsxDilArr[cycleIdx]) ? xlsxDilArr[cycleIdx] : sum.effectiveDiligence;
       let b11Formula = `IF((${lossExpr})>0,0,${sum.cfg.diligenceAllow})`;
       let c11Note = sum.lostDiligence
         ? 'เสียเบี้ยขยัน (ลา/ลืมสแกน/สาย)'
@@ -12528,19 +12682,29 @@
           b11Formula = `IF((${lossExpr})>0,0,${aiX.overrideVal})`;
         } else if (cycleIdx === aiX.startIdx) {
           const sAmt = [400, 700, 1000].includes(Number(st.defaults.autoDiligenceStartAmount)) ? Number(st.defaults.autoDiligenceStartAmount) : 1000;
-          b11Formula = `IF((${lossExpr})>0,0,${sAmt})`;
+          b11Formula = `IF(B5>0,IF((${lossExpr})>0,0,${sAmt}),0)`;
         } else if (cycleIdx > aiX.startIdx && CYCLES[cycleIdx - 1]) {
           const prevSh = CYCLES[cycleIdx - 1].sheetName;
-          b11Formula = `IF((${lossExpr})>0,0,IF(${prevSh}!B11<=0,400,IF(${prevSh}!B11<700,700,1000)))`;
+          b11Formula = `IF(B5>0,IF((${lossExpr})>0,0,IF(${prevSh}!B11<=0,400,IF(${prevSh}!B11<700,700,1000))),0)`;
         }
-        c11Note = sum.lostDiligence ? 'เสียเบี้ยขยัน (รีเซ็ต→เดือนหน้า 400)' : `อัตโนมัติ ขั้น ${aiX.step}/3`;
+        const xlsxStep = dilXlsx >= 1000 ? 3 : (dilXlsx >= 700 ? 2 : (dilXlsx > 0 ? 1 : 0));
+        c11Note = sum.lostDiligence
+          ? 'เสียเบี้ยขยัน (รีเซ็ต→เดือนหน้า 400)'
+          : ((!hasBaseXlsx && !aiX.hasOverride)
+              ? 'รอฐานเงินเดือน (B5>0)'
+              : (aiX.hasOverride ? `อัตโนมัติ (แก้เฉพาะเดือน)` : `อัตโนมัติ ขั้น ${xlsxStep}/3`));
       } else if (aiX && aiX.beforeStart) {
         const startCyc = CYCLES.find(c => c.id === aiX.startMonth) || CYCLES[0];
         const beforeVal = aiX.hasOverride ? aiX.overrideVal : 0;
         b11Formula = `IF((${lossExpr})>0,0,${beforeVal})`;
         c11Note = sum.lostDiligence ? 'เสียเบี้ยขยัน (ก่อนเริ่มนับอัตโนมัติ)' : `ก่อนเริ่มนับอัตโนมัติ (เริ่ม ${startCyc.label})`;
       }
-      rows.push(`<row r="11">${cellStr('A11', 'เบี้ยขยัน', 0)}${cellFormula('B11', b11Formula, sum.effectiveDiligence, 3)}${cellStr('C11', c11Note, 0)}</row>`);
+      rows.push(`<row r="11">${cellStr('A11', 'เบี้ยขยัน', 0)}${cellFormula('B11', b11Formula, dilXlsx, 3)}${cellStr('C11', c11Note, 0)}</row>`);
+
+      const totalIncomeXlsx = sum.cfg.baseSalary + sum.cfg.positionAllow + sum.cfg.housingAllow + foodXlsx + sum.effectiveShift + dilXlsx + sum.totalOtMoney;
+      const totalDeductXlsx = sum.cfg.tax + ssoXlsx + sum.cfg.pvd;
+      const netSalaryXlsx = totalIncomeXlsx - totalDeductXlsx;
+      const totalWithBonusXlsx = netSalaryXlsx + sum.midYearBonus + sum.yearEndBonus;
 
       const isMidSheet = sum.cycle.id === st.defaults.midYearMonth;
       const isDecSheet = sum.cycle.id === '2027-12';
@@ -12550,18 +12714,18 @@
         : (isDecSheet ? cellStr('D12', 'โบนัสปลายปี', 2) + cellNum('E12', sum.yearEndBonus, 3) : '');
       const bonusD13 = bothBonusSheet
         ? cellStr('D13', 'โบนัสปลายปี', 2) + cellNum('E13', sum.yearEndBonus, 3)
-        : ((isMidSheet || isDecSheet) ? cellStr('D13', 'รวมรับจริงเดือนนี้', 5) + cellFormula('E13', 'B18+E12', sum.totalWithBonus, 6) : '');
+        : ((isMidSheet || isDecSheet) ? cellStr('D13', 'รวมรับจริงเดือนนี้', 5) + cellFormula('E13', 'B18+E12', totalWithBonusXlsx, 6) : '');
       const bonusD14 = bothBonusSheet
-        ? cellStr('D14', 'รวมรับจริงเดือนนี้', 5) + cellFormula('E14', 'B18+E12+E13', sum.totalWithBonus, 6)
+        ? cellStr('D14', 'รวมรับจริงเดือนนี้', 5) + cellFormula('E14', 'B18+E12+E13', totalWithBonusXlsx, 6)
         : '';
 
       rows.push(`<row r="12">${cellStr('A12', 'OT 1 (วันหยุด 8 ชม.)', 0)}${cellFormula('B12', `B6*SUM(F22:F${lastDayRow})`, sum.ot1Money, 3)}${cellFormula('C12', `8*SUM(F22:F${lastDayRow})`, sum.ot1Hours, 4)}${bonusD12}</row>`);
       rows.push(`<row r="13">${cellStr('A13', 'OT 1.5 (วันทำงาน 2.5 ชม.)', 0)}${cellFormula('B13', `(B6/8*1.5*2.5)*SUM(E22:E${lastDayRow})`, sum.ot15Money, 3)}${cellFormula('C13', `2.5*SUM(E22:E${lastDayRow})`, sum.ot15Hours, 4)}${bonusD13}</row>`);
       rows.push(`<row r="14">${cellStr('A14', 'OT 3 (วันหยุด 2.5 ชม.)', 0)}${cellFormula('B14', `(B6/8*3*2.5)*SUM(F22:F${lastDayRow})`, sum.ot3Money, 3)}${cellFormula('C14', `2.5*SUM(F22:F${lastDayRow})`, sum.ot3Hours, 4)}${bonusD14}</row>`);
       rows.push(`<row r="15">${cellStr('A15', 'รวมชั่วโมง OT', 2)}${cellFormula('B15', 'SUM(B12:B14)', sum.totalOtMoney, 3)}${cellFormula('C15', `SUM(C12:C14)`, sum.totalOtHours, 4)}</row>`);
-      rows.push(`<row r="16">${cellStr('A16', 'รายรับทั้งหมด', 2)}${cellFormula('B16', 'B5+SUM(B7:B14)', sum.totalIncome, 3)}</row>`);
-      rows.push(`<row r="17">${cellStr('A17', 'รวมรายการหัก', 2)}${cellFormula('B17', 'SUM(E7:E9)', sum.totalDeduct, 3)}</row>`);
-      rows.push(`<row r="18" ht="21" customHeight="1">${cellStr('A18', 'รายได้สุทธิ (ไม่รวมโบนัส)', 5)}${cellFormula('B18', 'B16-B17', sum.netSalary, 6)}</row>`);
+      rows.push(`<row r="16">${cellStr('A16', 'รายรับทั้งหมด', 2)}${cellFormula('B16', 'B5+SUM(B7:B14)', totalIncomeXlsx, 3)}</row>`);
+      rows.push(`<row r="17">${cellStr('A17', 'รวมรายการหัก', 2)}${cellFormula('B17', 'SUM(E7:E9)', totalDeductXlsx, 3)}</row>`);
+      rows.push(`<row r="18" ht="21" customHeight="1">${cellStr('A18', 'รายได้สุทธิ (ไม่รวมโบนัส)', 5)}${cellFormula('B18', 'B16-B17', netSalaryXlsx, 6)}</row>`);
 
       // Daily table
       rows.push(`<row r="21">${cellStr('A21', 'วันที่', 2)}${cellStr('B21', 'วัน', 2)}${cellStr('C21', `กะของคุณ (${sum.myShift})`, 2)}${cellStr('D21', 'ประเภท / หมายเหตุ', 2)}${cellStr('E21', 'OT 1.5', 2)}${cellStr('F21', 'OT 1+3', 2)}${cellStr('G21', 'ชม. OT', 2)}${cellStr('H21', 'วันลา / หมายเหตุ', 2)}</row>`);
@@ -12608,27 +12772,38 @@
 </worksheet>`;
     }
 
-    function buildSummarySheetXml(st) {
+    function buildSummarySheetXml(st, precomputedAutoMap = null, precomputedXlsxDil = null) {
       const core = CYCLES.slice(0, 12);
-      const _amSum = st.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(st) : null;
+      const _amSum = precomputedAutoMap !== null ? precomputedAutoMap : (st.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(st) : null);
       const sums = core.map(c => computeCycleSummary(st, c, _amSum));
+      const xlsxDilArr = precomputedXlsxDil || computeXlsxDilValues(st, core, _amSum);
       const rows = [];
       rows.push(`<row r="1" ht="24" customHeight="1">${cellStr('A1', `สรุปรายได้และโบนัสทั้งปี 2027 — Asahi Bearing (Shift ${st.defaults.myShift === 'B' ? 'B' : 'A'})`, 1)}</row>`);
       rows.push(`<row r="3">${cellStr('A3', 'เดือน', 2)}${cellStr('B3', 'รอบตัดวีค', 2)}${cellStr('C3', 'ฐานเงินเดือน', 2)}${cellStr('D3', 'ค่ากะ', 2)}${cellStr('E3', 'ชม. OT', 2)}${cellStr('F3', 'รวมเงิน OT', 2)}${cellStr('G3', 'รายรับรวม', 2)}${cellStr('H3', 'รายจ่ายรวม', 2)}${cellStr('I3', 'รายได้สุทธิ', 2)}</row>`);
 
+      const sumsXlsx = sums.map((s, idx) => {
+        const hasBase = s.cfg.baseSalary > 0;
+        const ssoV = hasBase ? SSO_LOCKED : 0;
+        const foodV = (s.autoFoodInfo && s.autoFoodInfo.active && !s.autoFoodInfo.hasOverride && !hasBase) ? 0 : s.effectiveFood;
+        const dilV = xlsxDilArr[idx];
+        const incV = s.cfg.baseSalary + s.cfg.positionAllow + s.cfg.housingAllow + foodV + s.effectiveShift + dilV + s.totalOtMoney;
+        const dedV = s.cfg.tax + ssoV + s.cfg.pvd;
+        return { incV, dedV, netV: incV - dedV };
+      });
       sums.forEach((s, idx) => {
         const r = 4 + idx;
         const sh = s.cycle.sheetName;
-        rows.push(`<row r="${r}">${cellStr(`A${r}`, s.cycle.fullLabel, 0)}${cellStr(`B${r}`, s.cycle.rangeLabel, 0)}${cellFormula(`C${r}`, `${sh}!B5`, s.cfg.baseSalary, 3)}${cellFormula(`D${r}`, `${sh}!B10`, s.effectiveShift, 3)}${cellFormula(`E${r}`, `${sh}!C15`, s.totalOtHours, 4)}${cellFormula(`F${r}`, `SUM(${sh}!B12:B14)`, s.totalOtMoney, 3)}${cellFormula(`G${r}`, `${sh}!B16`, s.totalIncome, 3)}${cellFormula(`H${r}`, `${sh}!B17`, s.totalDeduct, 3)}${cellFormula(`I${r}`, `${sh}!B18`, s.netSalary, 6)}</row>`);
+        const xv = sumsXlsx[idx];
+        rows.push(`<row r="${r}">${cellStr(`A${r}`, s.cycle.fullLabel, 0)}${cellStr(`B${r}`, s.cycle.rangeLabel, 0)}${cellFormula(`C${r}`, `${sh}!B5`, s.cfg.baseSalary, 3)}${cellFormula(`D${r}`, `${sh}!B10`, s.effectiveShift, 3)}${cellFormula(`E${r}`, `${sh}!C15`, s.totalOtHours, 4)}${cellFormula(`F${r}`, `SUM(${sh}!B12:B14)`, s.totalOtMoney, 3)}${cellFormula(`G${r}`, `${sh}!B16`, xv.incV, 3)}${cellFormula(`H${r}`, `${sh}!B17`, xv.dedV, 3)}${cellFormula(`I${r}`, `${sh}!B18`, xv.netV, 6)}</row>`);
       });
 
       const totBase = sums.reduce((a, s) => a + s.cfg.baseSalary, 0);
       const totShift = sums.reduce((a, s) => a + s.effectiveShift, 0);
       const totOtH = sums.reduce((a, s) => a + s.totalOtHours, 0);
       const totOtM = sums.reduce((a, s) => a + s.totalOtMoney, 0);
-      const totInc = sums.reduce((a, s) => a + s.totalIncome, 0);
-      const totDed = sums.reduce((a, s) => a + s.totalDeduct, 0);
-      const totNet = sums.reduce((a, s) => a + s.netSalary, 0);
+      const totInc = sumsXlsx.reduce((a, x) => a + x.incV, 0);
+      const totDed = sumsXlsx.reduce((a, x) => a + x.dedV, 0);
+      const totNet = sumsXlsx.reduce((a, x) => a + x.netV, 0);
 
       rows.push(`<row r="16" ht="20" customHeight="1">${cellStr('A16', 'รวม 12 เดือน', 5)}${cellStr('B16', '2027', 5)}${cellFormula('C16', 'SUM(C4:C15)', totBase, 6)}${cellFormula('D16', 'SUM(D4:D15)', totShift, 6)}${cellFormula('E16', 'SUM(E4:E15)', totOtH, 4)}${cellFormula('F16', 'SUM(F4:F15)', totOtM, 6)}${cellFormula('G16', 'SUM(G4:G15)', totInc, 6)}${cellFormula('H16', 'SUM(H4:H15)', totDed, 6)}${cellFormula('I16', 'SUM(I4:I15)', totNet, 6)}</row>`);
 
@@ -12755,18 +12930,19 @@
   </cellXfs>
 </styleSheet>`;
 
+      const _amXlsx = st.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(st) : null;
+      const _dilXlsx = computeXlsxDilValues(st, core, _amXlsx);
       const files = [
         { name: '[Content_Types].xml', data: contentTypes },
         { name: '_rels/.rels', data: rootRels },
         { name: 'xl/workbook.xml', data: workbookXml },
         { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
         { name: 'xl/styles.xml', data: stylesXml },
-        { name: 'xl/worksheets/sheet1.xml', data: buildSummarySheetXml(st) }
+        { name: 'xl/worksheets/sheet1.xml', data: buildSummarySheetXml(st, _amXlsx, _dilXlsx) }
       ];
 
-      const _amXlsx = st.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(st) : null;
       core.forEach((c, i) => {
-        files.push({ name: `xl/worksheets/sheet${i + 2}.xml`, data: buildMonthSheetXml(st, c, i, _amXlsx) });
+        files.push({ name: `xl/worksheets/sheet${i + 2}.xml`, data: buildMonthSheetXml(st, c, i, _amXlsx, _dilXlsx) });
       });
 
       return buildZipBytes(files);
@@ -12927,6 +13103,8 @@
     function openUpdatePopover() {
       if (!updatePopover || !updateBellBtn) return;
       closeThemePopover();
+      closeLeaveSheet();
+      closeShareCardSheet();
       closeInstallGuideSheet();
       closeWelcomeGuideSheet(false);
       const rect = updateBellBtn.getBoundingClientRect();
@@ -12959,6 +13137,8 @@
     function openThemePopover() {
       if (!themePopover || !themeToggleBtn) return;
       closeUpdatePopover();
+      closeLeaveSheet();
+      closeShareCardSheet();
       closeInstallGuideSheet();
       closeWelcomeGuideSheet(false);
       const rect = themeToggleBtn.getBoundingClientRect();
@@ -13363,16 +13543,16 @@
         const pvd = Number(state.defaults.pvd) || 0;
         if (pvd > 0) addChip(`PVD ${fmtSmartMoney(pvd)} ฿`, 'money-sensitive');
         if (state.defaults.autoDiligenceEnabled) addChip('เบี้ยขยัน อัตโนมัติ');
-        else addChip(`เบี้ยขยัน ${fmtMoney(state.defaults.diligenceAllow)} ฿`, 'money-sensitive');
+        else addChip(`เบี้ยขยัน ${fmtRate(state.defaults.diligenceAllow)} ฿`, 'money-sensitive');
         if (state.defaults.autoShiftEnabled) {
           const rate = Number(state.defaults.shiftRatePerDay) || 0;
-          if (rate > 0) addChip(`ค่ากะ ${fmtMoney(rate)} ฿/วัน`, 'money-sensitive');
+          if (rate > 0) addChip(`ค่ากะ ${fmtRate(rate)} ฿/วัน`, 'money-sensitive');
           else addChip('ค่ากะ อัตโนมัติ');
         } else {
-          addChip(`ค่ากะ ${fmtMoney(state.defaults.shiftAllow)} ฿`, 'money-sensitive');
+          addChip(`ค่ากะ ${fmtRate(state.defaults.shiftAllow)} ฿`, 'money-sensitive');
         }
         if (state.defaults.autoFoodEnabled) addChip('ค่าอาหาร อัตโนมัติ');
-        else addChip(`ค่าอาหาร ${fmtMoney(state.defaults.foodAllow)} ฿`, 'money-sensitive');
+        else addChip(`ค่าอาหาร ${fmtRate(state.defaults.foodAllow)} ฿`, 'money-sensitive');
       }
 
       const standalone = isStandaloneApp();
@@ -13517,6 +13697,14 @@
       closeShareCardSheet();
       closeInstallGuideSheet();
       welcomeOpenedAuto = Boolean(isAuto);
+      if (welcomeOpenedAuto && UPDATE_NOTICE_ID && getSeenUpdateVer() !== UPDATE_NOTICE_ID) {
+        if (isLocalPreviewHost()) {
+          markUpdateAsSeen(UPDATE_NOTICE_ID);
+        } else {
+          state.lastSeenUpdateVer = UPDATE_NOTICE_ID;
+        }
+        syncUpdateBellUI();
+      }
       syncWelcomeGuideInputs();
       setWelcomeSlide(startSlide);
       if (welcomeGuideBackdrop) welcomeGuideBackdrop.classList.add('open');
@@ -13536,8 +13724,13 @@
       welcomeOpenedAuto = false;
       if (markSeen) {
         setWelcomeGuideSeen(true);
-        if (wasAuto && UPDATE_NOTICE_ID && getSeenUpdateVer() !== UPDATE_NOTICE_ID) {
-          markUpdateAsSeen(UPDATE_NOTICE_ID);
+        if (wasAuto && UPDATE_NOTICE_ID) {
+          if (getSeenUpdateVer() !== UPDATE_NOTICE_ID) {
+            markUpdateAsSeen(UPDATE_NOTICE_ID);
+          } else if (!isLocalPreviewHost()) {
+            state.lastSeenUpdateVer = UPDATE_NOTICE_ID;
+            saveState();
+          }
           syncUpdateBellUI();
         }
       }
@@ -13835,7 +14028,7 @@
       const prevNet = (before.displayNet !== undefined) ? before.displayNet : before.netSalary;
       let added = 0;
       for (const d of getCycleDays(cycle)) {
-        if (d.type === 'work' && !d.isLocked && !isDayLeaveBlockingOt(state, d.iso) && state.ot[d.iso] !== '15') {
+        if ((d.type === 'work' || (d.isFree && d.dow !== 0)) && !isOtBlockedDay(state, d) && !isDayLeaveBlockingOt(state, d.iso) && state.ot[d.iso] !== '15') {
           state.ot[d.iso] = '15';
           added++;
         }
@@ -14739,6 +14932,11 @@
     if (forceWelcomePreview) {
       requestAnimationFrame(() => openWelcomeGuideSheet(0, false));
     } else if (shouldAutoOpenWelcomeGuide(state, hadStoredStateOnBoot)) {
+      if (updateBellBtn && !forceBellPreview) {
+        updateBellBtn.hidden = true;
+        updateBellBtn.classList.remove('is-unread');
+        document.documentElement.classList.remove('has-update-bell');
+      }
       setTimeout(() => {
         if (!isAnyOverlayOpen()) openWelcomeGuideSheet(0, true);
       }, 260);
