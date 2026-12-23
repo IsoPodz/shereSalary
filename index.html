@@ -19,7 +19,10 @@
           sakura:   { mode: 'light', color: '#fdf2f6' },
           peach:    { mode: 'light', color: '#fdf3ec' },
           amoled:   { mode: 'dark',  color: '#000000' },
-          carbon:   { mode: 'dark',  color: '#141416' }
+          carbon:    { mode: 'dark',  color: '#141416' },
+          obsidian:     { mode: 'dark',  color: '#070709' },
+          obsidianGold: { mode: 'dark',  color: '#08070a' },
+          champagne:    { mode: 'light', color: '#f8f3e8' }
         };
         var params = new URLSearchParams(location.search);
         var t = params.get('theme');
@@ -427,6 +430,139 @@
     html[data-theme="carbon"] .month-pill.active.has-bonus::after {
       background: #181208;
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="obsidian"] {
+      --bg: #070709;
+      --bg-grad: radial-gradient(circle at 14% 0%, rgba(228, 228, 231, 0.08), transparent 46%),
+                 radial-gradient(circle at 88% 10%, rgba(161, 161, 170, 0.06), transparent 44%);
+      --surface: #121216;
+      --surface-soft: rgba(24, 24, 30, 0.82);
+      --surface-card: rgba(17, 17, 21, 0.86);
+      --surface-glass: rgba(15, 15, 19, 0.80);
+      --surface-nav: rgba(7, 7, 9, 0.88);
+      --surface-nav-scrolled: rgba(7, 7, 9, 0.96);
+      --spec-line: rgba(255, 255, 255, 0.14);
+      --text: #fafafa;
+      --text-secondary: #d4d4d8;
+      --muted: #8f8f99;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --accent: #e4e4e7;
+      --accent-rgb: 228, 228, 231;
+      --accent-2: #ffffff;
+      --accent-fg: #09090b;
+      --accent-soft: rgba(228, 228, 231, 0.14);
+      --accent-glow: rgba(228, 228, 231, 0.30);
+      --hero-net-bg: linear-gradient(135deg, rgba(228, 228, 231, 0.16), rgba(113, 113, 122, 0.08));
+      --hero-net-border: rgba(244, 244, 245, 0.36);
+      --hero-net-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      --hero-net-lbl: #d4d4d8;
+      --hero-net-val: #ffffff;
+      --hero-net-unit: #e4e4e7;
+      --hero-ot-bg: linear-gradient(135deg, rgba(161, 161, 170, 0.14), rgba(63, 63, 70, 0.08));
+      --hero-ot-border: rgba(212, 212, 216, 0.26);
+      --hero-ot-lbl: #a1a1aa;
+      --hero-ot-val: #fafafa;
+    }
+
+    html[data-theme="obsidian"] .btn-emerald .offline-chip {
+      background: rgba(9, 9, 11, 0.14);
+      color: #09090b;
+    }
+
+    html[data-theme="obsidian"] .month-pill.active.has-bonus::after {
+      background: #09090b;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="obsidian"] .switch.on::after {
+      background: #09090b;
+    }
+
+    html[data-theme="obsidianGold"] {
+      --bg: #08070a;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(216, 181, 116, 0.14), transparent 48%),
+                 radial-gradient(circle at 90% 8%, rgba(240, 219, 176, 0.08), transparent 44%);
+      --surface: #131116;
+      --surface-soft: rgba(25, 22, 29, 0.80);
+      --surface-card: rgba(19, 17, 22, 0.86);
+      --surface-glass: rgba(17, 15, 20, 0.80);
+      --surface-nav: rgba(8, 7, 10, 0.88);
+      --surface-nav-scrolled: rgba(8, 7, 10, 0.96);
+      --spec-line: rgba(243, 224, 184, 0.14);
+      --text: #f7f3eb;
+      --text-secondary: #d8cfc0;
+      --muted: #9e9382;
+      --border: rgba(226, 194, 134, 0.15);
+      --border-strong: rgba(226, 194, 134, 0.28);
+      --accent: #d8b574;
+      --accent-rgb: 216, 181, 116;
+      --accent-2: #f0dbb0;
+      --accent-fg: #18130b;
+      --accent-soft: rgba(216, 181, 116, 0.16);
+      --accent-glow: rgba(216, 181, 116, 0.42);
+      --amber: #e69d5c;
+      --amber-soft: rgba(230, 157, 92, 0.18);
+      --amber-glow: rgba(230, 157, 92, 0.44);
+      --hero-net-bg: linear-gradient(135deg, rgba(216, 181, 116, 0.24), rgba(168, 132, 72, 0.10));
+      --hero-net-border: rgba(232, 203, 146, 0.52);
+      --hero-net-shadow: 0 10px 28px rgba(216, 181, 116, 0.18), inset 0 1px 0 rgba(250, 236, 204, 0.18);
+      --hero-net-lbl: #ecd4a1;
+      --hero-net-val: #fdfaf3;
+      --hero-net-unit: #d8b574;
+      --hero-ot-bg: linear-gradient(135deg, rgba(240, 219, 176, 0.14), rgba(216, 181, 116, 0.05));
+      --hero-ot-border: rgba(232, 203, 146, 0.34);
+      --hero-ot-lbl: #d5c5a8;
+      --hero-ot-val: #fdfaf3;
+    }
+
+    html[data-theme="obsidianGold"] .btn-emerald .offline-chip {
+      background: rgba(24, 19, 11, 0.16);
+      color: #18130b;
+    }
+
+    html[data-theme="obsidianGold"] .month-pill.active.has-bonus::after {
+      background: #18130b;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-theme="obsidianGold"] .switch.on::after {
+      background: #18130b;
+    }
+
+    html[data-theme="champagne"] {
+      --bg: #f8f3e8;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(212, 175, 99, 0.18), transparent 48%),
+                 radial-gradient(circle at 90% 6%, rgba(243, 222, 174, 0.22), transparent 44%);
+      --surface: #fffdf8;
+      --surface-soft: rgba(255, 253, 248, 0.78);
+      --surface-card: rgba(255, 252, 245, 0.86);
+      --surface-glass: rgba(255, 252, 245, 0.76);
+      --surface-nav: rgba(251, 247, 238, 0.88);
+      --surface-nav-scrolled: rgba(251, 247, 238, 0.96);
+      --spec-line: rgba(255, 253, 248, 0.90);
+      --text: #2a2114;
+      --text-secondary: #5c4c34;
+      --muted: #7d6b4f;
+      --border: rgba(138, 102, 42, 0.13);
+      --border-strong: rgba(138, 102, 42, 0.24);
+      --accent: #94681d;
+      --accent-rgb: 148, 104, 29;
+      --accent-2: #d4af63;
+      --accent-fg: #ffffff;
+      --accent-soft: rgba(196, 155, 76, 0.16);
+      --accent-glow: rgba(180, 138, 56, 0.36);
+      --hero-net-bg: linear-gradient(135deg, rgba(212, 175, 99, 0.24), rgba(184, 140, 58, 0.09));
+      --hero-net-border: rgba(168, 124, 46, 0.44);
+      --hero-net-shadow: 0 6px 20px rgba(168, 124, 46, 0.15), inset 0 1px 0 rgba(255, 252, 244, 0.90);
+      --hero-net-lbl: #785314;
+      --hero-net-val: #3b2809;
+      --hero-net-unit: #94681d;
+      --hero-ot-bg: linear-gradient(135deg, rgba(250, 236, 200, 0.88), rgba(244, 224, 178, 0.50));
+      --hero-ot-border: rgba(180, 138, 56, 0.36);
+      --hero-ot-lbl: #7a581c;
+      --hero-ot-val: #3d2a0a;
     }
 
     /* ============================================================
@@ -2189,11 +2325,6 @@
       color: var(--text);
     }
 
-    .bonus-formula {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
-
     .bonus-big-val {
       font-size: 1.32rem;
       font-weight: 800;
@@ -2274,10 +2405,114 @@
       margin-top: 1px;
     }
 
-    .grade-meta .g-range {
-      font-size: 0.71rem;
+    .grade-months-box {
+      min-width: 68px;
+      min-height: 58px;
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-align: center;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .grade-months-box[hidden] {
+      display: none;
+    }
+
+    .grade-months-box .gm-val {
+      font-size: 1.42rem;
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grade-months-box .gm-unit {
+      font-size: 0.66rem;
+      font-weight: 700;
+      line-height: 1.1;
       color: var(--muted);
-      margin-top: 1px;
+      margin-top: 2px;
+    }
+
+    .grade-months-box.tier-A {
+      background: rgba(16, 185, 129, 0.10);
+      border-color: rgba(16, 185, 129, 0.30);
+    }
+    .grade-months-box.tier-A .gm-val { color: #047857; }
+
+    .grade-months-box.tier-B {
+      background: rgba(14, 165, 233, 0.10);
+      border-color: rgba(14, 165, 233, 0.30);
+    }
+    .grade-months-box.tier-B .gm-val { color: #0369a1; }
+
+    .grade-months-box.tier-C {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+    .grade-months-box.tier-C .gm-val { color: #b45309; }
+
+    .grade-months-box.tier-D {
+      background: rgba(239, 68, 68, 0.10);
+      border-color: rgba(239, 68, 68, 0.30);
+    }
+    .grade-months-box.tier-D .gm-val { color: #b91c1c; }
+
+    html[data-theme-mode="dark"] .grade-months-box.tier-A {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.36);
+    }
+    html[data-theme-mode="dark"] .grade-months-box.tier-A .gm-val { color: #34d399; }
+
+    html[data-theme-mode="dark"] .grade-months-box.tier-B {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+    html[data-theme-mode="dark"] .grade-months-box.tier-B .gm-val { color: #38bdf8; }
+
+    html[data-theme-mode="dark"] .grade-months-box.tier-C {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.36);
+    }
+    html[data-theme-mode="dark"] .grade-months-box.tier-C .gm-val { color: #fbbf24; }
+
+    html[data-theme-mode="dark"] .grade-months-box.tier-D {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.36);
+    }
+    html[data-theme-mode="dark"] .grade-months-box.tier-D .gm-val { color: #f87171; }
+
+    @media (max-width: 390px) {
+      .grade-display {
+        gap: 9px;
+        padding: 9px 10px;
+      }
+      .grade-badge {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        font-size: 1.6rem;
+      }
+      .grade-meta .g-ratio {
+        font-size: 0.74rem;
+      }
+      .grade-months-box {
+        min-width: 58px;
+        min-height: 50px;
+        padding: 5px 9px;
+        border-radius: 12px;
+      }
+      .grade-months-box .gm-val {
+        font-size: 1.25rem;
+      }
     }
 
     /* 4-tier visual grade scale */
@@ -3796,6 +4031,42 @@
       background: radial-gradient(circle at center, rgba(217, 119, 6, 0.30) 0%, rgba(180, 83, 9, 0.12) 32%, transparent 72%);
     }
 
+    html[data-theme="obsidian"] .aurora-orb { opacity: 0.34; }
+    html[data-theme="obsidian"] .aurora-orb.orb-1 {
+      background: radial-gradient(circle at center, rgba(228, 228, 231, 0.22) 0%, rgba(113, 113, 122, 0.10) 32%, rgba(228, 228, 231, 0.03) 56%, transparent 74%);
+    }
+    html[data-theme="obsidian"] .aurora-orb.orb-2 {
+      background: radial-gradient(circle at center, rgba(161, 161, 170, 0.20) 0%, rgba(82, 82, 91, 0.09) 32%, transparent 72%);
+    }
+    html[data-theme="obsidian"] .aurora-orb.orb-3 {
+      opacity: 0.28;
+      background: radial-gradient(circle at center, rgba(212, 212, 216, 0.18) 0%, rgba(63, 63, 70, 0.08) 32%, transparent 72%);
+    }
+
+    html[data-theme="obsidianGold"] .aurora-orb { opacity: 0.46; }
+    html[data-theme="obsidianGold"] .aurora-orb.orb-1 {
+      background: radial-gradient(circle at center, rgba(216, 181, 116, 0.36) 0%, rgba(180, 142, 78, 0.16) 32%, rgba(216, 181, 116, 0.04) 56%, transparent 74%);
+    }
+    html[data-theme="obsidianGold"] .aurora-orb.orb-2 {
+      background: radial-gradient(circle at center, rgba(240, 219, 176, 0.22) 0%, rgba(168, 148, 118, 0.10) 32%, transparent 72%);
+    }
+    html[data-theme="obsidianGold"] .aurora-orb.orb-3 {
+      opacity: 0.36;
+      background: radial-gradient(circle at center, rgba(196, 152, 88, 0.28) 0%, rgba(138, 102, 52, 0.11) 32%, transparent 72%);
+    }
+
+    html[data-theme="champagne"] .aurora-orb { opacity: 0.68; }
+    html[data-theme="champagne"] .aurora-orb.orb-1 {
+      background: radial-gradient(circle at center, rgba(218, 182, 106, 0.44) 0%, rgba(236, 212, 156, 0.22) 32%, rgba(218, 182, 106, 0.06) 56%, transparent 74%);
+    }
+    html[data-theme="champagne"] .aurora-orb.orb-2 {
+      background: radial-gradient(circle at center, rgba(243, 222, 174, 0.46) 0%, rgba(250, 238, 206, 0.20) 32%, transparent 72%);
+    }
+    html[data-theme="champagne"] .aurora-orb.orb-3 {
+      opacity: 0.54;
+      background: radial-gradient(circle at center, rgba(202, 160, 82, 0.34) 0%, rgba(226, 196, 130, 0.14) 32%, transparent 72%);
+    }
+
     @keyframes auroraDrift1 {
       0%   { transform: translate3d(-4vw, -2vh, 0) scale(1); }
       50%  { transform: translate3d(26vw, 18vh, 0) scale(1.16); }
@@ -4135,7 +4406,7 @@
 
     /* ============================================================
        v15 ENHANCEMENTS — PRIVACY, POPS, CONFETTI, PAINT, TODAY,
-       BRIDGE, GOAL, TAX/PVD, SIMULATOR & PNG SHARE SHEET
+       BRIDGE, GOAL, SIMULATOR & PNG SHARE SHEET
        ============================================================ */
     .theme-btn.active {
       background: var(--accent-soft);
@@ -4164,6 +4435,19 @@
       background: var(--muted);
       box-shadow: var(--shadow-sm);
     }
+    html.privacy-on .grade-months-box.tier-A,
+    html.privacy-on .grade-months-box.tier-B,
+    html.privacy-on .grade-months-box.tier-C,
+    html.privacy-on .grade-months-box.tier-D {
+      background: var(--surface-soft);
+      border-color: var(--border);
+    }
+    html.privacy-on .grade-months-box.tier-A .gm-val,
+    html.privacy-on .grade-months-box.tier-B .gm-val,
+    html.privacy-on .grade-months-box.tier-C .gm-val,
+    html.privacy-on .grade-months-box.tier-D .gm-val {
+      color: var(--text);
+    }
     html.privacy-on .grade-meter .meter-seg.active-D,
     html.privacy-on .grade-meter .meter-seg.active-C,
     html.privacy-on .grade-meter .meter-seg.active-B,
@@ -4172,12 +4456,6 @@
       color: var(--muted);
       border-color: var(--border);
       transform: none;
-    }
-    html.privacy-on .tax-result-banner.refund,
-    html.privacy-on .tax-result-banner.owe {
-      background: var(--surface-soft);
-      border-color: var(--border);
-      color: var(--text);
     }
     html.privacy-on .goal-pct-badge.reached {
       background: var(--surface-soft);
@@ -4989,86 +5267,6 @@
       transform: rotate(180deg);
     }
 
-    /* Tax (PND.91) & PVD Accumulation Card */
-    .tax-result-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 11px 13px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      margin-bottom: 10px;
-    }
-    .tax-result-banner.refund {
-      background: var(--accent-soft);
-      border-color: rgba(var(--accent-rgb), 0.42);
-      color: var(--accent);
-    }
-    .tax-result-banner.owe {
-      background: var(--danger-soft);
-      border-color: rgba(220, 38, 38, 0.36);
-      color: var(--danger);
-    }
-    .tax-result-banner .tr-lbl {
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-    .tax-result-banner .tr-val {
-      font-size: 1.08rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .tax-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-    .tax-tile {
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-    }
-    .tax-tile .tt-lbl {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-    }
-    .tax-tile .tt-val {
-      font-size: 0.90rem;
-      font-weight: 800;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      margin-top: 2px;
-    }
-    .pvd-summary-strip {
-      margin-top: 10px;
-      padding: 10px 11px;
-      border-radius: var(--radius-md);
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .pvd-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.77rem;
-      font-weight: 700;
-    }
-    .pvd-row .pv-val {
-      font-weight: 800;
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-    }
-
     /* Settings Extra Card Dividers */
     .settings-divider {
       height: 1px;
@@ -5317,6 +5515,9 @@
         grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
+    .theme-swatch-card.ts-wide {
+      grid-column: 1 / -1;
+    }
     .theme-swatch-card {
       display: flex;
       align-items: center;
@@ -5427,6 +5628,9 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
     }
+    .tp-item.tp-wide {
+      grid-column: 1 / -1;
+    }
     .tp-item {
       display: flex;
       align-items: center;
@@ -5495,6 +5699,18 @@
       --zh-bdr: 0.24;
       --zh-top: 0.45;
     }
+    html[data-theme="obsidian"] {
+      --zh-a1: 0.13;
+      --zh-a2: 0.045;
+      --zh-bdr: 0.24;
+      --zh-top: 0.44;
+    }
+    html[data-theme="obsidianGold"] {
+      --zh-a1: 0.15;
+      --zh-a2: 0.055;
+      --zh-bdr: 0.27;
+      --zh-top: 0.48;
+    }
     html[data-fx="off"] {
       --zh-scale: 0;
     }
@@ -5510,7 +5726,6 @@
     [data-zone="benefit"]  { --zone-rgb: 249, 115, 22; }
     [data-zone="slip"]     { --zone-rgb: 99, 102, 241; }
     [data-zone="leave"]    { --zone-rgb: 244, 63, 94; }
-    [data-zone="tax"]      { --zone-rgb: 6, 182, 212; }
     [data-zone="bonus"]    { --zone-rgb: 245, 158, 11; }
     [data-zone="chart"]    { --zone-rgb: 139, 92, 246; }
     [data-zone="salary"]   { --zone-rgb: var(--accent-rgb); }
@@ -6219,6 +6434,432 @@
       flex: 1;
     }
 
+    /* ============================================================
+       WELCOME GUIDE BOTTOM SHEET (4-SLIDE INTERACTIVE ONBOARDING)
+       ============================================================ */
+    #welcomeGuidePanel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: 88dvh;
+      padding: 12px 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+    }
+    .wg-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .wg-step-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .wg-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wg-dot {
+      width: 8px;
+      height: 8px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: var(--border-strong);
+      cursor: pointer;
+      transition: width 0.24s var(--ease-spring), background-color 0.2s ease;
+    }
+    .wg-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+    .wg-skip-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .wg-skip-btn:hover {
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+    .wg-skip-btn[hidden] {
+      display: none !important;
+    }
+    .wg-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 2px;
+      margin-bottom: 12px;
+    }
+    .wg-slide {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: wgFadeIn 0.24s var(--ease-out);
+    }
+    .wg-slide[hidden] {
+      display: none !important;
+    }
+    @keyframes wgFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .wg-hero {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface-soft));
+      border: 1.5px solid rgba(var(--accent-rgb), 0.28);
+    }
+    .wg-hero-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--accent);
+      color: var(--accent-fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px var(--accent-glow);
+    }
+    .wg-hero-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .wg-hero-sub {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .wg-setup-card {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wg-shift-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .wg-shift-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-spring);
+    }
+    .wg-shift-btn small {
+      font-size: 0.65rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .wg-shift-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .wg-gesture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 330px) {
+      .wg-gesture-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .wg-gesture-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      min-width: 0;
+      overflow: hidden;
+    }
+    .wg-gesture-card.tone-accent {
+      border-color: var(--accent);
+    }
+    .wg-gesture-card.tone-amber {
+      border-color: var(--amber);
+    }
+    .wg-gc-tile {
+      width: 46px;
+      min-height: 48px;
+      padding: 4px 3px;
+      border-radius: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .wg-gesture-card.tone-accent .wg-gc-tile {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .wg-gesture-card.tone-amber .wg-gc-tile {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+    .wg-gc-day {
+      font-size: 0.96rem;
+      font-weight: 900;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .wg-gc-pill {
+      font-size: 0.56rem;
+      font-weight: 800;
+      line-height: 1;
+      padding: 2px 5px;
+      border-radius: 999px;
+      white-space: nowrap;
+      color: var(--accent-fg);
+      background: var(--accent);
+    }
+    .wg-gesture-card.tone-amber .wg-gc-pill {
+      background: var(--amber);
+      color: #ffffff;
+    }
+    .wg-gc-copy {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wg-gc-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--accent);
+      word-break: break-word;
+    }
+    .wg-gesture-card.tone-amber .wg-gc-title {
+      color: var(--amber);
+    }
+    .wg-gc-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .wg-gc-note {
+      font-size: 0.64rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--muted);
+      word-break: break-word;
+    }
+    .wg-offline-note {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .wg-offline-note svg {
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .wg-feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wg-feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .wg-fi-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .wg-fi-badge.tone-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .wg-fi-badge.tone-blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+    .wg-fi-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .wg-fi-desc {
+      font-size: 0.71rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+      margin-top: 2px;
+    }
+    .wg-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .wg-mini-card {
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .wg-mini-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .wg-mini-head svg {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .wg-mini-desc {
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .wg-summary-card {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .wg-summary-title {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .wg-summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .wg-sum-chip {
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-variant-numeric: tabular-nums;
+    }
+    .wg-sum-chip.warn {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.38);
+      background: var(--amber-soft);
+    }
+    .wg-install-box {
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wg-install-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .wg-reopen-hint {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .wg-footer {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+    .wg-footer .btn {
+      flex: 1;
+    }
+    .wg-footer .wg-btn-back {
+      flex: 0 0 auto;
+      min-width: 96px;
+    }
+    .wg-footer .wg-btn-back[hidden] {
+      display: none !important;
+    }
+
     /* Reduced motion */
     @media (prefers-reduced-motion: reduce) {
       #updateBellBtn .bell-svg,
@@ -6612,7 +7253,7 @@
       </div>
     </main>
 
-    <!-- ==================== TAB 2: PLAN (LEAVE QUOTAS & TAX) ==================== -->
+    <!-- ==================== TAB 2: PLAN (LEAVE QUOTAS) ==================== -->
     <main id="view-plan" class="view-panel">
       <div class="plan-stack">
         <section class="card" id="planLeaveQuotaCard" data-zone="leave">
@@ -6636,67 +7277,6 @@
           </div>
         </section>
 
-        <!-- Annual Tax (PND.91) & PVD Accumulation (Collapsible Drawer) -->
-        <section class="card accordion" id="annualTaxCard" data-zone="tax">
-          <button class="accordion-header" id="taxToggleBtn" type="button" aria-expanded="false">
-            <div class="acc-title-wrap">
-              <span class="acc-title">ประมาณการภาษี ภ.ง.ด.91 & PVD สะสม</span>
-              <span class="acc-sub money-sensitive tabular" id="taxPreviewLine">แตะเพื่อดูรายละเอียดภาษีและ PVD ทั้งปี</span>
-            </div>
-            <span class="acc-chevron" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </span>
-          </button>
-          <div class="accordion-body">
-            <div class="accordion-inner">
-              <div class="section-mini-title">
-                <span>รายละเอียดภาษี ภ.ง.ด.91 ประจำปี 2027</span>
-                <span class="stat-pill tabular money-sensitive" id="taxBracketBadge">ฐานภาษี 0%</span>
-              </div>
-              <div class="tax-result-banner" id="taxResultBanner">
-                <span class="tr-lbl money-sensitive" id="taxResultLabel">ยังไม่มีข้อมูลรายได้ทั้งปี</span>
-                <span class="tr-val money-sensitive" id="taxResultValue">0 ฿</span>
-              </div>
-              <div class="tax-grid">
-                <div class="tax-tile">
-                  <div class="tt-lbl">รายได้รวมทั้งปี (รวมโบนัส)</div>
-                  <div class="tt-val money-sensitive" id="taxGrossVal">0 ฿</div>
-                </div>
-                <div class="tax-tile">
-                  <div class="tt-lbl">ค่าใช้จ่าย + ลดหย่อนรวม</div>
-                  <div class="tt-val money-sensitive" id="taxDeductVal">0 ฿</div>
-                </div>
-                <div class="tax-tile">
-                  <div class="tt-lbl">เงินได้สุทธิที่คิดภาษี</div>
-                  <div class="tt-val money-sensitive" id="taxNetVal">0 ฿</div>
-                </div>
-                <div class="tax-tile">
-                  <div class="tt-lbl">ภาษีคาดการณ์ / หักไว้ 12 ด.</div>
-                  <div class="tt-val money-sensitive" id="taxVsWithheldVal">0 / 0 ฿</div>
-                </div>
-              </div>
-              <div class="field">
-                <label for="annExtraDeduction">ลดหย่อนเพิ่มเติม (พ่อแม่ / ประกัน / RMF / ThaiESG)</label>
-                <div class="input-wrap"><input id="annExtraDeduction" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /><span class="input-suffix">฿</span></div>
-              </div>
-              <div class="pvd-summary-strip">
-                <div class="pvd-row">
-                  <span>PVD สะสมของคุณทั้งปี</span>
-                  <span class="pv-val money-sensitive" id="pvdEmpVal">0 ฿</span>
-                </div>
-                <div class="pvd-row">
-                  <span>รวมนายจ้างสมทบ</span>
-                  <span class="pv-val money-sensitive" id="pvdTotalVal">0 ฿</span>
-                </div>
-                <div class="chip-row money-chips" id="pvdMatchChips">
-                  <button type="button" class="preset-chip" data-pct="0">สมทบ 0%</button>
-                  <button type="button" class="preset-chip" data-pct="50">สมทบ 50%</button>
-                  <button type="button" class="preset-chip active" data-pct="100">สมทบ 100%</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
       </div>
     </main>
 
@@ -6751,7 +7331,6 @@
             <div class="bonus-head-row">
               <div>
                 <div class="bonus-title">โบนัสปลายปี (กรอกยอด → คิดเกรดอัตโนมัติ)</div>
-                <div class="bonus-formula money-sensitive" id="yeBonusFormula">ยอดโบนัส ÷ ฐานเงินเดือนเดือน ธ.ค.</div>
               </div>
             </div>
             <div class="input-wrap">
@@ -6764,7 +7343,10 @@
               <div class="grade-meta">
                 <div class="g-title money-sensitive" id="gradeLabel">ยังไม่กรอกยอดโบนัสปลายปี</div>
                 <div class="g-ratio tabular money-sensitive" id="gradeRatio">กรอกยอดเพื่อหารกับฐานเงินเดือน</div>
-                <div class="g-range money-sensitive" id="gradeRange">A: 3.0–3.5 • B: 2.0–2.9 • C: 1.0–1.9 • D: &lt; 1.0</div>
+              </div>
+              <div class="grade-months-box money-sensitive" id="gradeMonthsBox" hidden>
+                <div class="gm-val tabular" id="gradeMonthsVal">0.0</div>
+                <div class="gm-unit">เดือน</div>
               </div>
             </div>
 
@@ -7037,7 +7619,7 @@
           <div class="accordion-body">
             <div class="accordion-inner">
               <div class="theme-drawer-content">
-                <div class="acc-sub" style="margin-bottom:6px;">เลือกธีมสี (8 โทน) • สีวันหยุดคงตามใบปฏิทินบริษัททุกธีม</div>
+                <div class="acc-sub" style="margin-bottom:6px;">เลือกธีมสี (11 โทน) • สีวันหยุดคงตามใบปฏิทินบริษัททุกธีม</div>
                 <div class="theme-group-lbl">มาตรฐาน &amp; โทนมืด</div>
                 <div class="theme-picker-grid" id="themePickerBase" role="group" aria-label="ธีมมาตรฐานและโทนมืด">
                   <button type="button" class="theme-swatch-card" data-theme-pick="light" aria-pressed="true">
@@ -7056,8 +7638,16 @@
                     <span class="ts-dots" style="--sw-bg:#141416;--sw-card:#1e1f23;--sw-acc:#f59e0b;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
                     <span class="ts-meta"><span class="ts-name">Carbon Amber</span><span class="ts-desc">เทาเข้มตัดเหลืองอำพัน</span></span>
                   </button>
+                  <button type="button" class="theme-swatch-card" data-theme-pick="obsidian" aria-pressed="false">
+                    <span class="ts-dots" style="--sw-bg:#070709;--sw-card:#121216;--sw-acc:#e4e4e7;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                    <span class="ts-meta"><span class="ts-name">Obsidian Black</span><span class="ts-desc">ดำออบซิเดียนมินิมอลตัดเงิน</span></span>
+                  </button>
+                  <button type="button" class="theme-swatch-card" data-theme-pick="obsidianGold" aria-pressed="false">
+                    <span class="ts-dots" style="--sw-bg:#08070a;--sw-card:#131116;--sw-acc:#d8b574;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                    <span class="ts-meta"><span class="ts-name">Obsidian Gold Black</span><span class="ts-desc">ออบซิเดียนดำตัดทองแชมเปญ</span></span>
+                  </button>
                 </div>
-                <div class="theme-group-lbl" style="margin-top:10px;">โทนพาสเทล (Pastel)</div>
+                <div class="theme-group-lbl" style="margin-top:10px;">โทนพาสเทล &amp; พรีเมียม</div>
                 <div class="theme-picker-grid" id="themePickerPastel" role="group" aria-label="ธีมพาสเทล">
                   <button type="button" class="theme-swatch-card" data-theme-pick="matcha" aria-pressed="false">
                     <span class="ts-dots" style="--sw-bg:#eef7f2;--sw-card:#ffffff;--sw-acc:#10b981;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
@@ -7074,6 +7664,10 @@
                   <button type="button" class="theme-swatch-card" data-theme-pick="peach" aria-pressed="false">
                     <span class="ts-dots" style="--sw-bg:#fdf3ec;--sw-card:#fffcf9;--sw-acc:#e06b3c;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
                     <span class="ts-meta"><span class="ts-name">Peach</span><span class="ts-desc">พีชครีมลดแสงฟ้า</span></span>
+                  </button>
+                  <button type="button" class="theme-swatch-card ts-wide" data-theme-pick="champagne" aria-pressed="false">
+                    <span class="ts-dots" style="--sw-bg:#f8f3e8;--sw-card:#fffdf8;--sw-acc:#94681d;" aria-hidden="true"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                    <span class="ts-meta"><span class="ts-name">Champagne Gold</span><span class="ts-desc">ครีมแชมเปญหรูตัดทองละมุน</span></span>
                   </button>
                 </div>
                 <div class="settings-divider"></div>
@@ -7124,6 +7718,14 @@
               <span id="settingsInstallBtnText">ติดตั้งแอปลงหน้าจอโฮม</span>
             </span>
             <span class="offline-chip" id="settingsInstallChip" style="background:var(--accent-soft);color:var(--accent);">iOS / Android</span>
+          </button>
+
+          <button class="btn btn-soft export-btn-lg" id="settingsWelcomeGuideBtn" type="button" style="margin-top:8px;">
+            <span class="install-set-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              <span>คู่มือเริ่มต้นใช้งาน (Welcome Guide)</span>
+            </span>
+            <span class="offline-chip" style="background:var(--blue-soft);color:var(--blue);">5 ขั้นตอน</span>
           </button>
 
           <div class="btn-row-2" style="margin-top:8px;">
@@ -7430,6 +8032,350 @@
     </div>
   </div>
 
+  <!-- ==================== WELCOME GUIDE BOTTOM SHEET ==================== -->
+  <div class="sheet-backdrop" id="welcomeGuideBackdrop"></div>
+  <div class="sheet-panel" id="welcomeGuidePanel" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="welcomeGuideTitle">
+    <div class="sheet-handle"></div>
+    <div class="wg-top-bar">
+      <span class="wg-step-pill" id="wgStepBadge">ขั้นตอน 1 / 5</span>
+      <div class="wg-dots" id="wgDots" role="tablist" aria-label="ขั้นตอนคู่มือเริ่มต้นใช้งาน">
+        <button type="button" class="wg-dot active" data-wg-dot="0" aria-label="ขั้นตอนที่ 1" aria-selected="true"></button>
+        <button type="button" class="wg-dot" data-wg-dot="1" aria-label="ขั้นตอนที่ 2" aria-selected="false"></button>
+        <button type="button" class="wg-dot" data-wg-dot="2" aria-label="ขั้นตอนที่ 3" aria-selected="false"></button>
+        <button type="button" class="wg-dot" data-wg-dot="3" aria-label="ขั้นตอนที่ 4" aria-selected="false"></button>
+        <button type="button" class="wg-dot" data-wg-dot="4" aria-label="ขั้นตอนที่ 5" aria-selected="false"></button>
+      </div>
+      <button type="button" class="wg-skip-btn" id="wgSkipBtn">ข้าม</button>
+    </div>
+
+    <div class="wg-body" id="wgBody">
+      <!-- Slide 1: Welcome + Shift, Salary, Allowances & Deductions -->
+      <div class="wg-slide" data-wg-slide="0">
+        <div class="wg-hero">
+          <div class="wg-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          </div>
+          <div>
+            <div class="wg-hero-title" id="welcomeGuideTitle">ยินดีต้อนรับสู่ Calendar 2027</div>
+            <div class="wg-hero-sub">ตั้งค่ากะ เงินเดือน และรายการหักเริ่มต้น (แก้ทีหลังได้ทุกเมื่อ)</div>
+          </div>
+        </div>
+
+        <div class="wg-setup-card">
+          <div class="field full">
+            <label>กะที่ทำอยู่ (ปรับปฏิทินเช้า/ดึกอัตโนมัติ)</label>
+            <div class="wg-shift-row" id="wgShiftChips" role="group" aria-label="เลือกกะที่ทำอยู่">
+              <button type="button" class="wg-shift-btn active" data-wg-shift="A" aria-pressed="true">
+                <span>กะ A</span>
+                <small>สัปดาห์ A = กะเช้า</small>
+              </button>
+              <button type="button" class="wg-shift-btn" data-wg-shift="B" aria-pressed="false">
+                <span>กะ B</span>
+                <small>สัปดาห์ B = กะเช้า</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field full">
+              <label for="wg_baseSalary">ฐานเงินเดือน</label>
+              <div class="input-wrap">
+                <input id="wg_baseSalary" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 20000" />
+                <span class="input-suffix">฿</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wg_positionAllow">ค่าตำแหน่ง</label>
+              <div class="input-wrap">
+                <input id="wg_positionAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+                <span class="input-suffix">฿</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wg_housingAllow">ค่าเช่าบ้าน</label>
+              <div class="input-wrap">
+                <input id="wg_housingAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+                <span class="input-suffix">฿</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wg_tax">ภาษี</label>
+              <div class="input-wrap">
+                <input id="wg_tax" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+                <span class="input-suffix">฿</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wg_pvd">กองทุนสำรองฯ (PVD)</label>
+              <div class="input-wrap">
+                <input id="wg_pvd" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+                <span class="input-suffix">฿</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wg-offline-note">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>ข้อมูลเงินเดือนทั้งหมดเก็บไว้ในเครื่องของคุณเท่านั้น ไม่ส่งขึ้นเซิร์ฟเวอร์</span>
+        </div>
+      </div>
+
+      <!-- Slide 2: Benefits Setup (Diligence, Shift Allowance, Food Allowance) -->
+      <div class="wg-slide" data-wg-slide="1" hidden>
+        <div class="wg-hero">
+          <div class="wg-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 1.8 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+          </div>
+          <div>
+            <div class="wg-hero-title">ตั้งค่า เบี้ยขยัน • ค่ากะ • ค่าอาหาร</div>
+            <div class="wg-hero-sub">เลือกแบบอัตโนมัติหรือกำหนดคงที่ตามสลิปของคุณ (แก้แยกแต่ละเดือนได้)</div>
+          </div>
+        </div>
+
+        <div class="wg-setup-card">
+          <div class="form-grid">
+            <div class="field full">
+              <label id="wgDilModeLabel">เบี้ยขยัน</label>
+              <div class="dil-mode-segment" id="wgDilModeSegment" role="group" aria-labelledby="wgDilModeLabel">
+                <button type="button" class="dil-mode-btn active" data-wg-dil-mode="auto" aria-pressed="true">อัตโนมัติ (400→700→1,000)</button>
+                <button type="button" class="dil-mode-btn" data-wg-dil-mode="fixed" aria-pressed="false">กำหนดคงที่</button>
+              </div>
+              <div class="goal-settings-body" id="wgAutoDilBody">
+                <div class="form-grid">
+                  <div class="field full">
+                    <label for="wg_autoDilStartMonth">เริ่มนับตั้งแต่รอบเดือน</label>
+                    <div class="input-wrap">
+                      <select id="wg_autoDilStartMonth"></select>
+                    </div>
+                  </div>
+                  <div class="field full">
+                    <label>ขั้นเริ่มต้นของเดือนนั้น (กรณีไม่เสียเบี้ยขยัน)</label>
+                    <div class="chip-row money-chips" id="wgAutoDilStartChips">
+                      <button type="button" class="preset-chip" data-val="400">400 (ขั้น 1)</button>
+                      <button type="button" class="preset-chip" data-val="700">700 (ขั้น 2)</button>
+                      <button type="button" class="preset-chip" data-val="1000">1,000 (ขั้น 3 เต็ม)</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="goal-settings-body" id="wgManualDilBody" style="display:none;">
+                <div class="field full">
+                  <label for="wg_diligenceAllow">เบี้ยขยัน (ค่าเริ่มต้น)</label>
+                  <div class="input-wrap"><input id="wg_diligenceAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /><span class="input-suffix">฿</span></div>
+                  <div class="chip-row money-chips" id="wgDilChips">
+                    <button type="button" class="preset-chip" data-val="0">0</button>
+                    <button type="button" class="preset-chip" data-val="400">400</button>
+                    <button type="button" class="preset-chip" data-val="700">700</button>
+                    <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field full">
+              <div class="settings-divider" style="margin:2px 0 8px;"></div>
+              <label id="wgShiftModeLabel">ค่ากะ</label>
+              <div class="dil-mode-segment" id="wgShiftModeSegment" role="group" aria-labelledby="wgShiftModeLabel">
+                <button type="button" class="dil-mode-btn active" data-wg-shift-mode="auto" aria-pressed="true">อัตโนมัติ (ตามวันกะดึก)</button>
+                <button type="button" class="dil-mode-btn" data-wg-shift-mode="fixed" aria-pressed="false">กำหนดคงที่</button>
+              </div>
+              <div class="goal-settings-body" id="wgAutoShiftBody">
+                <div class="field full">
+                  <label for="wg_shiftRatePerDay">เรทค่ากะต่อวัน</label>
+                  <div class="input-wrap"><input id="wg_shiftRatePerDay" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="เช่น 100" /><span class="input-suffix">฿/วัน</span></div>
+                  <div class="chip-row money-chips" id="wgShiftRateChips">
+                    <button type="button" class="preset-chip" data-val="80">80</button>
+                    <button type="button" class="preset-chip" data-val="100">100</button>
+                    <button type="button" class="preset-chip" data-val="110">110</button>
+                    <button type="button" class="preset-chip" data-val="120">120</button>
+                  </div>
+                </div>
+              </div>
+              <div class="goal-settings-body" id="wgManualShiftBody" style="display:none;">
+                <div class="field full">
+                  <label for="wg_shiftAllow">ค่ากะ (ค่าเริ่มต้น)</label>
+                  <div class="input-wrap"><input id="wg_shiftAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /><span class="input-suffix">฿</span></div>
+                  <div class="chip-row money-chips" id="wgShiftAllowChips">
+                    <button type="button" class="preset-chip" data-val="0">0</button>
+                    <button type="button" class="preset-chip" data-val="1000">1,000</button>
+                    <button type="button" class="preset-chip" data-val="1100">1,100</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="field full">
+              <div class="settings-divider" style="margin:2px 0 8px;"></div>
+              <label id="wgFoodModeLabel">ค่าอาหาร</label>
+              <div class="dil-mode-segment" id="wgFoodModeSegment" role="group" aria-labelledby="wgFoodModeLabel">
+                <button type="button" class="dil-mode-btn active" data-wg-food-mode="auto" aria-pressed="true">อัตโนมัติ (40 + OT 30 ฿)</button>
+                <button type="button" class="dil-mode-btn" data-wg-food-mode="fixed" aria-pressed="false">กำหนดคงที่</button>
+              </div>
+              <div class="goal-settings-body" id="wgAutoFoodBody">
+                <div class="acc-sub">8 ชม. แรก 40 ฿ + ช่วง OT 2.5 ชม. 30 ฿ (OT วันหยุด 70 ฿/วัน • ลาเต็มวันไม่นับ)</div>
+              </div>
+              <div class="goal-settings-body" id="wgManualFoodBody" style="display:none;">
+                <div class="field full">
+                  <label for="wg_foodAllow">ค่าอาหาร (ค่าเริ่มต้น)</label>
+                  <div class="input-wrap"><input id="wg_foodAllow" class="money-sensitive" type="number" inputmode="decimal" min="0" step="any" placeholder="0" /><span class="input-suffix">฿</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: 2-Gesture Calendar Guide (Responsive HTML/CSS Cards) -->
+      <div class="wg-slide" data-wg-slide="2" hidden>
+        <div class="wg-hero">
+          <div class="wg-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-4 0v1"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          </div>
+          <div>
+            <div class="wg-hero-title">ใช้งานปฏิทินง่าย ๆ แค่ 2 จังหวะ</div>
+            <div class="wg-hero-sub">รอบตัดยอดวันที่ 21 ถึง 20 ของเดือนถัดไป ปัดซ้าย–ขวาเพื่อเปลี่ยนเดือน</div>
+          </div>
+        </div>
+
+        <div class="wg-gesture-grid">
+          <div class="wg-gesture-card tone-accent">
+            <div class="wg-gc-tile" aria-hidden="true">
+              <span class="wg-gc-day">14</span>
+              <span class="wg-gc-pill">OT 1.5</span>
+            </div>
+            <div class="wg-gc-copy">
+              <div class="wg-gc-title">แตะสั้น 1 ครั้ง</div>
+              <div class="wg-gc-sub">ติ๊ก / ยกเลิก OT</div>
+            </div>
+          </div>
+          <div class="wg-gesture-card tone-amber">
+            <div class="wg-gc-tile" aria-hidden="true">
+              <span class="wg-gc-day">18</span>
+              <span class="wg-gc-pill">พักร้อน</span>
+            </div>
+            <div class="wg-gc-copy">
+              <div class="wg-gc-title">แตะค้าง</div>
+              <div class="wg-gc-sub">จดวันลา / มาสาย</div>
+              <div class="wg-gc-note">รองรับเต็มวัน &amp; ครึ่งวัน</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wg-feature-list">
+          <div class="wg-feature-item">
+            <span class="wg-fi-badge" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <div>
+              <div class="wg-fi-title">เบี้ยขยัน • ค่ากะ • ค่าอาหาร คำนวณอัตโนมัติ</div>
+              <div class="wg-fi-desc">ขั้นเบี้ยขยัน 400→700→1,000 ฿ และค่าอาหาร (40 + OT 30 ฿) ปรับตามวันลาและ OT ให้อัตโนมัติ หรือแตะแก้เฉพาะเดือนได้</div>
+            </div>
+          </div>
+          <div class="wg-feature-item">
+            <span class="wg-fi-badge tone-amber" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <div>
+              <div class="wg-fi-title">ปฏิทินวันหยุดบริษัท 2027 &amp; วันล็อคพักสลับกะ 🔒</div>
+              <div class="wg-fi-desc">ลงสีวันหยุดประเพณี หยุดพิเศษ ชดเชย Combine และล็อควันพักสลับกะให้ตรงกับกะ A/B ที่เลือกไว้แล้ว</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4: 4 Tabs & Key Tools Overview -->
+      <div class="wg-slide" data-wg-slide="3" hidden>
+        <div class="wg-hero">
+          <div class="wg-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </div>
+          <div>
+            <div class="wg-hero-title">ครบทุกเครื่องมือใน 4 แท็บหลัก</div>
+            <div class="wg-hero-sub">วางแผน OT วันลา โบนัส และส่งออกไฟล์ได้ครบในที่เดียว</div>
+          </div>
+        </div>
+
+        <div class="wg-grid-4">
+          <div class="wg-mini-card">
+            <div class="wg-mini-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>ปฏิทิน &amp; สลิป</span>
+            </div>
+            <div class="wg-mini-desc">ติ๊ก OT / จดวันลา ดูยอดรับสุทธิรายเดือนและสลิปแยก OT 1 / 1.5 / 3 ทันที</div>
+          </div>
+          <div class="wg-mini-card">
+            <div class="wg-mini-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>วางแผนวันลา</span>
+            </div>
+            <div class="wg-mini-desc">เช็กโควตาพักร้อน ป่วย กิจ บวช คลอด คงเหลือทั้งปี รองรับครึ่งวัน (0.5)</div>
+          </div>
+          <div class="wg-mini-card">
+            <div class="wg-mini-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span>สรุปทั้งปี &amp; โบนัส</span>
+            </div>
+            <div class="wg-mini-desc">ดูกราฟรายได้ 12 เดือน กรอกยอดโบนัสปลายปีเพื่อคำนวณเกรด A–D อัตโนมัติ</div>
+          </div>
+          <div class="wg-mini-card">
+            <div class="wg-mini-head">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export &amp; สำรอง</span>
+            </div>
+            <div class="wg-mini-desc">ส่งออก Excel (.xlsx), ปฏิทินกะ (.ics), การ์ดสรุป PNG และสำรอง .json ออฟไลน์</div>
+          </div>
+        </div>
+
+        <div class="wg-feature-list">
+          <div class="wg-feature-item">
+            <span class="wg-fi-badge tone-blue" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+            <div>
+              <div class="wg-fi-title">ปุ่มลัดบนหัวจอ: ซ่อนตัวเลขเงิน • สลับกะ • ธีม 11 โทน</div>
+              <div class="wg-fi-desc">แตะรูปตาเพื่อเบลอตัวเลขเงินเวลาเปิดในที่สาธารณะ และสลับธีม Light / Dark / OLED / Pastel ได้ทันที</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 5: Ready Summary + Home Screen Install Shortcut -->
+      <div class="wg-slide" data-wg-slide="4" hidden>
+        <div class="wg-hero">
+          <div class="wg-hero-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <div class="wg-hero-title">พร้อมใช้งาน Calendar 2027 แล้ว!</div>
+            <div class="wg-hero-sub">ตรวจสอบค่าเริ่มต้นของคุณด้านล่าง และติดตั้งลงหน้าจอโฮมเพื่อใช้งานแบบออฟไลน์เต็มจอ</div>
+          </div>
+        </div>
+
+        <div class="wg-summary-card">
+          <div class="wg-summary-title">สรุปค่าเริ่มต้นที่ตั้งไว้</div>
+          <div class="wg-summary-chips" id="wgSummaryChips"></div>
+        </div>
+
+        <div class="wg-install-box" id="wgInstallBox">
+          <div class="wg-fi-title" id="wgInstallTitle">แนะนำ: ติดตั้งลงหน้าจอโฮม (100% Offline)</div>
+          <div class="wg-fi-desc" id="wgInstallDesc">เปิดใช้งานได้เหมือนแอปจริงเต็มจอ ไม่มีแถบเบราว์เซอร์ และเปิดดูได้แม้ไม่มีอินเทอร์เน็ต</div>
+          <button type="button" class="btn btn-soft btn-sm wg-install-btn" id="wgOpenInstallBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 7v6"/><path d="M9.5 10.5L12 13l2.5-2.5"/><line x1="9.5" y1="18" x2="14.5" y2="18"/></svg>
+            <span id="wgInstallBtnLabel">ดูวิธีติดตั้งลงหน้าจอโฮม</span>
+          </button>
+        </div>
+
+        <div class="wg-reopen-hint">สามารถเปิดดูคู่มือนี้ซ้ำได้ทุกเมื่อในแท็บ <strong>ตั้งค่า</strong></div>
+      </div>
+    </div>
+
+    <div class="wg-footer">
+      <button type="button" class="btn btn-soft wg-btn-back" id="wgPrevBtn" hidden>ย้อนกลับ</button>
+      <button type="button" class="btn btn-emerald" id="wgNextBtn">ถัดไป</button>
+    </div>
+  </div>
+
   <!-- ==================== QUICK THEME POPOVER ==================== -->
   <div class="theme-popover" id="themePopover" role="dialog" aria-label="เลือกธีมสี" aria-hidden="true">
     <div class="tp-group-lbl">มาตรฐาน &amp; โทนมืด</div>
@@ -7438,13 +8384,16 @@
       <button type="button" class="tp-item" data-theme-pick="dark" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#0f172a;--sw-acc:#10b981;" aria-hidden="true"></span><span>Dark</span></button>
       <button type="button" class="tp-item" data-theme-pick="amoled" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#000000;--sw-acc:#10b981;" aria-hidden="true"></span><span>OLED</span></button>
       <button type="button" class="tp-item" data-theme-pick="carbon" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#141416;--sw-acc:#f59e0b;" aria-hidden="true"></span><span>Carbon</span></button>
+      <button type="button" class="tp-item" data-theme-pick="obsidian" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#070709;--sw-acc:#e4e4e7;" aria-hidden="true"></span><span>Obsidian Black</span></button>
+      <button type="button" class="tp-item" data-theme-pick="obsidianGold" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#08070a;--sw-acc:#d8b574;" aria-hidden="true"></span><span>Obsidian Gold</span></button>
     </div>
-    <div class="tp-group-lbl" style="margin-top:8px;">โทนพาสเทล (Pastel)</div>
+    <div class="tp-group-lbl" style="margin-top:8px;">โทนพาสเทล &amp; พรีเมียม</div>
     <div class="tp-grid">
       <button type="button" class="tp-item" data-theme-pick="matcha" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#eef7f2;--sw-acc:#10b981;" aria-hidden="true"></span><span>Matcha</span></button>
       <button type="button" class="tp-item" data-theme-pick="lavender" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#f3f0ff;--sw-acc:#7c3aed;" aria-hidden="true"></span><span>Lavender</span></button>
       <button type="button" class="tp-item" data-theme-pick="sakura" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#fdf2f6;--sw-acc:#db2777;" aria-hidden="true"></span><span>Sakura</span></button>
       <button type="button" class="tp-item" data-theme-pick="peach" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#fdf3ec;--sw-acc:#e06b3c;" aria-hidden="true"></span><span>Peach</span></button>
+      <button type="button" class="tp-item tp-wide" data-theme-pick="champagne" aria-pressed="false"><span class="tp-dot" style="--sw-bg:#f8f3e8;--sw-acc:#94681d;" aria-hidden="true"></span><span>Champagne Gold</span></button>
     </div>
   </div>
 
@@ -7475,6 +8424,7 @@
     const STORAGE_KEY = 'salary_2027_share_v1';
     const UPDATE_SEEN_SESSION_KEY = 'salary_2027_seen_update_session_v1';
     const INSTALL_DISMISS_KEY = 'salary_2027_install_cloud_dismissed_v1';
+    const WELCOME_SEEN_KEY = 'salary_2027_welcome_seen_v1';
     const APP_VERSION = 'v44';
     const UPDATE_NOTICE_ID = 'v44';
     const APP_UPDATE_INFO = {
@@ -7749,8 +8699,6 @@
       goalEnabled: false,
       monthlyGoal: 0,
       annualLeaveQuota: 6,
-      extraTaxDeduction: 0,
-      pvdMatchPct: 100,
       autoDiligenceEnabled: true,
       autoDiligenceStartMonth: '2027-01',
       autoDiligenceStartAmount: 1000,
@@ -7854,28 +8802,31 @@
         return {
           grade: '-',
           label: (b > 0 && s <= 0) ? 'รอใส่ฐานเงินเดือน ธ.ค.' : 'ยังไม่กรอกยอดโบนัสปลายปี',
-          range: 'A: 3.0–3.5 • B: 2.0–2.9 • C: 1.0–1.9 • D: < 1.0',
+          range: '',
           tier: 'none',
-          ratio: 0
+          ratio: 0,
+          monthsShort: ''
         };
       }
       const ratio = b / s;
+      const monthsShort = (Math.floor(ratio * 10 + 1e-9) / 10).toFixed(1);
       if (ratio >= 3.0) {
         return {
           grade: 'A',
           label: 'เกรด A',
           range: ratio > 3.5 ? 'เกินเกณฑ์ 3.5 เดือน (ดีเยี่ยม)' : 'ช่วง 3.0 – 3.5 เดือน',
           tier: 'A',
-          ratio
+          ratio,
+          monthsShort
         };
       }
       if (ratio >= 2.0) {
-        return { grade: 'B', label: 'เกรด B', range: 'ช่วง 2.0 – 2.9 เดือน', tier: 'B', ratio };
+        return { grade: 'B', label: 'เกรด B', range: 'ช่วง 2.0 – 2.9 เดือน', tier: 'B', ratio, monthsShort };
       }
       if (ratio >= 1.0) {
-        return { grade: 'C', label: 'เกรด C', range: 'ช่วง 1.0 – 1.9 เดือน', tier: 'C', ratio };
+        return { grade: 'C', label: 'เกรด C', range: 'ช่วง 1.0 – 1.9 เดือน', tier: 'C', ratio, monthsShort };
       }
-      return { grade: 'D', label: 'เกรด D', range: 'น้อยกว่า 1.0 เดือน', tier: 'D', ratio };
+      return { grade: 'D', label: 'เกรด D', range: 'น้อยกว่า 1.0 เดือน', tier: 'D', ratio, monthsShort };
     }
 
 
@@ -7913,6 +8864,7 @@
       closeThemePopover();
       closeUpdatePopover();
       closeInstallGuideSheet();
+      closeWelcomeGuideSheet(false);
       if (isShiftRestLockedDay(state, d)) {
         showToast(`${d.day} ${TH_MONTHS_SHORT[d.m - 1]} หยุดพักสลับกะ (รอขึ้นกะเช้าวันจันทร์) • ไม่มี OT`);
         return false;
@@ -8501,8 +9453,6 @@
         goalEnabled: Boolean(pd.goalEnabled),
         monthlyGoal: safeNonNegNum(pd.monthlyGoal, DEFAULT_CONFIG.monthlyGoal),
         annualLeaveQuota: normalizeLeaveDays(pd.annualLeaveQuota, DEFAULT_CONFIG.annualLeaveQuota),
-        extraTaxDeduction: safeNonNegNum(pd.extraTaxDeduction, DEFAULT_CONFIG.extraTaxDeduction),
-        pvdMatchPct: safeNonNegNum(pd.pvdMatchPct, DEFAULT_CONFIG.pvdMatchPct),
         autoDiligenceEnabled: autoDilEnabled,
         autoDiligenceStartMonth: (typeof pd.autoDiligenceStartMonth === 'string' && validCoreIds.includes(pd.autoDiligenceStartMonth)) ? pd.autoDiligenceStartMonth : DEFAULT_CONFIG.autoDiligenceStartMonth,
         autoDiligenceStartAmount: [400, 700, 1000].includes(Number(pd.autoDiligenceStartAmount)) ? Number(pd.autoDiligenceStartAmount) : DEFAULT_CONFIG.autoDiligenceStartAmount,
@@ -8613,7 +9563,10 @@
       sakura:   { mode: 'light', color: '#fdf2f6', label: 'Pastel Sakura' },
       peach:    { mode: 'light', color: '#fdf3ec', label: 'Pastel Peach' },
       amoled:   { mode: 'dark',  color: '#000000', label: 'OLED Black' },
-      carbon:   { mode: 'dark',  color: '#141416', label: 'Carbon Amber' }
+      carbon:    { mode: 'dark',  color: '#141416', label: 'Carbon Amber' },
+      obsidian:     { mode: 'dark',  color: '#070709', label: 'Obsidian Black' },
+      obsidianGold: { mode: 'dark',  color: '#08070a', label: 'Obsidian Gold Black' },
+      champagne:    { mode: 'light', color: '#f8f3e8', label: 'Champagne Gold' }
     };
 
     function normalizeTheme(theme) {
@@ -8624,6 +9577,9 @@
       return (level === 'lite' || level === 'off') ? level : 'full';
     }
 
+    const hadStoredStateOnBoot = (() => {
+      try { return Boolean(localStorage.getItem(STORAGE_KEY)); } catch (e) { return false; }
+    })();
     let state = loadState();
     let activeTab = 'calendar';
     let activeCycleIdx = 3; // Default เม.ย. 2027 or overridden by current month / query param
@@ -8957,76 +9913,6 @@
         otHolPerDay,
         needWork,
         needHol
-      };
-    }
-
-    function calcThaiPit(taxable) {
-      const t = Math.max(0, Number(taxable) || 0);
-      const brackets = [
-        [150000, 0.00],
-        [300000, 0.05],
-        [500000, 0.10],
-        [750000, 0.15],
-        [1000000, 0.20],
-        [2000000, 0.25],
-        [5000000, 0.30],
-        [Infinity, 0.35]
-      ];
-      let prev = 0;
-      let tax = 0;
-      let marginalRate = 0;
-      for (let i = 0; i < brackets.length; i++) {
-        const cap = brackets[i][0];
-        const rate = brackets[i][1];
-        if (t > prev) {
-          tax += (Math.min(t, cap) - prev) * rate;
-          marginalRate = rate;
-        }
-        prev = cap;
-        if (t <= cap) break;
-      }
-      return { tax, marginalRate };
-    }
-
-    function computeAnnualTaxAndPvd(st, summaries, midBonus, yeBonus) {
-      const mBon = Number(midBonus) || 0;
-      const yBon = Number(yeBonus) || 0;
-      const grossIncome = summaries.reduce((a, s) => a + (s.displayIncome !== undefined ? s.displayIncome : s.totalIncome), 0) + mBon + yBon;
-      const activeSummaries = summaries.filter(s => !(s.isUnconfigured && !s.hasEnteredIncome));
-      const taxWithheld = activeSummaries.reduce((a, s) => a + s.cfg.tax, 0);
-      const ssoAnnual = grossIncome > 0 ? activeSummaries.length * SSO_LOCKED : 0;
-      const pvdEmployee = activeSummaries.reduce((a, s) => a + s.cfg.pvd, 0);
-      const pvdMatchPct = Math.max(0, Number(st.defaults.pvdMatchPct) || 0);
-      const pvdEmployer = pvdEmployee * (pvdMatchPct / 100);
-      const pvdTotalWithMatch = pvdEmployee + pvdEmployer;
-
-      const expenseDeduct = Math.min(grossIncome * 0.5, 100000);
-      const personalDeduct = grossIncome > 0 ? 60000 : 0;
-      const pvdDeduct = Math.min(pvdEmployee, grossIncome * 0.15, 500000);
-      const extraDeduct = Math.max(0, Number(st.defaults.extraTaxDeduction) || 0);
-      const totalDeduct = expenseDeduct + personalDeduct + ssoAnnual + pvdDeduct + extraDeduct;
-      const netTaxable = Math.max(0, grossIncome - totalDeduct);
-
-      const pit = calcThaiPit(netTaxable);
-      const diff = taxWithheld - pit.tax; // > 0 refund, < 0 owe more
-
-      return {
-        grossIncome,
-        taxWithheld,
-        ssoAnnual,
-        pvdEmployee,
-        pvdMatchPct,
-        pvdEmployer,
-        pvdTotalWithMatch,
-        expenseDeduct,
-        personalDeduct,
-        pvdDeduct,
-        extraDeduct,
-        totalDeduct,
-        netTaxable,
-        expectedTax: pit.tax,
-        marginalRate: pit.marginalRate,
-        diff
       };
     }
 
@@ -9638,66 +10524,6 @@
       }
     }
 
-    function renderTaxAndPvdCard(summaries, midBonus, yeBonus) {
-      const taxCard = document.getElementById('annualTaxCard');
-      if (!taxCard) return;
-      const t = computeAnnualTaxAndPvd(state, summaries, midBonus, yeBonus);
-      const badge = document.getElementById('taxBracketBadge');
-      const ratePct = Math.round(t.marginalRate * 100);
-      if (badge) badge.textContent = `ฐานภาษี ${ratePct}%`;
-      const prevLine = document.getElementById('taxPreviewLine');
-      if (prevLine) {
-        if (t.grossIncome <= 0) {
-          prevLine.textContent = 'ยังไม่มีข้อมูลรายได้ทั้งปี';
-        } else if (t.diff > 1) {
-          prevLine.textContent = `ได้คืนภาษี +${fmtSmartMoney(t.diff)} ฿ • ฐาน ${ratePct}% • PVD รวม ${fmtSmartMoney(t.pvdTotalWithMatch)} ฿`;
-        } else if (t.diff < -1) {
-          prevLine.textContent = `ต้องจ่ายเพิ่ม ${fmtSmartMoney(Math.abs(t.diff))} ฿ • ฐาน ${ratePct}% • PVD รวม ${fmtSmartMoney(t.pvdTotalWithMatch)} ฿`;
-        } else {
-          prevLine.textContent = `ภาษีพอดี 0 ฿ • ฐาน ${ratePct}% • PVD รวม ${fmtSmartMoney(t.pvdTotalWithMatch)} ฿`;
-        }
-      }
-
-      const banner = document.getElementById('taxResultBanner');
-      const rLbl = document.getElementById('taxResultLabel');
-      const rVal = document.getElementById('taxResultValue');
-      if (banner && rLbl && rVal) {
-        banner.classList.remove('refund', 'owe');
-        if (t.grossIncome <= 0) {
-          rLbl.textContent = 'ยังไม่มีข้อมูลรายได้ทั้งปี';
-          rVal.textContent = '0 ฿';
-        } else if (t.diff > 1) {
-          banner.classList.add('refund');
-          rLbl.textContent = 'คาดว่าจะได้คืนภาษี (ภ.ง.ด.91)';
-          rVal.textContent = `+${fmtSmartMoney(t.diff)} ฿`;
-        } else if (t.diff < -1) {
-          banner.classList.add('owe');
-          rLbl.textContent = 'คาดว่าจะต้องจ่ายเพิ่ม';
-          rVal.textContent = `${fmtSmartMoney(Math.abs(t.diff))} ฿`;
-        } else {
-          rLbl.textContent = 'ภาษีหักพอดีไม่ต้องจ่ายเพิ่ม';
-          rVal.textContent = '0 ฿';
-        }
-      }
-
-      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-      setTxt('taxGrossVal', `${fmtSmartMoney(t.grossIncome)} ฿`);
-      setTxt('taxDeductVal', t.totalDeduct > 0 ? `-${fmtSmartMoney(t.totalDeduct)} ฿` : '0 ฿');
-      setTxt('taxNetVal', `${fmtSmartMoney(t.netTaxable)} ฿`);
-      setTxt('taxVsWithheldVal', `${fmtSmartMoney(t.expectedTax)} / ${fmtSmartMoney(t.taxWithheld)} ฿`);
-
-      const extInp = document.getElementById('annExtraDeduction');
-      if (extInp && document.activeElement !== extInp) {
-        extInp.value = state.defaults.extraTaxDeduction > 0 ? state.defaults.extraTaxDeduction : '';
-      }
-
-      setTxt('pvdEmpVal', `${fmtSmartMoney(t.pvdEmployee)} ฿`);
-      setTxt('pvdTotalVal', `${fmtSmartMoney(t.pvdTotalWithMatch)} ฿`);
-      document.querySelectorAll('#pvdMatchChips .preset-chip').forEach(ch => {
-        ch.classList.toggle('active', Number(ch.dataset.pct) === Number(t.pvdMatchPct));
-      });
-    }
-
     function roundRectPath(ctx, x, y, w, h, r) {
       const rr = Math.min(r, w / 2, h / 2);
       ctx.beginPath();
@@ -10006,6 +10832,7 @@
       closeThemePopover();
       closeUpdatePopover();
       closeInstallGuideSheet();
+      closeWelcomeGuideSheet(false);
       activeShareMode = mode === 'wrapped' ? 'wrapped' : 'monthly';
       const title = document.getElementById('shareCardTitle');
       if (title) title.textContent = activeShareMode === 'wrapped' ? 'การ์ดสรุปทั้งปี 2027 Wrapped' : 'การ์ดสลิปประจำเดือน';
@@ -11115,7 +11942,6 @@
 
       // Bonus & Grade Card
       document.getElementById('bonusBaseHint').textContent = `ฐาน ธ.ค. ${fmtSmartMoney(decCfg.baseSalary)} ฿`;
-      document.getElementById('yeBonusFormula').textContent = `${fmtSmartMoney(yeBonus)} ÷ ${fmtSmartMoney(decCfg.baseSalary)} ฿`;
 
       const yeInp = document.getElementById('annYearEndInput');
       if (document.activeElement !== yeInp) {
@@ -11138,7 +11964,18 @@
       document.getElementById('gradeRatio').textContent = g.tier === 'none'
         ? (yeBonus > 0 && decCfg.baseSalary <= 0 ? 'กรอกฐานเงินเดือนเพื่อคำนวณเกรด' : 'กรอกยอดเพื่อหารกับฐานเงินเดือน')
         : `${g.ratio.toFixed(2)} เท่าของฐานเงินเดือน`;
-      document.getElementById('gradeRange').textContent = g.range;
+      const monthsBox = document.getElementById('gradeMonthsBox');
+      const monthsVal = document.getElementById('gradeMonthsVal');
+      if (monthsBox && monthsVal) {
+        if (g.tier === 'none') {
+          monthsBox.hidden = true;
+          monthsBox.className = 'grade-months-box money-sensitive';
+        } else {
+          monthsVal.textContent = g.monthsShort;
+          monthsBox.className = `grade-months-box money-sensitive tier-${g.tier}`;
+          monthsBox.hidden = false;
+        }
+      }
 
       ['D', 'C', 'B', 'A'].forEach(tier => {
         const seg = document.getElementById(`seg-${tier}`);
@@ -11372,11 +12209,6 @@
       }
       const extraUsed = extraList.reduce((acc, q) => acc + (Number(q.used) || 0), 0);
       syncLeaveQuotaMoreLabel(extraUsed);
-
-      const midCycle = coreCycles.find(c => c.id === state.defaults.midYearMonth) || coreCycles[5];
-      const midBonus = getEffectiveMonthConfig(state, midCycle.id).baseSalary * 0.5;
-      const yeBonus = Number(state.defaults.yearEndBonus) || 0;
-      renderTaxAndPvdCard(summaries, midBonus, yeBonus);
     }
 
     function spawnNavTapRipple(btn) {
@@ -11950,7 +12782,7 @@
       createInitialState, normalizeState,
       LEAVE_TYPES, FIXED_LEAVE_QUOTAS, HALF_DAY_LEAVE_IDS, parseLeaveCode, computeAnnualLeaveQuotas, isDayLeaveBlockingOt, isHolidayOtDay, getEffectiveDayLeave, getEffectiveDayLeaveId, doesDayLeaveLoseDiligence, amountToDiligenceStep, computeAutoDiligenceChain, setDayLeave, openLeaveSheet, buildBlendedBarGradient,
       getTodayIsoLocal, findCycleIdxForIso, computeCycleCountdown,
-      computeGoalProgress, calcThaiPit, computeAnnualTaxAndPvd,
+      computeGoalProgress,
       buildIcsText, renderShareCardCanvas, applyPrivacyMode, applyNavStyle,
       isLocalPreviewHost: () => isLocalPreviewHost(),
       getSeenUpdateVer: () => getSeenUpdateVer(),
@@ -11961,6 +12793,11 @@
       isStandaloneApp: () => isStandaloneApp(),
       openInstallGuideSheet: (os) => openInstallGuideSheet(os),
       closeInstallGuideSheet: () => closeInstallGuideSheet(),
+      isWelcomeGuideSeen: () => isWelcomeGuideSeen(),
+      isExistingUserState,
+      shouldAutoOpenWelcomeGuide,
+      openWelcomeGuideSheet: (slide = 0) => openWelcomeGuideSheet(slide, false),
+      closeWelcomeGuideSheet: (markSeen = true) => closeWelcomeGuideSheet(markSeen),
       getActiveCycleId: () => CYCLES[activeCycleIdx].id,
       resolveSwipeDelta: (dx, dy, dtMs) => resolveSwipeDelta(dx, dy, dtMs),
       simulateSwipe: (dx, dy, dtMs) => {
@@ -12012,6 +12849,9 @@
     const installCopyLinkBtn = document.getElementById('installCopyLinkBtn');
     const installNativeTriggerBtn = document.getElementById('installNativeTriggerBtn');
     const settingsInstallAppBtn = document.getElementById('settingsInstallAppBtn');
+    const welcomeGuideBackdrop = document.getElementById('welcomeGuideBackdrop');
+    const welcomeGuidePanel = document.getElementById('welcomeGuidePanel');
+    const settingsWelcomeGuideBtn = document.getElementById('settingsWelcomeGuideBtn');
 
     function isLocalPreviewHost() {
       const proto = String(location.protocol || '').toLowerCase();
@@ -12088,6 +12928,7 @@
       if (!updatePopover || !updateBellBtn) return;
       closeThemePopover();
       closeInstallGuideSheet();
+      closeWelcomeGuideSheet(false);
       const rect = updateBellBtn.getBoundingClientRect();
       const popW = Math.min(304, Math.max(0, window.innerWidth - 24));
       const maxRight = Math.max(12, window.innerWidth - popW - 12);
@@ -12119,6 +12960,7 @@
       if (!themePopover || !themeToggleBtn) return;
       closeUpdatePopover();
       closeInstallGuideSheet();
+      closeWelcomeGuideSheet(false);
       const rect = themeToggleBtn.getBoundingClientRect();
       const popW = Math.min(296, Math.max(0, window.innerWidth - 24));
       const maxRight = Math.max(12, window.innerWidth - popW - 12);
@@ -12191,7 +13033,7 @@
     }
 
     function isAnyOverlayOpen() {
-      const ids = ['leaveSheetPanel', 'shareCardPanel', 'installGuidePanel', 'themePopover', 'updatePopover'];
+      const ids = ['leaveSheetPanel', 'shareCardPanel', 'installGuidePanel', 'welcomeGuidePanel', 'themePopover', 'updatePopover'];
       return ids.some(id => {
         const el = document.getElementById(id);
         return Boolean(el && el.classList.contains('open'));
@@ -12256,6 +13098,7 @@
       closeUpdatePopover();
       closeLeaveSheet();
       closeShareCardSheet();
+      closeWelcomeGuideSheet(false);
       const env = detectInstallEnv();
       const targetOs = (preferredOs === 'ios' || preferredOs === 'android') ? preferredOs : env.defaultOs;
       setInstallGuideOs(targetOs);
@@ -12454,6 +13297,461 @@
       syncInstallUI();
       showToast('ติดตั้ง Salary 2027 ลงหน้าจอโฮมเรียบร้อยแล้ว!', true);
     });
+
+    /* Welcome Guide (5-Slide Interactive Onboarding) */
+    let welcomeSeenFallback = false;
+    let activeWelcomeSlide = 0;
+    let welcomeOpenedAuto = false;
+    const WELCOME_SLIDE_COUNT = 5;
+
+    function isWelcomeGuideSeen() {
+      try {
+        return localStorage.getItem(WELCOME_SEEN_KEY) === '1';
+      } catch (e) {
+        return welcomeSeenFallback;
+      }
+    }
+
+    function setWelcomeGuideSeen(val) {
+      welcomeSeenFallback = Boolean(val);
+      try {
+        if (val) localStorage.setItem(WELCOME_SEEN_KEY, '1');
+        else localStorage.removeItem(WELCOME_SEEN_KEY);
+      } catch (e) {}
+    }
+
+    function isExistingUserState(st, hadStored = false) {
+      if (hadStored) return true;
+      if (!st || !st.defaults) return false;
+      if ((Number(st.defaults.baseSalary) || 0) > 0) return true;
+      if ((Number(st.defaults.yearEndBonus) || 0) > 0) return true;
+      if ((Number(st.defaults.shiftRatePerDay) || 0) > 0) return true;
+      if (st.ot && Object.keys(st.ot).length > 0) return true;
+      if (st.leaves && Object.keys(st.leaves).length > 0) return true;
+      if (st.overrides && Object.keys(st.overrides).length > 0) return true;
+      if (st.lastSeenUpdateVer) return true;
+      return false;
+    }
+
+    function shouldAutoOpenWelcomeGuide(st, hadStored = false) {
+      if (isWelcomeGuideSeen()) return false;
+      if (isExistingUserState(st, hadStored)) return false;
+      return true;
+    }
+
+    function syncWelcomeReadySummary() {
+      const chipsWrap = document.getElementById('wgSummaryChips');
+      if (chipsWrap) {
+        chipsWrap.innerHTML = '';
+        const addChip = (text, extraCls = '') => {
+          const span = document.createElement('span');
+          span.className = 'wg-sum-chip' + (extraCls ? ` ${extraCls}` : '');
+          span.textContent = text;
+          chipsWrap.appendChild(span);
+        };
+        const sh = getMyShift(state);
+        addChip(`กะ ${sh}`);
+        const base = Number(state.defaults.baseSalary) || 0;
+        if (base > 0) addChip(`ฐาน ${fmtSmartMoney(base)} ฿`, 'money-sensitive');
+        else addChip('ยังไม่กรอกฐานเงินเดือน', 'warn');
+        const pos = Number(state.defaults.positionAllow) || 0;
+        if (pos > 0) addChip(`ตำแหน่ง ${fmtSmartMoney(pos)} ฿`, 'money-sensitive');
+        const house = Number(state.defaults.housingAllow) || 0;
+        if (house > 0) addChip(`เช่าบ้าน ${fmtSmartMoney(house)} ฿`, 'money-sensitive');
+        const tax = Number(state.defaults.tax) || 0;
+        if (tax > 0) addChip(`ภาษี ${fmtSmartMoney(tax)} ฿`, 'money-sensitive');
+        const pvd = Number(state.defaults.pvd) || 0;
+        if (pvd > 0) addChip(`PVD ${fmtSmartMoney(pvd)} ฿`, 'money-sensitive');
+        if (state.defaults.autoDiligenceEnabled) addChip('เบี้ยขยัน อัตโนมัติ');
+        else addChip(`เบี้ยขยัน ${fmtMoney(state.defaults.diligenceAllow)} ฿`, 'money-sensitive');
+        if (state.defaults.autoShiftEnabled) {
+          const rate = Number(state.defaults.shiftRatePerDay) || 0;
+          if (rate > 0) addChip(`ค่ากะ ${fmtMoney(rate)} ฿/วัน`, 'money-sensitive');
+          else addChip('ค่ากะ อัตโนมัติ');
+        } else {
+          addChip(`ค่ากะ ${fmtMoney(state.defaults.shiftAllow)} ฿`, 'money-sensitive');
+        }
+        if (state.defaults.autoFoodEnabled) addChip('ค่าอาหาร อัตโนมัติ');
+        else addChip(`ค่าอาหาร ${fmtMoney(state.defaults.foodAllow)} ฿`, 'money-sensitive');
+      }
+
+      const standalone = isStandaloneApp();
+      const instTitle = document.getElementById('wgInstallTitle');
+      const instDesc = document.getElementById('wgInstallDesc');
+      const instBtn = document.getElementById('wgOpenInstallBtn');
+      const instBtnLbl = document.getElementById('wgInstallBtnLabel');
+      if (standalone) {
+        if (instTitle) instTitle.textContent = 'ติดตั้งลงหน้าจอโฮมแล้ว ✓';
+        if (instDesc) instDesc.textContent = 'คุณกำลังใช้งานผ่านโหมดแอปเต็มจอ พร้อมใช้งานออฟไลน์ 100%';
+        if (instBtn) instBtn.style.display = 'none';
+      } else {
+        if (instTitle) instTitle.textContent = 'แนะนำ: ติดตั้งลงหน้าจอโฮม (100% Offline)';
+        if (instDesc) instDesc.textContent = 'เปิดใช้งานได้เหมือนแอปจริงเต็มจอ ไม่มีแถบเบราว์เซอร์ และเปิดดูได้แม้ไม่มีอินเทอร์เน็ต';
+        if (instBtn) instBtn.style.display = 'inline-flex';
+        if (instBtnLbl) {
+          const env = detectInstallEnv();
+          const canNative = !env.isInApp && !env.isIOS && Boolean(deferredInstallPrompt);
+          instBtnLbl.textContent = canNative ? 'ติดตั้งลงหน้าจอทันที (1 แตะ)' : 'ดูวิธีติดตั้งลงหน้าจอโฮม';
+        }
+      }
+    }
+
+    function syncWelcomeGuideInputs() {
+      const sh = getMyShift(state);
+      document.querySelectorAll('#wgShiftChips [data-wg-shift]').forEach(btn => {
+        const on = btn.dataset.wgShift === sh;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      ['baseSalary', 'positionAllow', 'housingAllow', 'tax', 'pvd', 'diligenceAllow', 'shiftAllow', 'foodAllow'].forEach(k => {
+        const inp = document.getElementById(`wg_${k}`);
+        if (inp && document.activeElement !== inp) {
+          const v = Number(state.defaults[k]) || 0;
+          inp.value = v > 0 ? v : '';
+        }
+      });
+
+      const adOn = Boolean(state.defaults.autoDiligenceEnabled);
+      document.querySelectorAll('#wgDilModeSegment [data-wg-dil-mode]').forEach(btn => {
+        const on = (btn.dataset.wgDilMode === 'auto') === adOn;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const adBody = document.getElementById('wgAutoDilBody');
+      const adManBody = document.getElementById('wgManualDilBody');
+      if (adBody) adBody.style.display = adOn ? 'block' : 'none';
+      if (adManBody) adManBody.style.display = adOn ? 'none' : 'block';
+      const adSel = document.getElementById('wg_autoDilStartMonth');
+      if (adSel) {
+        if (adSel.options.length === 0) {
+          CYCLES.slice(0, 12).forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.fullLabel;
+            adSel.appendChild(opt);
+          });
+        }
+        adSel.value = state.defaults.autoDiligenceStartMonth || '2027-01';
+      }
+      const startAmt = [400, 700, 1000].includes(Number(state.defaults.autoDiligenceStartAmount)) ? Number(state.defaults.autoDiligenceStartAmount) : 1000;
+      document.querySelectorAll('#wgAutoDilStartChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === startAmt);
+      });
+      document.querySelectorAll('#wgDilChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.diligenceAllow));
+      });
+
+      const asOn = Boolean(state.defaults.autoShiftEnabled);
+      document.querySelectorAll('#wgShiftModeSegment [data-wg-shift-mode]').forEach(btn => {
+        const on = (btn.dataset.wgShiftMode === 'auto') === asOn;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const asBody = document.getElementById('wgAutoShiftBody');
+      const asManBody = document.getElementById('wgManualShiftBody');
+      if (asBody) asBody.style.display = asOn ? 'block' : 'none';
+      if (asManBody) asManBody.style.display = asOn ? 'none' : 'block';
+      const rateInp = document.getElementById('wg_shiftRatePerDay');
+      if (rateInp && document.activeElement !== rateInp) {
+        rateInp.value = state.defaults.shiftRatePerDay > 0 ? state.defaults.shiftRatePerDay : '';
+      }
+      document.querySelectorAll('#wgShiftRateChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftRatePerDay));
+      });
+      document.querySelectorAll('#wgShiftAllowChips .preset-chip').forEach(ch => {
+        ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftAllow));
+      });
+
+      const afOn = Boolean(state.defaults.autoFoodEnabled);
+      document.querySelectorAll('#wgFoodModeSegment [data-wg-food-mode]').forEach(btn => {
+        const on = (btn.dataset.wgFoodMode === 'auto') === afOn;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      const afBody = document.getElementById('wgAutoFoodBody');
+      const afManBody = document.getElementById('wgManualFoodBody');
+      if (afBody) afBody.style.display = afOn ? 'block' : 'none';
+      if (afManBody) afManBody.style.display = afOn ? 'none' : 'block';
+
+      syncWelcomeReadySummary();
+    }
+
+    function syncActiveViewFromWelcome() {
+      syncShiftBadge();
+      renderMonthStrip();
+      renderSettingsView();
+      if (activeTab === 'calendar') renderCalendarView('', false);
+      else if (activeTab === 'plan') renderPlanView();
+      else if (activeTab === 'annual') renderAnnualView(false);
+      syncWelcomeReadySummary();
+    }
+
+    function setWelcomeSlide(idx) {
+      const clamped = Math.max(0, Math.min(WELCOME_SLIDE_COUNT - 1, Number(idx) || 0));
+      activeWelcomeSlide = clamped;
+      document.querySelectorAll('#welcomeGuidePanel [data-wg-slide]').forEach(el => {
+        el.hidden = Number(el.dataset.wgSlide) !== clamped;
+      });
+      document.querySelectorAll('#wgDots .wg-dot').forEach(dot => {
+        const on = Number(dot.dataset.wgDot) === clamped;
+        dot.classList.toggle('active', on);
+        dot.setAttribute('aria-selected', String(on));
+      });
+      const badge = document.getElementById('wgStepBadge');
+      if (badge) badge.textContent = `ขั้นตอน ${clamped + 1} / ${WELCOME_SLIDE_COUNT}`;
+      const prevBtn = document.getElementById('wgPrevBtn');
+      if (prevBtn) prevBtn.hidden = clamped === 0;
+      const nextBtn = document.getElementById('wgNextBtn');
+      if (nextBtn) nextBtn.textContent = clamped === WELCOME_SLIDE_COUNT - 1 ? 'เริ่มใช้งานเลย' : 'ถัดไป';
+      const skipBtn = document.getElementById('wgSkipBtn');
+      if (skipBtn) skipBtn.hidden = clamped === WELCOME_SLIDE_COUNT - 1;
+      const body = document.getElementById('wgBody');
+      if (body) body.scrollTop = 0;
+      if (clamped === WELCOME_SLIDE_COUNT - 1) syncWelcomeReadySummary();
+    }
+
+    function openWelcomeGuideSheet(startSlide = 0, isAuto = false) {
+      closeThemePopover();
+      closeUpdatePopover();
+      closeLeaveSheet();
+      closeShareCardSheet();
+      closeInstallGuideSheet();
+      welcomeOpenedAuto = Boolean(isAuto);
+      syncWelcomeGuideInputs();
+      setWelcomeSlide(startSlide);
+      if (welcomeGuideBackdrop) welcomeGuideBackdrop.classList.add('open');
+      if (welcomeGuidePanel) {
+        welcomeGuidePanel.classList.add('open');
+        welcomeGuidePanel.setAttribute('aria-hidden', 'false');
+      }
+      syncInstallCloudDuckState();
+    }
+
+    function closeWelcomeGuideSheet(markSeen = true) {
+      if (!welcomeGuidePanel || !welcomeGuidePanel.classList.contains('open')) return;
+      if (welcomeGuideBackdrop) welcomeGuideBackdrop.classList.remove('open');
+      welcomeGuidePanel.classList.remove('open');
+      welcomeGuidePanel.setAttribute('aria-hidden', 'true');
+      const wasAuto = welcomeOpenedAuto;
+      welcomeOpenedAuto = false;
+      if (markSeen) {
+        setWelcomeGuideSeen(true);
+        if (wasAuto && UPDATE_NOTICE_ID && getSeenUpdateVer() !== UPDATE_NOTICE_ID) {
+          markUpdateAsSeen(UPDATE_NOTICE_ID);
+          syncUpdateBellUI();
+        }
+      }
+      syncShiftBadge();
+      renderMonthStrip();
+      renderSettingsView();
+      if (activeTab === 'calendar') renderCalendarView('', false);
+      else if (activeTab === 'plan') renderPlanView();
+      else if (activeTab === 'annual') renderAnnualView(false);
+      syncInstallCloudDuckState();
+    }
+
+    document.querySelectorAll('#wgShiftChips [data-wg-shift]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.defaults.myShift = btn.dataset.wgShift === 'B' ? 'B' : 'A';
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+
+    ['baseSalary', 'positionAllow', 'housingAllow', 'tax', 'pvd', 'diligenceAllow', 'shiftAllow', 'foodAllow'].forEach(k => {
+      const inp = document.getElementById(`wg_${k}`);
+      if (!inp) return;
+      inp.addEventListener('input', (e) => {
+        state.defaults[k] = safeNonNegNum(e.target.value, 0);
+        saveState();
+        if (k === 'diligenceAllow') {
+          document.querySelectorAll('#wgDilChips .preset-chip').forEach(ch => {
+            ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.diligenceAllow));
+          });
+        } else if (k === 'shiftAllow') {
+          document.querySelectorAll('#wgShiftAllowChips .preset-chip').forEach(ch => {
+            ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftAllow));
+          });
+        }
+        syncActiveViewFromWelcome();
+      });
+      inp.addEventListener('blur', () => {
+        const v = Number(state.defaults[k]) || 0;
+        inp.value = v > 0 ? v : '';
+      });
+    });
+
+    document.querySelectorAll('#wgDilModeSegment [data-wg-dil-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wantAuto = btn.dataset.wgDilMode === 'auto';
+        if (Boolean(state.defaults.autoDiligenceEnabled) === wantAuto) return;
+        state.defaults.autoDiligenceEnabled = wantAuto;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+    const wgAutoDilSelEl = document.getElementById('wg_autoDilStartMonth');
+    if (wgAutoDilSelEl) {
+      wgAutoDilSelEl.addEventListener('change', (e) => {
+        state.defaults.autoDiligenceStartMonth = e.target.value;
+        saveState();
+        syncActiveViewFromWelcome();
+      });
+    }
+    document.querySelectorAll('#wgAutoDilStartChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.autoDiligenceStartAmount = Number(ch.dataset.val) || 1000;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+    document.querySelectorAll('#wgDilChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.diligenceAllow = Number(ch.dataset.val) || 0;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+
+    document.querySelectorAll('#wgShiftModeSegment [data-wg-shift-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wantAuto = btn.dataset.wgShiftMode === 'auto';
+        if (Boolean(state.defaults.autoShiftEnabled) === wantAuto) return;
+        state.defaults.autoShiftEnabled = wantAuto;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+
+    const wgShiftRateEl = document.getElementById('wg_shiftRatePerDay');
+    if (wgShiftRateEl) {
+      wgShiftRateEl.addEventListener('input', (e) => {
+        state.defaults.shiftRatePerDay = safeNonNegNum(e.target.value, 0);
+        saveState();
+        document.querySelectorAll('#wgShiftRateChips .preset-chip').forEach(ch => {
+          ch.classList.toggle('active', Number(ch.dataset.val) === Number(state.defaults.shiftRatePerDay));
+        });
+        syncActiveViewFromWelcome();
+      });
+      wgShiftRateEl.addEventListener('blur', () => {
+        wgShiftRateEl.value = state.defaults.shiftRatePerDay > 0 ? state.defaults.shiftRatePerDay : '';
+      });
+    }
+    document.querySelectorAll('#wgShiftRateChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.shiftRatePerDay = Number(ch.dataset.val) || 0;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+    document.querySelectorAll('#wgShiftAllowChips .preset-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        state.defaults.shiftAllow = Number(ch.dataset.val) || 0;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+
+    document.querySelectorAll('#wgFoodModeSegment [data-wg-food-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wantAuto = btn.dataset.wgFoodMode === 'auto';
+        if (Boolean(state.defaults.autoFoodEnabled) === wantAuto) return;
+        state.defaults.autoFoodEnabled = wantAuto;
+        saveState();
+        triggerHaptic(6);
+        syncWelcomeGuideInputs();
+        syncActiveViewFromWelcome();
+      });
+    });
+
+    document.querySelectorAll('#wgDots .wg-dot').forEach(dot => {
+      dot.addEventListener('click', () => {
+        triggerHaptic(5);
+        setWelcomeSlide(Number(dot.dataset.wgDot));
+      });
+    });
+    const wgPrevBtnEl = document.getElementById('wgPrevBtn');
+    if (wgPrevBtnEl) {
+      wgPrevBtnEl.addEventListener('click', () => {
+        triggerHaptic(5);
+        setWelcomeSlide(activeWelcomeSlide - 1);
+      });
+    }
+    const wgNextBtnEl = document.getElementById('wgNextBtn');
+    if (wgNextBtnEl) {
+      wgNextBtnEl.addEventListener('click', () => {
+        if (activeWelcomeSlide < WELCOME_SLIDE_COUNT - 1) {
+          triggerHaptic(6);
+          setWelcomeSlide(activeWelcomeSlide + 1);
+        } else {
+          closeWelcomeGuideSheet(true);
+          triggerHaptic(8);
+          showToast('พร้อมใช้งาน Calendar 2027 แล้ว!', true);
+        }
+      });
+    }
+    const wgSkipBtnEl = document.getElementById('wgSkipBtn');
+    if (wgSkipBtnEl) {
+      wgSkipBtnEl.addEventListener('click', () => {
+        triggerHaptic(5);
+        closeWelcomeGuideSheet(true);
+      });
+    }
+    if (welcomeGuideBackdrop) {
+      welcomeGuideBackdrop.addEventListener('click', () => closeWelcomeGuideSheet(true));
+    }
+    const wgOpenInstallBtnEl = document.getElementById('wgOpenInstallBtn');
+    if (wgOpenInstallBtnEl) {
+      wgOpenInstallBtnEl.addEventListener('click', () => {
+        closeWelcomeGuideSheet(true);
+        triggerInstallAction();
+      });
+    }
+    if (settingsWelcomeGuideBtn) {
+      settingsWelcomeGuideBtn.addEventListener('click', () => {
+        triggerHaptic(6);
+        openWelcomeGuideSheet(0, false);
+      });
+    }
+
+    const wgBodyEl = document.getElementById('wgBody');
+    if (wgBodyEl) {
+      let wgStartX = 0, wgStartY = 0, wgSwipeActive = false;
+      wgBodyEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) { wgSwipeActive = false; return; }
+        if (e.target && e.target.closest && e.target.closest('input, select, textarea, button')) {
+          wgSwipeActive = false;
+          return;
+        }
+        wgStartX = e.touches[0].clientX;
+        wgStartY = e.touches[0].clientY;
+        wgSwipeActive = true;
+      }, { passive: true });
+      wgBodyEl.addEventListener('touchend', (e) => {
+        if (!wgSwipeActive || !e.changedTouches || !e.changedTouches[0]) return;
+        wgSwipeActive = false;
+        const dx = e.changedTouches[0].clientX - wgStartX;
+        const dy = e.changedTouches[0].clientY - wgStartY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+          if (dx < 0 && activeWelcomeSlide < WELCOME_SLIDE_COUNT - 1) setWelcomeSlide(activeWelcomeSlide + 1);
+          else if (dx > 0 && activeWelcomeSlide > 0) setWelcomeSlide(activeWelcomeSlide - 1);
+        }
+      }, { passive: true });
+    }
 
     try {
       if (window.matchMedia) {
@@ -13028,6 +14326,7 @@
         const sharePn = document.getElementById('shareCardPanel');
         if (sharePn && sharePn.classList.contains('open')) return;
         if (installGuidePanel && installGuidePanel.classList.contains('open')) return;
+        if (welcomeGuidePanel && welcomeGuidePanel.classList.contains('open')) return;
         const tag = e.target && e.target.tagName;
         if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
         if (e.key === 'ArrowRight' && activeCycleIdx < CYCLES.length - 1) selectCycle(activeCycleIdx + 1);
@@ -13060,6 +14359,11 @@
         if (activeLeaveDay) closeLeaveSheet();
         closeShareCardSheet();
         closeInstallGuideSheet();
+        if (welcomeGuidePanel && welcomeGuidePanel.classList.contains('open')) closeWelcomeGuideSheet(true);
+      } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && welcomeGuidePanel && welcomeGuidePanel.classList.contains('open')) {
+        const tag = e.target && e.target.tagName;
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        setWelcomeSlide(activeWelcomeSlide + (e.key === 'ArrowRight' ? 1 : -1));
       }
     });
 
@@ -13249,37 +14553,6 @@
       }, 'image/png');
     });
 
-    // Tax extra deduction + PVD match chips
-    const annExtraDedEl = document.getElementById('annExtraDeduction');
-    annExtraDedEl.addEventListener('input', (e) => {
-      state.defaults.extraTaxDeduction = safeNonNegNum(e.target.value, 0);
-      saveState();
-      const core = CYCLES.slice(0, 12);
-      const _am1 = state.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(state) : null;
-      const sums = core.map(c => computeCycleSummary(state, c, _am1));
-      const midC = core.find(c => c.id === state.defaults.midYearMonth) || core[5];
-      const midB = getEffectiveMonthConfig(state, midC.id).baseSalary * 0.5;
-      const yeB = Number(state.defaults.yearEndBonus) || 0;
-      renderTaxAndPvdCard(sums, midB, yeB);
-    });
-    annExtraDedEl.addEventListener('blur', () => {
-      annExtraDedEl.value = state.defaults.extraTaxDeduction > 0 ? state.defaults.extraTaxDeduction : '';
-    });
-    document.querySelectorAll('#pvdMatchChips .preset-chip').forEach(ch => {
-      ch.addEventListener('click', () => {
-        state.defaults.pvdMatchPct = Number(ch.dataset.pct) || 0;
-        saveState();
-        const core = CYCLES.slice(0, 12);
-        const _am1 = state.defaults.autoDiligenceEnabled ? computeAutoDiligenceChain(state) : null;
-        const sums = core.map(c => computeCycleSummary(state, c, _am1));
-        const midC = core.find(c => c.id === state.defaults.midYearMonth) || core[5];
-        const midB = getEffectiveMonthConfig(state, midC.id).baseSalary * 0.5;
-        const yeB = Number(state.defaults.yearEndBonus) || 0;
-        renderTaxAndPvdCard(sums, midB, yeB);
-        showToast(state.privacyMode ? 'อัปเดตอัตราสมทบ PVD แล้ว' : `ตั้งนายจ้างสมทบ PVD เป็น ${state.defaults.pvdMatchPct}%`, true);
-      });
-    });
-
     // Leave Quota More/Less Collapsible Drawer (Ordination & Maternity)
     const leaveQuotaMoreBtn = document.getElementById('leaveQuotaMoreBtn');
     if (leaveQuotaMoreBtn) {
@@ -13295,13 +14568,6 @@
         triggerHaptic(6);
       });
     }
-
-    // Tax & PVD Collapsible Drawer
-    document.getElementById('taxToggleBtn').addEventListener('click', () => {
-      const acc = document.getElementById('annualTaxCard');
-      const open = acc.classList.toggle('open');
-      document.getElementById('taxToggleBtn').setAttribute('aria-expanded', String(open));
-    });
 
     // Settings Extra Controls (Drawer, Goal Toggle, Leave Quota)
     const extraCardToggleBtn = document.getElementById('extraCardToggleBtn');
@@ -13468,6 +14734,17 @@
     initCalendarSwipe();
     initChromeMotion();
     switchTab(activeTab);
+
+    const forceWelcomePreview = params.get('welcome') === '1';
+    if (forceWelcomePreview) {
+      requestAnimationFrame(() => openWelcomeGuideSheet(0, false));
+    } else if (shouldAutoOpenWelcomeGuide(state, hadStoredStateOnBoot)) {
+      setTimeout(() => {
+        if (!isAnyOverlayOpen()) openWelcomeGuideSheet(0, true);
+      }, 260);
+    } else if (isExistingUserState(state, hadStoredStateOnBoot) && !isWelcomeGuideSeen()) {
+      setWelcomeGuideSeen(true);
+    }
 
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.hostname === '::1' || location.hostname === '[::1]')) {
       const hadInitialController = !!navigator.serviceWorker.controller;
